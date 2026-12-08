@@ -1469,6 +1469,17 @@ body.pp-cam-on{overflow:hidden}
 .pw-myside button{margin-left:auto;border:1px solid currentColor;background:#fff;color:inherit;border-radius:8px;font:inherit;font-size:11.5px;font-weight:700;padding:3px 10px;cursor:pointer;}
 .pw-sidepick .pw-side-g{margin-top:12px;} .pw-sidepick .pw-side-b{font-size:16px;padding:20px 6px;}
 .pw-sidepick .pw-side-b.groom{border-color:#2E5E8C;color:#2E5E8C;} .pw-sidepick .pw-side-b.bride{border-color:#C2577E;color:#C2577E;}
+.p-roleCell{flex-wrap:wrap;}
+.p-side-tg{display:inline-flex;border:1px solid var(--line-strong,#ccc);border-radius:8px;overflow:hidden;flex:none;}
+.p-side-tg button{border:0;background:#fff;font:inherit;font-size:11px;font-weight:700;padding:4px 6px;white-space:nowrap;cursor:pointer;color:var(--slate,#667);}
+.p-side-tg button+button{border-left:1px solid var(--line-strong,#ccc);}
+.p-side-tg button.on.groom{background:#EEF4FC;color:#2E5E8C;} .p-side-tg button.on.bride{background:#FDF0F5;color:#C2577E;}
+.p-side-sum{font-size:12px;margin:4px 0 8px;padding:7px 10px;background:#FAF7F2;border-radius:8px;} .p-side-sum small{display:block;color:var(--slate,#667);margin-top:2px;} .p-side-none{color:var(--coral,#C8553D);font-weight:700;}
+.pchip .sd,.aa-side{font-size:10px;font-weight:800;margin-left:3px;}
+.pp-sidb{display:inline-block;flex:none;white-space:nowrap;font-size:10px;font-weight:800;border-radius:6px;padding:0 5px;margin-left:4px;line-height:16px;font-style:normal;}
+.pp-sidb.groom{background:#EEF4FC;color:#2E5E8C;} .pp-sidb.bride{background:#FDF0F5;color:#C2577E;}
+.pp-sidb.big{font-size:11.5px;padding:2px 7px;line-height:18px;} .pp-sidb-lbl{font-size:11px;font-weight:700;color:var(--pp-slate,#777);margin-left:2px;}
+.pw-myside small{margin-left:auto;font-size:11px;opacity:.8;}
 /* ===== 대시보드 ===== */
 .pp-ev-list,.pp-ev-detail,.pp-ev-head,.pp-ev-tip,.pp-ev-row,.pp-d-next,.pp-d-today,.pp-d-grid button,.pp-d-day,.pp-d-pay,.pp-d-notices button,.pp-d-quick button,.pp-d-sec{color:var(--pp-ink,#241F22)}
 .pp-ev-detail .pp-meta>div{color:var(--pp-ink,#241F22)}
@@ -5212,7 +5223,7 @@ function buildPartnerView(records, db, code, todayStr){
       var rs = ((db.responses||{})[recordId]||{})[s.memberId] || {};
       return {name: m.name||'(미정)', title: m.title||'', role: s.role||'', color: m.color||'#7A2E3A', confirmed: !!rs.confirmed || !!s.pinned, owner: m.kind==='owner' || m.title==='대표',
               phone: (settings.showTeamPhone && s.memberId!==member.id) ? (m.phone||'') : '',
-              me: s.memberId===member.id, checkinAt: rs.checkinAt || ''};
+              me: s.memberId===member.id, checkinAt: rs.checkinAt || '', side: (s.side==='groom' || s.side==='bride') ? s.side : ''};
     });
     var pay = mine.reduce(function(sum,s){ return sum + (Number(s.pay)||0) + (Number(s.allowance)||0); }, 0);
     var payDetail = mine.map(function(s){ return {role: s.role||'', base: Number(s.pay)||0, allowance: Number(s.allowance)||0, allowanceNote: s.allowanceNote||''}; });
@@ -5230,6 +5241,7 @@ function buildPartnerView(records, db, code, todayStr){
       groomGuests: Number(r.groomGuests)||0, brideGuests: Number(r.brideGuests)||0,
       settingsSubmitted: !!r.settingsSubmitted || !!((db.referralPay||{})['sfdone:'+r.id]),
       roles: mine.map(function(s){ return s.role||''; }),
+      mySide: (function(){ var sd = mine.map(function(s){ return s.side; }).filter(function(x){ return x==='groom' || x==='bride'; })[0]; return sd || ''; })(),   // 통합관리시스템에서 미리 지정한 내 담당 측
       pay: pay,
       payDetail: payDetail,
       paid: mine.every(function(s){ return !!s.paid; }),
@@ -5237,7 +5249,7 @@ function buildPartnerView(records, db, code, todayStr){
       note: a.note || '',
       pinned: mine.some(function(s){ return !!s.pinned; }),
       need: Number(need)||0, open: Math.max(0, (Number(need)||0) - slots.filter(function(s){ return s.memberId; }).length),
-      slots: manager ? slots.map(function(s){ var rs0 = ((db.responses||{})[recordId]||{})[s.memberId] || {}; return {id: s.id||'', pos: Number(s.pos)||0, role: s.role||'', memberId: s.memberId||'', confirmed: !!(s.memberId && (rs0.confirmed || s.pinned)), paid: !!s.paid}; }) : undefined,
+      slots: manager ? slots.map(function(s){ var rs0 = ((db.responses||{})[recordId]||{})[s.memberId] || {}; return {id: s.id||'', pos: Number(s.pos)||0, role: s.role||'', side: s.side||'', memberId: s.memberId||'', confirmed: !!(s.memberId && (rs0.confirmed || s.pinned)), paid: !!s.paid}; }) : undefined,
       respondBy: (function(){ if(resp.confirmed) return ''; var sl = mine.filter(function(s){ return s.auto && !s.pinned && s.assignedAt; })[0]; return sl ? responseDeadline(db.settings, r, sl) : ''; })(),
       confirmed: !!resp.confirmed || mine.some(function(s){ return !!s.pinned; }), confirmedAt: resp.confirmedAt || '',
       arrange: (function(){ var a = (db.referralPay||{})['arrange:'+recordId]; return (a && (a.groom || a.bride)) ? {groom: String(a.groom||''), bride: String(a.bride||'')} : null; })(),
@@ -6197,7 +6209,7 @@ const PartnerPortal = (function(){
   function eventCard(ev, full){
     const t=today(), n=diffDays(t, ev.date);
     const cls = n<0?'past': n===0?'today': n<=3?'soon':'';
-    const team = full && ev.team && ev.team.length>0 ? `<div class="pp-team">${ev.team.map(m=>`<span class="pp-mate ${m.me?'me':''}"><i style="background:${e(m.color)}"></i>${e(m.name)}${m.me?' (나)':''}${(m.me? ev.confirmed : m.confirmed)? '<em class="pp-ok-badge">확정</em>':''}${m.phone?` <a href="tel:${e(m.phone)}">📞</a>`:''}</span>`).join('')}</div>` : '';
+    const team = full && ev.team && ev.team.length>0 ? `<div class="pp-team">${ev.team.map(m=>`<span class="pp-mate ${m.me?'me':''}"><i style="background:${e(m.color)}"></i>${e(m.name)}${m.me?' (나)':''}${sideNeeded(ev)? sideMark(m.side):''}${(m.me? ev.confirmed : m.confirmed)? '<em class="pp-ok-badge">확정</em>':''}${m.phone?` <a href="tel:${e(m.phone)}">📞</a>`:''}</span>`).join('')}</div>` : '';
     const checkin = MGR() ? '' : n===0 ? (ev.checkinAt
         ? `<span class="pp-confirmed">📍 도착 체크인 ${new Date(ev.checkinAt).toTimeString().slice(0,5)}</span>`
         : `<button class="pp-btn gold" data-pp="checkin" data-rid="${e(ev.recordId)}">📍 현장 도착 체크인</button>`) : '';
@@ -6206,7 +6218,7 @@ const PartnerPortal = (function(){
           : `<button class="pp-confirmed pp-unconfirm" data-pp="unconfirm" data-rid="${e(ev.recordId)}" title="한 번 더 누르면 확인을 취소할 수 있어요">✓ 배정 확인 완료<small>누르면 취소</small></button>`)
         : `<button class="pp-btn primary" data-pp="confirm" data-rid="${e(ev.recordId)}">배정 확인했어요</button>`) : '';
     return `<article class="pp-card ${cls}">
-      <div class="pp-card-top"><span class="pp-dday">${dLabel(ev.date)}</span>${NEWMAP[ev.recordId]?`<span class="pp-newtag ${NEWMAP[ev.recordId]}">${NEWMAP[ev.recordId]==='new'?'NEW':'변경'}</span>`:''}<span class="pp-date">${fdate(ev.date,true)}</span>${ev.productType?`<span class="pp-prod">${e(ev.productType)}</span>`:''}${ev.confirmed?'<span class="pp-ok-badge">확정</span>':''}</div>
+      <div class="pp-card-top"><span class="pp-dday">${dLabel(ev.date)}</span>${NEWMAP[ev.recordId]?`<span class="pp-newtag ${NEWMAP[ev.recordId]}">${NEWMAP[ev.recordId]==='new'?'NEW':'변경'}</span>`:''}<span class="pp-date">${fdate(ev.date,true)}</span>${ev.productType?`<span class="pp-prod">${e(ev.productType)}</span>`:''}${!MGR() && sideNeeded(ev) && ev.mySide? sideMark(ev.mySide).replace('pp-sidb','pp-sidb big')+'<span class="pp-sidb-lbl">담당</span>':''}${ev.confirmed?'<span class="pp-ok-badge">확정</span>':''}</div>
       <div class="pp-venue">${e(ev.venueName||'예식장 미정')}<small>${e(ev.hallName)}</small></div>
       <div class="pp-timeline">
         <div><span>출근</span><b>${e(ev.callTime||'-')}</b></div><i></i>
@@ -6592,6 +6604,7 @@ const PartnerPortal = (function(){
   function mySide(ev){
     if(!sideNeeded(ev)) return '';
     if(practice && ev && ev.recordId===practice.ev.recordId) return practice.side || '';
+    if(ev.mySide==='groom' || ev.mySide==='bride') return ev.mySide;   // 통합관리시스템에서 미리 지정한 담당 측
     const v = sideMap()[sideKey(ev)]; return v==='groom' || v==='bride' ? v : '';
   }
   function setMySide(ev, sk){
@@ -6601,6 +6614,8 @@ const PartnerPortal = (function(){
     try{ localStorage.setItem(MYSIDE_KEY, JSON.stringify(m)); }catch(_){}
   }
   const sideLbl = sk=> sk==='groom' ? '신랑측' : sk==='bride' ? '신부측' : '';
+  function sidePreset(ev){ return !!ev && (ev.mySide==='groom' || ev.mySide==='bride') && !(practice && ev.recordId===practice.ev.recordId); }
+  const sideMark = sk=> sk==='groom' ? '<span class="pp-sidb groom">🤵 신랑측</span>' : sk==='bride' ? '<span class="pp-sidb bride">👰 신부측</span>' : '';
   function sideTag(ev){ const sk = mySide(ev); return sk ? ` · ${sideLbl(sk)} 담당` : ''; }
   function sidePickHTML(ev){
     return `<div class="pw-cur pw-sidepick"><div class="pw-cur-top"><span>업무 시작 전</span><b>담당 측 선택</b></div>
@@ -6695,7 +6710,7 @@ const PartnerPortal = (function(){
         <div class="pw-now">${list.length>1? `지금 진행할 예식 · ${idx+1}/${list.length}` : '오늘 예식'}</div>
         <div><b>${e(ev.venueName)}</b> <small>${e(ev.hallName)}</small></div>
         <div class="pw-times"><span>출근 <b>${e(ev.callTime||'-')}</b></span><span>예식 <b>${e(ev.weddingTime||'-')}</b></span><span>종료 예상 <b>${e(ev.endTime||'-')}</b></span></div>
-        ${sideNeeded(ev) && mySide(ev) ? `<div class="pw-myside ${mySide(ev)}">${mySide(ev)==='groom'?'🤵':'👰'} 나는 <b>${sideLbl(mySide(ev))} 담당</b> · 모든 보고를 ${sideLbl(mySide(ev))}만 해요<button data-pp="mySideReset">변경</button></div>` : ''}
+        ${sideNeeded(ev) && mySide(ev) ? `<div class="pw-myside ${mySide(ev)}">${mySide(ev)==='groom'?'🤵':'👰'} 나는 <b>${sideLbl(mySide(ev))} 담당</b> · 모든 보고를 ${sideLbl(mySide(ev))}만 해요${sidePreset(ev) ? '<small>대표가 미리 지정</small>' : '<button data-pp="mySideReset">변경</button>'}</div>` : ''}
         <div class="pw-meta">계약자 <b>${e(ev.clientName||'-')}</b> · 축의대 ${e(ev.productType||'-')} · 팀 ${(ev.team||[]).map(t=>`${e(t.name)}${t.phone?` <a href="tel:${e(t.phone)}">📞</a>`:''}`).join(', ')}</div>
         ${ev.note?`<div class="pp-note">📌 ${e(ev.note)}</div>`:''}
       </div>
@@ -7693,7 +7708,7 @@ const PartnerPortal = (function(){
       <p class="pp-asg-tip">배정하면 파트너에게 「배정 확인」 요청이 가고, 통합관리시스템과 계약 시트의 파트너 · 인건비 칸에도 반영돼요.</p></div>`;
   }
   function detailHTML(ev, done){
-    const team = (ev.team||[]).length ? `<div class="pp-ev-sec"><h4>👥 함께하는 팀</h4><div class="pp-team">${ev.team.map(m=>`<span class="pp-mate ${m.me?'me':''}"><i style="background:${e(m.color)}"></i>${e(m.name)}${m.me?' (나)':''}${m.owner?' <small>대표</small>':((m.me? ev.confirmed : m.confirmed)? '<em class="pp-ok-badge">확정</em>':'')}${m.phone?` <a href="tel:${e(m.phone)}">📞</a>`:''}</span>`).join('')}${MGR() && ev.open? `<span class="pp-mate open">빈 자리 ${ev.open}</span>`:''}</div></div>` : (MGR()? `<div class="pp-ev-sec"><h4>👥 배정 인원</h4><div class="pp-team"><span class="pp-mate open">아직 배정 전 · 빈 자리 ${ev.open||ev.need||'-'}</span></div></div>`:'');
+    const team = (ev.team||[]).length ? `<div class="pp-ev-sec"><h4>👥 함께하는 팀</h4><div class="pp-team">${ev.team.map(m=>`<span class="pp-mate ${m.me?'me':''}"><i style="background:${e(m.color)}"></i>${e(m.name)}${m.me?' (나)':''}${sideNeeded(ev)? sideMark(m.side):''}${m.owner?' <small>대표</small>':((m.me? ev.confirmed : m.confirmed)? '<em class="pp-ok-badge">확정</em>':'')}${m.phone?` <a href="tel:${e(m.phone)}">📞</a>`:''}</span>`).join('')}${MGR() && ev.open? `<span class="pp-mate open">빈 자리 ${ev.open}</span>`:''}</div></div>` : (MGR()? `<div class="pp-ev-sec"><h4>👥 배정 인원</h4><div class="pp-team"><span class="pp-mate open">아직 배정 전 · 빈 자리 ${ev.open||ev.need||'-'}</span></div></div>`:'');
     const n = diffDays(today(), ev.date);
     const acts = [];
     if(!done && !MGR()){
@@ -7732,7 +7747,7 @@ const PartnerPortal = (function(){
     return `<div class="pp-evi ${open?'open':''} ${n===0&&!done?'today':''}" id="ev-${e(ev.recordId)}">
       <button class="pp-ev-row" data-pp="schx" data-rid="${e(ev.recordId)}" aria-expanded="${open}">
         <span class="pp-ev-date"><b>${pd(d.getMonth()+1)}.${pd(d.getDate())}</b><small class="${dow===0?'sun':dow===6?'sat':''}">${WD[dow]}</small></span>
-        <span class="pp-ev-main"><b>${e(ev.venueName||'예식장 미정')}</b><small>${done? '' : `<em class="dd">${dLabel(ev.date)}</em> `}출근 ${e(ev.callTime||'-')} · 예식 ${e(ev.weddingTime||'-')}${ev.hallName? ' · '+e(ev.hallName):''}</small></span>
+        <span class="pp-ev-main"><b>${e(ev.venueName||'예식장 미정')}</b><small>${!allMode && !MGR() && sideNeeded(ev) && ev.mySide ? sideMark(ev.mySide).replace('margin-left','x')+' ' : ''}${done? '' : `<em class="dd">${dLabel(ev.date)}</em> `}출근 ${e(ev.callTime||'-')} · 예식 ${e(ev.weddingTime||'-')}${ev.hallName? ' · '+e(ev.hallName):''}</small></span>
         ${NEWMAP[ev.recordId]? `<span class="pp-newtag ${NEWMAP[ev.recordId]}">${NEWMAP[ev.recordId]==='new'?'NEW':'변경'}</span>`:''}
         ${statusChip(ev, done)}
         <span class="pp-ev-caret">${open?'▴':'▾'}</span>
@@ -9415,6 +9430,8 @@ function sortedMembers(includeInactive){
     .slice().sort((a,b)=> (isOwner(b)-isOwner(a)) || (MEMBER_TITLES.indexOf(a.title)-MEMBER_TITLES.indexOf(b.title)) || String(a.name).localeCompare(String(b.name),'ko'));
 }
 /* 시트 파트너1~4 규칙: 한측 2자리 · 양측 4자리 · 통합 2자리 (신랑측·신부측 구분 없이 배정) */
+function needSide(rec){ return /양측|통합/.test(String((rec&&rec.productType)||'')); }   // 양측 · 통합: 자리마다 신랑측 / 신부측 미리 지정
+function sideForPos(rec, a, pos){ const n = Math.max(2, (a && a.slots ? a.slots.length : 0) || slotLimitFor(rec)); return Number(pos) <= Math.ceil(n/2) ? 'groom' : 'bride'; }
 function roleForPos(rec, pos){ return '파트너'; } // 신랑측·신부측 구분 없이 배정만 표시
 function slotLimitFor(rec){ const n = Number((pSet().slotsByProduct||{})[rec.productType]) || 0; return rec.productType==='양측' ? (n || 4) : Math.max(2, n); }   // 한측 · 통합도 최소 2인 배정
 function defaultSlots(rec){
@@ -9542,7 +9559,7 @@ function autoFillAssignment(rec, a, db){
   // 추천 자동배정: 거주지 기준 근거리 순 · 휴무/시간겹침/진행불가 인원 제외 (shared.js autoFillSlots)
   if(!a.venuePos && VENUE_POS[venueQuery(rec)]) a.venuePos = VENUE_POS[venueQuery(rec)];
   const got = autoFillSlots(db || ensurePdb(), RECORDS, rec, a, new Date().toISOString());
-  got.forEach(g=>{ const sl = a.slots.find(x=>x.id===g.slotId); if(sl) sl.fromSheet = false; });
+  got.forEach(g=>{ const sl = a.slots.find(x=>x.id===g.slotId); if(sl){ sl.fromSheet = false; if(needSide(rec) && !sl.side) sl.side = sideForPos(rec, a, sl.pos); } });   // 양측 · 통합: 자리 순서로 담당 측 기본 지정
   return got.length;
 }
 /* 배정 저장 + 계약 '파트너/인건비' 칸 동기화 */
@@ -10389,7 +10406,7 @@ function renderAssignEditor(){
     const tot = slotTotal(slot); const hr = (tot>0 && win.minutes) ? Math.round(tot/(win.minutes/60)) : 0;
     const mm = slot.memberId ? memberById(slot.memberId) : null; const base = mm ? memberRate(mm, rec.productType) : 0;
     return `<div class="p-editor-slot">
-      <div class="p-roleCell"><b class="p-pos" title="${slot.pos<=4?`구글시트 파트너${slot.pos} 열과 연결`:'시트에 없는 추가 자리'}">${slot.pos<=4?'파트너'+slot.pos:'추가'}</b></div>
+      <div class="p-roleCell"><b class="p-pos" title="${slot.pos<=4?`구글시트 파트너${slot.pos} 열과 연결`:'시트에 없는 추가 자리'}">${slot.pos<=4?'파트너'+slot.pos:'추가'}</b>${needSide(rec) ? `<span class="p-side-tg" title="이 자리 파트너가 예식 당일 맡을 쪽 — 파트너오피스 오늘 업무에서 이 측만 보고해요"><button type="button" class="${slot.side==='groom'?'on groom':''}" data-ed="side" data-v="groom" data-i="${idx}">🤵 신랑</button><button type="button" class="${slot.side==='bride'?'on bride':''}" data-ed="side" data-v="bride" data-i="${idx}">👰 신부</button></span>` : ''}</div>
       <select data-ed="member" data-i="${idx}">
         <option value="">— 미배정 —</option>
         ${cands.map((c,ci)=>`<option value="${c.m.id}" ${slot.memberId===c.m.id?'selected':''}>${ci===0&&!c.issues.length&&!c.dup?'★ ':''}${esc(c.m.name)}${memberGender(c.m)? (memberGender(c.m)==='M'?' 남':' 여'):''} (${esc(c.m.title||'')})${c.km!==null&&c.km!==undefined?' · '+c.km+'km':''} · 이번달 ${c.load}건${c.reg?' · 지역':''}${c.dup?' · 중복':''}${c.issues.length?' ⚠ '+esc(c.issues[0]):''}</option>`).join('')}
@@ -10423,11 +10440,14 @@ function renderAssignEditor(){
     </div>
     <div style="font-size:11.5px;color:var(--slate);margin-top:6px;">※ ${esc(workNoteText())}</div>
     <div class="fieldset-title">배정 인원 · 인건비 <span style="font-family:'Pretendard';font-size:11.5px;color:var(--slate);font-weight:500;">★ 가장 가까운 가능 인원 · km = 거주지~예식장 직선거리 · ⚠ 휴무/시간겹침 · 📌지정 = 자동 확정</span></div>
+    ${needSide(rec) ? (()=>{ const g = a.slots.filter(x=> x.memberId && x.side==='groom').length, b = a.slots.filter(x=> x.memberId && x.side==='bride').length, none = a.slots.filter(x=> x.memberId && !x.side).length;
+      return `<div class="p-side-sum">${rec.productType} 예식 · 담당 측 <b>🤵 신랑측 ${g}명</b> · <b>👰 신부측 ${b}명</b>${none? ` · <span class="p-side-none">미지정 ${none}명</span>`:''} <small>지정한 측은 파트너오피스 일정 · 오늘 업무에 바로 보이고, 그 측만 보고하게 돼요</small></div>`; })() : ''}
     ${slotsHTML}
     <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;">
       <button class="btn btn-sm" data-ed="addSlot">+ 자리 추가</button>
       <button class="btn btn-sm" data-ed="auto">★ 빈 자리 근거리 인원으로 채우기</button>
       <button class="btn btn-sm btn-ghost" data-ed="resetSlots">상품 기준으로 초기화</button>
+      ${needSide(rec) ? `<button class="btn btn-sm btn-ghost" data-ed="sideAuto" title="앞 번호 절반은 신랑측, 뒤 번호 절반은 신부측">🤵👰 자리 순서대로 담당 측 지정</button>` : ''}
     </div>
     ${(a.declined||[]).length? `<div class="p-warn" style="margin-top:8px;">🚫 진행불가: ${(a.declined||[]).map(d=>{ const dm = memberById(d.memberId); return esc((dm||{name:'(삭제됨)'}).name)+(d.reason? ' ('+esc(d.reason)+')':''); }).join(', ')} · 이 인원은 추천에서 제외돼요</div>`:''}
     <div class="fieldset-title">파트너 전달사항</div>
@@ -10457,7 +10477,8 @@ function onEditorInput(ev){
   if(k==='callOffset' || k==='workMinutes'){ a[k] = el.value==='' ? null : Number(el.value); if(ev.type==='change') renderAssignEditor(); return; }
   if(k==='member' && ev.type==='change'){
     const m = memberById(el.value); a.slots[i].fromSheet = false;
-    a.slots[i].memberId = el.value; a.slots[i].auto = false; a.slots[i].pay = m ? defaultPayFor(m, rec) : 0; a.slots[i].allowance = 0; a.slots[i].allowanceNote = ''; a.slots[i].paid = false;
+    a.slots[i].memberId = el.value; a.slots[i].auto = false; a.slots[i].pay = m ? defaultPayFor(m, rec) : 0;
+    if(m && needSide(rec) && !a.slots[i].side) a.slots[i].side = sideForPos(rec, a, a.slots[i].pos || i+1); a.slots[i].allowance = 0; a.slots[i].allowanceNote = ''; a.slots[i].paid = false;
     renderAssignEditor(); return;
   }
 }
@@ -10465,6 +10486,8 @@ function onEditorClick(ev){
   const el = ev.target.closest('button[data-ed]'); if(!el || !pEditor) return;
   const {a, rec} = pEditor; const k = el.dataset.ed;
   if(k==='remove'){ a.slots.splice(Number(el.dataset.i),1); }
+  if(k==='side'){ const sl = a.slots[Number(el.dataset.i)]; sl.side = sl.side===el.dataset.v ? '' : el.dataset.v; }
+  if(k==='sideAuto'){ a.slots.forEach((sl, j)=> sl.side = sideForPos(rec, a, sl.pos || j+1)); showToast('자리 순서대로 신랑측 · 신부측을 지정했어요 — [저장]을 눌러주세요'); }
   if(k==='applyRate'){ const sl=a.slots[Number(el.dataset.i)]; sl.pay = defaultPayFor(memberById(sl.memberId), rec); }
   if(k==='addSlot'){ ensureSlotPos(a); if(a.slots.length >= slotLimitFor(rec)){ showToast(`${rec.productType||''} 예식은 ${slotLimitFor(rec)}인까지 배정할 수 있어요`); return; } const used=new Set(a.slots.map(s=>s.pos)); let p=1; while(used.has(p)) p++; a.slots.push({id:uid('s'), pos:p, role:roleForPos(rec,p), memberId:'', pay:0, paid:false}); a.slots.sort((x,y)=>x.pos-y.pos); }
   if(k==='auto'){ ensureVenuePositions([rec]).then(()=>{ if(!pEditor) return; if(!a.venuePos && VENUE_POS[venueQuery(rec)]) a.venuePos = VENUE_POS[venueQuery(rec)]; const n=autoFillAssignment(rec, a); showToast(n? `${n}자리를 가까운 인원으로 채웠어요` : '조건에 맞는 추천 인원이 없어요'); renderAssignEditor(); }); return; }
