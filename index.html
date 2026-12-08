@@ -2482,6 +2482,7 @@ tr.mw-new-row>td:first-child{box-shadow:inset 4px 0 0 #E0A526;}
 .dy-steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:10px;margin-top:10px}.dy-step{border:1px solid #EFE6DD;border-radius:10px;background:#fff;padding:10px}.dy-step.sent{border-color:#CFE5D8;background:#FAFDFB}.dy-sh{display:flex;justify-content:space-between;gap:6px;font-size:13px}.dy-ok{font-size:11.5px;font-weight:800;color:#2F7D57}
 .dy-warn{font-size:12px;color:#9A5B13;background:#FFF4DE;border-radius:6px;padding:4px 8px;margin-top:6px}.dy-hint{font-size:11.5px;color:var(--slate,#6b6b6b);margin-top:4px}.dy-step textarea{width:100%;box-sizing:border-box;margin-top:8px;border:1px solid #E5DBD2;border-radius:8px;padding:8px;font:inherit;font-size:12.5px;line-height:1.5;resize:vertical}.dy-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .dy-tpl{border:1px solid #EFE6DD;border-radius:8px;padding:6px 10px;margin-top:6px;background:#fff}.dy-tpl summary{cursor:pointer;font-weight:700;font-size:13px}
+.dy-tpl textarea{display:block;width:100% !important;max-width:none !important;box-sizing:border-box;margin-top:6px;}
 .lb-acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.btn.btn-kakao.done{opacity:.75}
 .dy-pre{border:1px dashed #E1D3C4;border-radius:10px;padding:8px 10px;background:#fff;margin-top:10px}.dy-pre summary{cursor:pointer;font-weight:800;font-size:13px}.dy-gh{font-weight:800;font-size:13px;margin-top:12px}
 .dy-den{border:1px solid #EADFC9;background:#FFFBF2;border-radius:8px;padding:8px 10px;margin-top:8px}.dy-den b{font-size:12.5px}.dy-den-in input.w{width:96px!important}.dy-den-in input.t{width:170px!important}.dy-den-in label.etc{flex-basis:100%}.dy-den-in{display:flex;gap:12px;margin-top:6px;flex-wrap:wrap}.dy-den-in label{font-size:12.5px;font-weight:700}.dy-den-in input{width:70px;border:1px solid #E5DBD2;border-radius:6px;padding:5px 6px;font:inherit;text-align:right}.dy-den-msg{font-size:12px;font-weight:700;margin-top:5px;color:var(--slate,#6b6b6b)}.dy-den-msg.ok{color:#2F7D57}.dy-den-msg.bad{color:#B71C1C}.dy-acts.locked .btn{opacity:.4}
@@ -16248,7 +16249,14 @@ function daySettingsHTML(){
       <button type="button" class="btn btn-sm btn-ghost" data-mm="reset" data-key="dayTpl_${k}" style="margin-top:6px;">기본 문구로 되돌리기</button></details>`).join('')}
     <details class="dy-tpl"><summary>3) 축의대 운영 결과보고 · 지폐 권종별 정리 계약${s.dayTpl_result_denom? ' <span class="hint">· 수정됨</span>':''} <span class="hint">{오만원권} {만원권} {오천원권} {천원권} {수표} {달러} {기타권종} = 직접 입력 · 비어 있는 권종 줄은 자동으로 빠져요</span></summary>
       <textarea data-act="setText" data-key="dayTpl_result_denom" rows="8" style="font-size:12px;">${esc(s.dayTpl_result_denom || DAY_TPL_DEFAULT.result_denom)}</textarea>
-      <button type="button" class="btn btn-sm btn-ghost" data-mm="reset" data-key="dayTpl_result_denom" style="margin-top:6px;">기본 문구로 되돌리기</button></details></div>`;
+      <button type="button" class="btn btn-sm btn-ghost" data-mm="reset" data-key="dayTpl_result_denom" style="margin-top:6px;">기본 문구로 되돌리기</button></details></div>
+    <div class="form-field mm-set dy-pre-set"><label>📨 사전 안내 문구 <span class="hint">예식 전 「사전 안내」 단계(①②③)에 들어가는 문구 · 고객 전용 페이지 탭의 안내문과 같은 문구라 어느 쪽에서 고쳐도 함께 바뀌어요</span></label>
+    ${[['mmTplContract','①','마이모먼트 안내 (계약 직후 · 계약자)', MM_TPL_CONTRACT, '{계약자} {짝꿍코드} {접속코드} {하객할인} {기준인원} {주소}'],
+       ['mmTplSettings','②','운영 설정서 작성 요청 (예식 30일 전 · 계약자)', MM_TPL_SETTINGS, '{계약자} {접속코드} {주소}'],
+       ['mmTplSide','③','상대방 마이모먼트 안내 (양측 · 통합 · 신랑/신부)', MM_TPL_SIDE, '{이름}(예: 홍길동 신랑) {접속코드}(상대방 전용 코드) {주소}']].map(([k,no,label,def,vars])=>
+      `<details class="dy-tpl"><summary>${no} ${esc(label)}${s[k]? ' <span class="hint">· 수정됨</span>':''} <span class="hint">${esc(vars)}</span></summary>
+      <textarea data-act="setText" data-key="${k}" rows="10" style="font-size:12px;">${esc(s[k] || def)}</textarea>
+      <button type="button" class="btn btn-sm btn-ghost" data-mm="reset" data-key="${k}" style="margin-top:6px;">기본 문구로 되돌리기</button></details>`).join('')}</div>`;
 }
 document.addEventListener('click', async (ev)=>{
   const el = ev.target.closest('#dayTabRoot [data-dy]'); if(!el || el.tagName==='INPUT') return;
@@ -16454,7 +16462,7 @@ document.addEventListener('change', async (ev)=>{
   const ac = ev.target.closest('#custTabRoot [data-act="autoCode"]');
   if(ac){ pSet().autoClientCode = ac.checked; pDirty.settings = true; showToast(ac.checked? '신규 계약 자동 발급을 켰어요' : '자동 발급을 껐어요'); await savePartnerDb(); if(ac.checked && autoIssueClientCodes()) renderCustomerTab(); return; }
   const st = ev.target.closest('#custTabRoot [data-act="setText"], #dayTabRoot [data-act="setText"]');
-  if(st){ pSet()[st.dataset.key] = st.value.trim(); pDirty.settings = true; showToast('고객 페이지 설정을 저장했어요'); await savePartnerDb(); return; }
+  if(st){ pSet()[st.dataset.key] = st.value.trim(); pDirty.settings = true; showToast(st.closest('#dayTabRoot') ? '안내 문구를 저장했어요 · 고객 안내 메시지에 바로 반영돼요' : '고객 페이지 설정을 저장했어요'); await savePartnerDb(); return; }
   const el = ev.target.closest('#custTabRoot [data-cu]'); if(!el) return;
   if(el.dataset.cu==='gimport'){ const fl = [...(el.files||[])]; el.value = ''; await runGuideImport(fl); return; }
   if(el.dataset.cu==='filter'){ CUST_STATE.filter = el.value; CUST_STATE.open = null; renderCustomerTab(); }
