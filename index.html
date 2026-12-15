@@ -1470,6 +1470,7 @@ body.pp-cam-on{overflow:hidden}
 .pw-sidepick .pw-side-g{margin-top:12px;} .pw-sidepick .pw-side-b{font-size:16px;padding:20px 6px;}
 .pw-sidepick .pw-side-b.groom{border-color:#2E5E8C;color:#2E5E8C;} .pw-sidepick .pw-side-b.bride{border-color:#C2577E;color:#C2577E;}
 .p-roleCell{flex-wrap:wrap;}
+.p-cap-note{font-size:12px;color:#8A5A00;background:#FFF4D6;border-radius:8px;padding:4px 8px;align-self:center;}
 .p-side-tg{display:inline-flex;border:1px solid var(--line-strong,#ccc);border-radius:8px;overflow:hidden;flex:none;}
 .p-side-tg button{border:0;background:#fff;font:inherit;font-size:11px;font-weight:700;padding:4px 6px;white-space:nowrap;cursor:pointer;color:var(--slate,#667);}
 .p-side-tg button+button{border-left:1px solid var(--line-strong,#ccc);}
@@ -1489,6 +1490,7 @@ body.pp-cam-on{overflow:hidden}
 .pp-live-v iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
 .pp-live-v.none{display:flex;align-items:center;justify-content:center;color:#ddd;font-size:12px;text-align:center;padding:10px;box-sizing:border-box;}
 .pp-live-open{align-self:flex-start;text-decoration:none;}
+.pp-asg-add{margin:6px 0 2px;} .pp-asg-add small{opacity:.7;margin-left:4px;} .pp-asg-new{font-size:10px;font-weight:800;color:#8A5A00;background:#FFF4D6;border-radius:5px;padding:0 4px;}
 /* ===== 대시보드 ===== */
 .pp-ev-list,.pp-ev-detail,.pp-ev-head,.pp-ev-tip,.pp-ev-row,.pp-d-next,.pp-d-today,.pp-d-grid button,.pp-d-day,.pp-d-pay,.pp-d-notices button,.pp-d-quick button,.pp-d-sec{color:var(--pp-ink,#241F22)}
 .pp-ev-detail .pp-meta>div{color:var(--pp-ink,#241F22)}
@@ -5426,9 +5428,13 @@ function applyPartnerUpdate(db, records, code, op, todayStr){
     var sl = op.slotId ? aa.slots.filter(function(s){ return s.id===op.slotId; })[0] : null;
     if(!sl && op.pos) sl = aa.slots.filter(function(s){ return Number(s.pos)===Number(op.pos); })[0];
     if(!sl){
-      if(aa.slots.length >= 4) return {ok:false, error:'자리를 찾지 못했어요'};
+      if(aa.slots.length >= 8) return {ok:false, error:'한 예식에는 최대 8명까지 배정할 수 있어요'};
       var used0 = {}; aa.slots.forEach(function(s){ used0[s.pos] = 1; }); var np = Number(op.pos)||1; while(used0[np]) np++;
-      sl = {id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), pos: np, role:'', memberId:'', pay:0, paid:false}; aa.slots.push(sl);
+      var sd0 = '';
+      if(/양측|통합/.test(String(rec0.productType||''))){ var gN = aa.slots.filter(function(s){ return s.side==='groom'; }).length, bN = aa.slots.filter(function(s){ return s.side==='bride'; }).length; sd0 = gN <= bN ? 'groom' : 'bride'; }
+      sl = {id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), pos: np, role:'', memberId:'', pay:0, paid:false, side: sd0}; aa.slots.push(sl);
+      var base0 = Number(((setting.slotsByProduct||{})[rec0.productType])) || (rec0.productType==='양측' ? 4 : 2);
+      if(aa.slots.length > base0) aa.cap = Math.max(Number(aa.cap)||0, aa.slots.length);   // 이 예식만 인원을 늘림 (최대 8명)
     }
     if(sl.paid && sl.memberId!==mid) return {ok:false, error:'인건비 지급이 끝난 자리는 통합관리시스템에서 바꿔주세요'};
     if(mid && aa.slots.some(function(s){ return s!==sl && s.memberId===mid; })) return {ok:false, error:(who.name||'')+'님은 이미 이 예식에 배정돼 있어요'};
@@ -7722,9 +7728,10 @@ const PartnerPortal = (function(){
     return ev.confirmed ? '<i class="st ok">확정</i>' : '<i class="st bad">확정 대기</i>';
   }
   /* ===== 대표 전용: 전체 일정에서 자리별 파트너 배정 ===== */
+  const ASG_MAX = 8; const asgExtra = {};   // 대표: 이 예식만 자리 추가 (최대 8명 · 실제 자리는 배정하는 순간 만들어져요)
   function asgHTML(ev){
     if(!allMode || !Array.isArray(view.assignables) || !Array.isArray(ev.slots)) return '';
-    const need = Math.max(ev.need||0, ev.slots.length), slots = ev.slots.slice().sort((a,b)=> a.pos-b.pos);
+    const base = Math.max(ev.need||0, ev.slots.length), need = Math.min(ASG_MAX, base + (asgExtra[ev.recordId]||0)), slots = ev.slots.slice().sort((a,b)=> a.pos-b.pos);
     const rows = []; for(let i=0;i<need;i++){ rows.push(slots[i] || {id:'', pos: (slots.length? Math.max(...slots.map(s=>s.pos)) : 0) + (i - slots.length) + 1, role:'', memberId:''}); }
     const sameDay = {}; (view.allEvents||[]).forEach(x=>{ if(x.date===ev.date && x.recordId!==ev.recordId) (x.slots||[]).forEach(s=>{ if(s.memberId) (sameDay[s.memberId] = sameDay[s.memberId] || []).push((x.weddingTime||'')+' '+(x.venueName||'')); }); });
     const opt = (m, cur, taken)=>{
@@ -7737,11 +7744,12 @@ const PartnerPortal = (function(){
         const grp = Math.floor(((Number(s.pos)||1)-1)/2), gOf = id=> ((view.assignables.find(x=> x.id===id)||{}).gender||'');
         const ffem = cur && gOf(cur)==='F' && rows.some(x=> x!==s && x.memberId && Math.floor(((Number(x.pos)||1)-1)/2)===grp && gOf(x.memberId)==='F');
         const warn = cur && mm ? [((mm.off||[]).indexOf(ev.date)>=0)? '⚠️ 휴무 신청일' : '', sameDay[cur]? '⚠️ 같은 날 '+sameDay[cur].join(', ') : '', ffem? '⚠️ 같은 측 여성만 · 남성 1명 필요' : ''].filter(Boolean).join(' · ') : '';
-        return `<div class="pp-asg-row"><span class="pp-asg-pos">${s.pos}번${s.role? ' · '+e(s.role):''}</span>
+        return `<div class="pp-asg-row"><span class="pp-asg-pos">${s.pos}번${s.role? ' · '+e(s.role):''}${sideNeeded(ev) && s.side ? sideMark(s.side) : ''}${!s.id && s.pos > base ? ' <small class="pp-asg-new">추가</small>' : ''}</span>
           <select data-ppasg="${e(ev.recordId)}" data-slot="${e(s.id||'')}" data-pos="${s.pos}" ${s.paid?'disabled title="인건비 지급 완료 자리"':''}><option value="">— 비어 있음 —</option>${view.assignables.map(m=> opt(m, cur, inEv.has(m.id) && m.id!==cur)).join('')}</select>
           <span class="pp-asg-st ${cur? (s.confirmed?'ok':'wait') : 'none'}">${cur? (s.confirmed? '확정' : '확인 대기') : '빈 자리'}</span>
           ${warn? `<div class="pp-asg-warn">${e(warn)}</div>`:''}</div>`; }).join('')}
-      <p class="pp-asg-tip">배정하면 파트너에게 「배정 확인」 요청이 가고, 통합관리시스템과 계약 시트의 파트너 · 인건비 칸에도 반영돼요.</p></div>`;
+      ${need < ASG_MAX ? `<button class="pp-btn sm pp-asg-add" data-pp="asgAdd" data-rid="${e(ev.recordId)}">+ 자리 추가 <small>${need}/${ASG_MAX}명</small></button>` : `<p class="pp-asg-tip">최대 ${ASG_MAX}명까지 배정할 수 있어요</p>`}
+      <p class="pp-asg-tip">배정하면 파트너에게 「배정 확인」 요청이 가고, 통합관리시스템과 계약 시트의 파트너 · 인건비 칸에도 반영돼요.${sideNeeded(ev)? ' 추가한 자리는 신랑측 · 신부측 인원이 적은 쪽으로 자동 지정돼요(통합관리시스템에서 바꿀 수 있어요).':''} 5번 이후 자리는 계약 시트에 칸이 없어 시스템에만 저장돼요.</p></div>`;
   }
   /* 유튜브 실시간 라이브 — 배정된 예식의 송출 화면을 바로 재생해서 확인 */
   function ytEmbed(url){
@@ -8732,6 +8740,7 @@ const PartnerPortal = (function(){
       }catch(err){ if(err && err.name!=='AbortError') toast('공유하지 못했어요. 다시 시도해 주세요'); }
       return;
     }
+    if(act==='asgAdd'){ const ev0 = eventById(rid); if(!ev0) return; const base = Math.max(ev0.need||0, (ev0.slots||[]).length); if(base + (asgExtra[rid]||0) >= ASG_MAX){ toast(`최대 ${ASG_MAX}명까지 배정할 수 있어요`); return; } asgExtra[rid] = (asgExtra[rid]||0) + 1; render(); toast('빈 자리를 추가했어요 · 파트너를 고르면 저장돼요'); return; }
     if(act==='mySide'){ const {ev} = workEvent(); if(!ev) return; setMySide(ev, v); toast(`${sideLbl(v)} 담당으로 시작해요 · 모든 보고가 ${sideLbl(v)}만 만들어져요`); render(); return; }
     if(act==='mySideReset'){ const {ev} = workEvent(); if(!ev) return; if(!confirm('담당 측을 다시 고를까요?')) return; setMySide(ev, ''); render(); return; }
     if(act==='closeSide' && sheet && sheet.mode==='close'){
@@ -9510,6 +9519,8 @@ function needSide(rec){ return /양측|통합/.test(String((rec&&rec.productType
 function sideForPos(rec, a, pos){ const n = Math.max(2, (a && a.slots ? a.slots.length : 0) || slotLimitFor(rec)); return Number(pos) <= Math.ceil(n/2) ? 'groom' : 'bride'; }
 function roleForPos(rec, pos){ return '파트너'; } // 신랑측·신부측 구분 없이 배정만 표시
 function slotLimitFor(rec){ const n = Number((pSet().slotsByProduct||{})[rec.productType]) || 0; return rec.productType==='양측' ? (n || 4) : Math.max(2, n); }   // 한측 · 통합도 최소 2인 배정
+const ASSIGN_MAX = 8;   // 예식별 최대 배정 인원 (기본 인원보다 늘린 예식은 assignment.cap 에 저장)
+function slotCapFor(rec, a){ return Math.min(ASSIGN_MAX, Math.max(slotLimitFor(rec), Number(a && a.cap) || 0)); }
 function defaultSlots(rec){
   const n = Math.max(1, slotLimitFor(rec));
   return Array.from({length:n}, (_,i)=>({id:uid('s'), pos:i+1, role:roleForPos(rec,i+1), memberId:'', pay:0, paid:false}));
@@ -9517,7 +9528,7 @@ function defaultSlots(rec){
 /* 상품별 배정 인원 맞추기: 양측 4인 · 한측 2인 · 통합 2인 (빈 자리 추가 / 남는 빈 자리 정리 · 배정된 인원은 지우지 않음) */
 function fitSlots(rec, a){
   if(!a || !Array.isArray(a.slots)) return false;
-  const need = Math.max(1, slotLimitFor(rec));
+  const need = Math.max(1, slotCapFor(rec, a));   // 인원을 늘린 예식은 늘린 자리 수까지 유지
   let changed = ensureSlotPos(a);
   const before = a.slots.length;
   a.slots = a.slots.filter(s=> s.memberId || s.pos<=need);
@@ -9867,7 +9878,7 @@ function slotChipsHTML(rec, a){
     const m = memberById(s.memberId) || {name:'(삭제됨)', color:'#999'};
     const r = resp[s.memberId] || {};
     const issues = memberIssues(s.memberId, rec, a);
-    if(s.pos > slotLimitFor(rec)) issues.push(`${rec.productType||''} 예식 기준 ${slotLimitFor(rec)}인 초과 배정`);
+    if(s.pos > slotCapFor(rec, a)) issues.push(`${rec.productType||''} 예식 기준 ${slotCapFor(rec, a)}인 초과 배정`);
     return `<span class="p-slot" ${issues.length?`title="${esc(issues.join(' / '))}" style="border-color:#E3B1A5;"`:(s.fromSheet?'title="구글시트 파트너 항목에서 자동 배정"':'')}>${s.pos<=4?`<b class="p-pos">P${s.pos}</b>`:''}<i style="background:${esc(m.color)}"></i>${esc(m.name)}${s.fromSheet?'<span class="p-sheet">파트너</span>':''} ${isOwner(m)?'':(s.pinned?'<span class="st ok" title="대표 지정 배정 · 자동 확정">📌지정</span>':`<span class="st ${r.confirmed?'ok':''}">${r.confirmed?'✓확인':'⏳'}</span>`)}${s.auto?'<span class="p-auto" title="추천 자동배정">AI</span>':''}${issues.length?' ⚠':''}</span>`;
   }).join('');
 }
@@ -10523,7 +10534,8 @@ function renderAssignEditor(){
       return `<div class="p-side-sum">${rec.productType} 예식 · 담당 측 <b>🤵 신랑측 ${g}명</b> · <b>👰 신부측 ${b}명</b>${none? ` · <span class="p-side-none">미지정 ${none}명</span>`:''} <small>지정한 측은 파트너오피스 일정 · 오늘 업무에 바로 보이고, 그 측만 보고하게 돼요</small></div>`; })() : ''}
     ${slotsHTML}
     <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;">
-      <button class="btn btn-sm" data-ed="addSlot">+ 자리 추가</button>
+      <button class="btn btn-sm" data-ed="addSlot" ${a.slots.length>=ASSIGN_MAX?'disabled':''} title="이 예식만 인원을 늘려요 (최대 ${ASSIGN_MAX}명)">+ 자리 추가 <small>${a.slots.length}/${ASSIGN_MAX}명</small></button>
+      ${a.slots.length > slotLimitFor(rec) ? `<span class="p-cap-note">이 예식만 <b>${a.slots.length}명</b> 배정 (기본 ${slotLimitFor(rec)}명)</span>` : ''}
       <button class="btn btn-sm" data-ed="auto">★ 빈 자리 근거리 인원으로 채우기</button>
       <button class="btn btn-sm btn-ghost" data-ed="resetSlots">상품 기준으로 초기화</button>
       ${needSide(rec) ? `<button class="btn btn-sm btn-ghost" data-ed="sideAuto" title="앞 번호 절반은 신랑측, 뒤 번호 절반은 신부측">🤵👰 자리 순서대로 담당 측 지정</button>` : ''}
@@ -10564,14 +10576,19 @@ function onEditorInput(ev){
 function onEditorClick(ev){
   const el = ev.target.closest('button[data-ed]'); if(!el || !pEditor) return;
   const {a, rec} = pEditor; const k = el.dataset.ed;
-  if(k==='remove'){ a.slots.splice(Number(el.dataset.i),1); }
+  if(k==='remove'){ a.slots.splice(Number(el.dataset.i),1); if(a.cap) a.cap = a.slots.length > slotLimitFor(rec) ? a.slots.length : 0; }
   if(k==='side'){ const sl = a.slots[Number(el.dataset.i)]; sl.side = sl.side===el.dataset.v ? '' : el.dataset.v; }
   if(k==='halfSide'){ a.halfSide = a.halfSide===el.dataset.v ? '' : el.dataset.v; }
   if(k==='sideAuto'){ a.slots.forEach((sl, j)=> sl.side = sideForPos(rec, a, sl.pos || j+1)); showToast('자리 순서대로 신랑측 · 신부측을 지정했어요 — [저장]을 눌러주세요'); }
   if(k==='applyRate'){ const sl=a.slots[Number(el.dataset.i)]; sl.pay = defaultPayFor(memberById(sl.memberId), rec); }
-  if(k==='addSlot'){ ensureSlotPos(a); if(a.slots.length >= slotLimitFor(rec)){ showToast(`${rec.productType||''} 예식은 ${slotLimitFor(rec)}인까지 배정할 수 있어요`); return; } const used=new Set(a.slots.map(s=>s.pos)); let p=1; while(used.has(p)) p++; a.slots.push({id:uid('s'), pos:p, role:roleForPos(rec,p), memberId:'', pay:0, paid:false}); a.slots.sort((x,y)=>x.pos-y.pos); }
+  if(k==='addSlot'){ ensureSlotPos(a);
+    if(a.slots.length >= ASSIGN_MAX){ showToast(`한 예식에는 최대 ${ASSIGN_MAX}명까지 배정할 수 있어요`); return; }
+    const used=new Set(a.slots.map(s=>s.pos)); let p=1; while(used.has(p)) p++;
+    const sd = needSide(rec) ? (()=>{ const g = a.slots.filter(x=> x.side==='groom').length, b = a.slots.filter(x=> x.side==='bride').length; return g<=b ? 'groom' : 'bride'; })() : '';
+    a.slots.push({id:uid('s'), pos:p, role:roleForPos(rec,p), memberId:'', pay:0, paid:false, side: sd}); a.slots.sort((x,y)=>x.pos-y.pos);
+    if(a.slots.length > slotLimitFor(rec)){ a.cap = a.slots.length; showToast(`이 예식만 ${a.slots.length}명으로 늘렸어요 (기본 ${slotLimitFor(rec)}명)${sd? ' · 새 자리는 '+(sd==='groom'?'신랑측':'신부측')+'으로 지정했어요':''}`); } }
   if(k==='auto'){ ensureVenuePositions([rec]).then(()=>{ if(!pEditor) return; if(!a.venuePos && VENUE_POS[venueQuery(rec)]) a.venuePos = VENUE_POS[venueQuery(rec)]; const n=autoFillAssignment(rec, a); showToast(n? `${n}자리를 가까운 인원으로 채웠어요` : '조건에 맞는 추천 인원이 없어요'); renderAssignEditor(); }); return; }
-  if(k==='resetSlots'){ if(!confirm('자리 구성을 상품 기준으로 초기화할까요? (배정 인원이 비워져요)')) return; a.slots = defaultSlots(rec); }
+  if(k==='resetSlots'){ if(!confirm('자리 구성을 상품 기준으로 초기화할까요? (배정 인원이 비워져요)')) return; a.cap = 0; a.slots = defaultSlots(rec); }
   renderAssignEditor();
 }
 
