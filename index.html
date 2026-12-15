@@ -1399,7 +1399,7 @@ body.pp-cam-on{overflow:hidden}
 .pp-st-form{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;}
 .pp-st-form label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:#5A4E46;}
 .pp-st-form label small{font-weight:500;color:#8A7E76;}
-.pp-st-form label:nth-of-type(6){grid-column:1/-1;}
+.pp-st-form label:nth-of-type(8){grid-column:1/-1;}
 .pp-st-form input[type=number],.pp-st-form textarea{font:inherit;font-size:15px;font-weight:600;padding:9px 10px;border:1px solid #DDD3C7;border-radius:10px;background:#FFFDF9;width:100%;box-sizing:border-box;}
 .pp-st-form label.ck{flex-direction:row;align-items:center;gap:6px;color:#C8553D;grid-column:1/-1;}
 .pp-st-form label.ck.force{color:#8A5A00;}
@@ -3355,10 +3355,12 @@ function computeFinancials(r){
   const gx = (typeof guestCalc==='function' && r.type!=='lead') ? guestCalc(r) : {gsd:0, surcharge:0};
   const gsd = gx.gsd||0, sur = gx.surcharge||0;   // 하객규모할인(제외 시 0) · 하객 기준인원 초과 추가금
   const tkt = (r.type!=='lead') ? ticketFeeOf(r) : 0;   // 식권 제작 서비스
-  const balance = base - eb - pd - rd - revC - gsd - deposit + travel + sur + tkt;
+  const stx = (typeof settleGet==='function' && r.type!=='lead') ? settleGet(r) : {};
+  const staff = Number(stx.staffSurcharge)||0, timeS = Number(stx.timeSurcharge)||0;   // 인원추가금 · 시간추가금 (계약 시트)
+  const balance = base - eb - pd - rd - revC - gsd - deposit + travel + sur + tkt + staff + timeS;
   const revD = Number(r.reviewDiscountDay)||0;
   const finalSettlement = balance - revD;
-  return {base, eb, pd, rd, revC, gsd, sur, tkt, deposit, travel, balance, revD, finalSettlement};
+  return {base, eb, pd, rd, revC, gsd, sur, tkt, staff, timeS, deposit, travel, balance, revD, finalSettlement};
 }
 
 function recordStage(r){
@@ -3886,7 +3888,7 @@ function renderSettlement(){
       </div>
       <div class="lb-count">
         <div class="n">${fmtMoney(fin.finalSettlement)}</div>
-        <div class="l">잔금${(fin.revC+fin.revD)? ' − 후기할인 '+fmtMoney(fin.revC+fin.revD).replace('원',''):''}${fin.sur? ' · 초과 +'+fmtMoney(fin.sur).replace('원',''):''}${fin.tkt? ' · 식권 +'+fmtMoney(fin.tkt).replace('원',''):''}${fin.gsd? ' · 규모할인 −'+fmtMoney(fin.gsd).replace('원',''):''}</div>
+        <div class="l">잔금${(fin.revC+fin.revD)? ' − 후기할인 '+fmtMoney(fin.revC+fin.revD).replace('원',''):''}${fin.sur? ' · 초과 +'+fmtMoney(fin.sur).replace('원',''):''}${fin.tkt? ' · 식권 +'+fmtMoney(fin.tkt).replace('원',''):''}${(fin.staff||0)+(fin.timeS||0)? ' · 추가금 +'+fmtMoney((fin.staff||0)+(fin.timeS||0)).replace('원',''):''}${fin.gsd? ' · 규모할인 −'+fmtMoney(fin.gsd).replace('원',''):''}</div>
       </div>
       <button class="map-btn" data-map-id="${r.id}" style="margin-left:14px;">📍 길찾기</button>
       <button class="btn btn-sm ${fin.tkt?'tk-has':''}" data-settle-doc="${r.id}" data-settle-focus="ticket" style="margin-left:8px;" title="식권 제작 서비스 비용 추가">🎟️ 식권${fin.tkt? ' '+fmtMoney(fin.tkt):' 추가'}</button>
@@ -4425,8 +4427,9 @@ function parseRowsToRecords(rows){
     settlementDone: need('정산금완료여부'),
     partnerSheet: [need('파트너'), need('파트너명'), need('담당파트너'), need('파트너이름')].find(i=>i>=0) ?? -1,
     laborCostSheet: [need('인건비'), need('파트너인건비')].find(i=>i>=0) ?? -1,
-    pSlot1: need('파트너1'), pSlot2: need('파트너2'), pSlot3: need('파트너3'), pSlot4: need('파트너4'),
-    pPay1: need('파트너1인건비'), pPay2: need('파트너2인건비'), pPay3: need('파트너3인건비'), pPay4: need('파트너4인건비'),
+    pSlot1: need('파트너1'), pSlot2: need('파트너2'), pSlot3: need('파트너3'), pSlot4: need('파트너4'), pSlot5: need('파트너5'), pSlot6: need('파트너6'), pSlot7: need('파트너7'), pSlot8: need('파트너8'),
+    pPay1: need('파트너1인건비'), pPay2: need('파트너2인건비'), pPay3: need('파트너3인건비'), pPay4: need('파트너4인건비'), pPay5: need('파트너5인건비'), pPay6: need('파트너6인건비'), pPay7: need('파트너7인건비'), pPay8: need('파트너8인건비'),
+    staffSurcharge: need('인원추가금'), timeSurcharge: need('시간추가금'),
     refPayback: need('짝꿍코드추천페이백'),
     revPayback: need('본식후기페이백'),
   };
@@ -4483,6 +4486,8 @@ function parseRowsToRecords(rows){
       partnerCode: (partnerCodeRaw==='-' ? '' : partnerCodeRaw),
       partnerDiscount: IDX.partnerDiscount>=0 ? toNum(row[IDX.partnerDiscount]) : 0,
       travelFee: IDX.travelFee>=0 ? toNum(row[IDX.travelFee]) : 0,
+      ...(IDX.staffSurcharge>=0 ? {staffSurcharge: toNum(row[IDX.staffSurcharge])} : {}),
+      ...(IDX.timeSurcharge>=0 ? {timeSurcharge: toNum(row[IDX.timeSurcharge])} : {}),
       deposit: IDX.deposit>=0 ? toNum(row[IDX.deposit]) : 100000,
       referralCountTotal: IDX.referralCountTotal>=0 ? toNum(row[IDX.referralCountTotal]) : 0,
       referralCountUnder60: IDX.referralCountUnder60>=0 ? toNum(row[IDX.referralCountUnder60]) : 0,
@@ -4496,10 +4501,10 @@ function parseRowsToRecords(rows){
       ...(IDX.laborCostSheet>=0 ? {laborCostSheet: toNum(row[IDX.laborCostSheet])} : {}),
       ...(IDX.revPayback>=0 ? {reviewPayback: (row[IDX.revPayback]===null||row[IDX.revPayback]===undefined||String(row[IDX.revPayback]).trim()==='') ? null : toNum(row[IDX.revPayback])} : {}),
       ...(IDX.refPayback>=0 ? {referralPayback: (row[IDX.refPayback]===null||row[IDX.refPayback]===undefined||String(row[IDX.refPayback]).trim()==='') ? null : toNum(row[IDX.refPayback])} : {}),
-      ...((()=>{ const cols=[IDX.pSlot1,IDX.pSlot2,IDX.pSlot3,IDX.pSlot4]; if(!cols.some(i=>i>=0)) return {};
+      ...((()=>{ const c8 = [IDX.pSlot5,IDX.pSlot6,IDX.pSlot7,IDX.pSlot8].some(i=>i>=0); const cols=[IDX.pSlot1,IDX.pSlot2,IDX.pSlot3,IDX.pSlot4].concat(c8? [IDX.pSlot5,IDX.pSlot6,IDX.pSlot7,IDX.pSlot8] : []); if(!cols.some(i=>i>=0)) return {};
           const names = cols.map(i=> i>=0 ? toStr(row[i]).replace(/^-$/,'') : '');
-          const payCols=[IDX.pPay1,IDX.pPay2,IDX.pPay3,IDX.pPay4];
-          const out = {partnerSlots:names, partner1:names[0], partner2:names[1], partner3:names[2], partner4:names[3], partner: names.filter(Boolean).join(', ')};
+          const payCols=[IDX.pPay1,IDX.pPay2,IDX.pPay3,IDX.pPay4].concat(c8? [IDX.pPay5,IDX.pPay6,IDX.pPay7,IDX.pPay8] : []);
+          const out = {partnerSlots:names, partner: names.filter(Boolean).join(', ')}; names.forEach((nm,k)=> out['partner'+(k+1)] = nm);
           if(payCols.some(i=>i>=0)){ const pays = payCols.map(i=> (i<0 || row[i]===null || row[i]===undefined || String(row[i]).trim()==='') ? null : toNum(row[i]));
             out.partnerPaySlots = pays; pays.forEach((v,k)=> out['laborCost'+(k+1)] = v); if(IDX.laborCostSheet<0) out.laborCost = pays.reduce((t,v)=>t+(v||0),0); }
           return out; })()),
@@ -4878,6 +4883,8 @@ function renderFormInner(rec){
       <div class="calc-row"><span class="lbl">− 계약금</span><span>${fmtMoney(fin.deposit)}</span></div>
       <div class="calc-row"><span class="lbl">+ 출장비</span><span>${fmtMoney(fin.travel)}</span></div>
       ${fin.sur? `<div class="calc-row"><span class="lbl">+ 하객 기준인원 초과 추가금 (정산서)</span><span>${fmtMoney(fin.sur)}</span></div>`:''}
+      ${fin.staff? `<div class="calc-row"><span class="lbl">+ 인원 추가금</span><span>${fmtMoney(fin.staff)}</span></div>`:''}
+      ${fin.timeS? `<div class="calc-row"><span class="lbl">+ 시간 추가금</span><span>${fmtMoney(fin.timeS)}</span></div>`:''}
       <div class="calc-row total"><span class="lbl">잔금(예식 당일 수금액)</span><span>${fmtMoney(fin.balance)}</span></div>
       <div class="calc-row total"><span class="lbl">최종 정산액</span><span>${fmtMoney(fin.finalSettlement)}</span></div>
     `;
@@ -4924,6 +4931,8 @@ function renderFormInner(rec){
         <tr><td class="k">계약금(기납부)</td><td class="v">− ${fmtMoney(fin.deposit)}</td></tr>
         <tr><td class="k">출장비</td><td class="v">+ ${fmtMoney(fin.travel)}</td></tr>
         ${fin.sur? `<tr><td class="k">하객 기준인원 초과 추가금</td><td class="v">+ ${fmtMoney(fin.sur)}</td></tr>`:''}
+        ${fin.staff? `<tr><td class="k">인원 추가금</td><td class="v">+ ${fmtMoney(fin.staff)}</td></tr>`:''}
+        ${fin.timeS? `<tr><td class="k">시간 추가금</td><td class="v">+ ${fmtMoney(fin.timeS)}</td></tr>`:''}
         <tr class="total"><td class="k">최종 정산액</td><td class="v">${fmtMoney(fin.finalSettlement)}</td></tr>
       </table>
 
@@ -5713,7 +5722,7 @@ function buildCustomerView(records, db, code, todayStr, withFile){
 
   // 정산 금액 (통합관리시스템과 같은 계산)
   var settle = rp['settle:'+(myCode ? rkey : ('N:'+String(r.clientName||'').trim()+'|'+String(r.weddingDate||'').trim()))] || {};
-  function pick(f){ return r[f]!==undefined ? r[f] : settle[f]; }
+  function pick(f){ return (r[f]!==undefined && r[f]!==null) ? r[f] : settle[f]; }   // 시트 칸이 비어 있으면 앱에 저장된 값
   var pol = s.guestPolicy || {}; var baseMap = Object.assign({'한측':250,'양측':400,'통합':150}, pol.base||{});
   var unitN = n(pol.unit)||1, price = (pol.price===undefined||pol.price===null||pol.price==='') ? 1000 : n(pol.price);
   if(unitN===50 && price===50000){ unitN = 1; price = 1000; }   // 예전 기본값(50명당 5만원) → 1인당 1,000원
@@ -5729,7 +5738,8 @@ function buildCustomerView(records, db, code, todayStr, withFile){
   var rd = discountCnt * UNIT, revC = n(r.reviewDiscountContract), deposit = n(r.deposit), travel = n(r.travelFee);
   var TKP = {c200:19900, c500:39900, b20:2000, b50:4000, b100:7000}, tko = settle.ticket || {}, tkt = 0;   // 식권 제작 서비스 (커스텀 200·500장 · 기본 20·50·100장)
   Object.keys(TKP).forEach(function(k){ tkt += Math.max(0, Math.floor(n(tko[k]))) * TKP[k]; });
-  var balance = base - eb - pd - rd - revC - gsd - deposit + travel + sur + tkt;
+  var staffS = n(pick('staffSurcharge')), timeS = n(pick('timeSurcharge'));   // 인원추가금 · 시간추가금 (계약 시트 · 비어 있으면 정산 화면에서 넣은 값)
+  var balance = base - eb - pd - rd - revC - gsd - deposit + travel + sur + tkt + staffS + timeS;
   var revD = n(r.reviewDiscountDay);
 
   return {
@@ -5741,7 +5751,7 @@ function buildCustomerView(records, db, code, todayStr, withFile){
     wedding: {date: r.weddingDate||'', time: r.weddingTime||'', venue: r.venueName||'', hall: r.hallName||'', region: r.region||'',
       product: r.productType||'', groomGuests: n(r.groomGuests), brideGuests: n(r.brideGuests), settingsSubmitted: !!r.settingsSubmitted || !!rp['sfdone:'+recordId], settingsSubmittedAt: (rp['sfdone:'+recordId]||{}).at || ''},
     contract: {date: r.contractDate||'', code: myCode, hasFile: !!String(client.contractUrl||'').trim(),
-      amounts: {base: base, earlyBird: eb, partnerDiscount: pd, referralDiscount: rd, reviewContract: revC, guestScaleDiscount: gsd, surcharge: sur, deposit: deposit, travel: travel, ticket: tkt, balance: balance, reviewDay: revD, final: balance - revD},
+      amounts: {base: base, earlyBird: eb, partnerDiscount: pd, referralDiscount: rd, reviewContract: revC, guestScaleDiscount: gsd, surcharge: sur, staffSurcharge: staffS, timeSurcharge: timeS, deposit: deposit, travel: travel, ticket: tkt, balance: balance, reviewDay: revD, final: balance - revD},
       settled: !!r.settlementDone},
     live: (function(){
       var base = String(s.giftBaseUrl || 'https://momentworks.github.io/arrange/').trim();
@@ -8094,7 +8104,7 @@ const PartnerPortal = (function(){
   const stNum = v=> (v===null || v===undefined || String(v).trim()==='') ? null : (Number(String(v).replace(/[^0-9]/g,''))||0);
   function stItem(rid){ return stData && (stData.items||[]).find(x=> x.id===rid); }
   function stDraftOf(it){
-    if(!stDraft[it.id]){ const g = it.guest; stDraft[it.id] = {actual: g.actual, sur: g.surOverride, gsd: g.gsAmount||null, gsRemoved: !!g.gsRemoved, gsForce: !!g.gsForce, note: it.note||''}; }
+    if(!stDraft[it.id]){ const g = it.guest; const a0 = it.amounts||{}; stDraft[it.id] = {actual: g.actual, sur: g.surOverride, gsd: g.gsAmount||null, gsRemoved: !!g.gsRemoved, gsForce: !!g.gsForce, staff: Number(a0.staffSurcharge)||null, timeS: Number(a0.timeSurcharge)||null, note: it.note||''}; }
     return stDraft[it.id];
   }
   function stCalc(it, d){
@@ -8103,8 +8113,9 @@ const PartnerPortal = (function(){
     const sur = d.sur!==null ? d.sur : auto, gsAmount = Number(d.gsd)||0;
     const gsForced = !!(d.gsForce && gsAmount && g.gsMax && actual!==null && actual > g.gsMax);   // 대표 권한: 기준 초과에도 규모할인 적용
     const gsOver = !!(gsAmount && g.gsMax && actual!==null && actual > g.gsMax) && !d.gsForce, gsd = (d.gsRemoved || gsOver) ? 0 : gsAmount;
-    const balance = (Number(a.balance)||0) + (Number(a.guestScaleDiscount)||0) - (Number(a.surcharge)||0) - gsd + sur;
-    return {actual, over, auto, sur, manual: d.sur!==null, gsAmount, gsOver, gsForced, gsd, balance, final: balance - (Number(a.reviewDay)||0)};
+    const staff = Number(d.staff)||0, timeS = Number(d.timeS)||0;   // 인원추가금 · 시간추가금
+    const balance = (Number(a.balance)||0) + (Number(a.guestScaleDiscount)||0) - (Number(a.surcharge)||0) - gsd + sur - (Number(a.staffSurcharge)||0) + staff - (Number(a.timeSurcharge)||0) + timeS;
+    return {actual, over, auto, sur, staff, timeS, manual: d.sur!==null, gsAmount, gsOver, gsForced, gsd, balance, final: balance - (Number(a.reviewDay)||0)};
   }
   function stHeld(it){ return it.date && it.date <= today(); }
   async function stLoad(force){
@@ -8167,6 +8178,8 @@ const PartnerPortal = (function(){
         ${line('출장비', a.travel, '+ ')}
         ${line('식권 제작 서비스', a.ticket, '+ ', '', 'add')}
         ${line('하객 기준인원 초과 추가금', c.sur, '+ ', c.over ? `초과 ${c.over}명 · ${(g.unit===1?'1인당 ':g.unit+'명당 ')+stWon(g.price)}${c.manual?' (조정 금액)':''}` : (c.manual?'조정 금액':''), 'add')}
+        ${line('인원 추가금', c.staff, '+ ', '', 'add')}
+        ${line('시간 추가금', c.timeS, '+ ', '', 'add')}
         ${line('얼리버드 할인', a.earlyBird, '− ')}
         ${line('짝꿍코드 할인', a.partnerDiscount, '− ')}
         ${line('추천 할인', a.referralDiscount, '− ')}
@@ -8216,6 +8229,8 @@ const PartnerPortal = (function(){
       <div class="pp-st-form">
         <label>실제 하객 수<input type="number" inputmode="numeric" min="0" data-stf="actual" data-rid="${e(it.id)}" value="${d.actual===null?'':d.actual}" placeholder="예상 ${it.expected||0}명"></label>
         <label>하객 초과 추가금 <small>비우면 자동 <span data-stauto="${e(it.id)}">${stWon(c.auto)}</span></small><input type="number" inputmode="numeric" min="0" step="1000" data-stf="sur" data-rid="${e(it.id)}" value="${d.sur===null?'':d.sur}" placeholder="자동 계산"></label>
+        <label>인원 추가금<input type="number" inputmode="numeric" min="0" step="1000" data-stf="staff" data-rid="${e(it.id)}" value="${d.staff||''}" placeholder="0"></label>
+        <label>시간 추가금<input type="number" inputmode="numeric" min="0" step="1000" data-stf="timeS" data-rid="${e(it.id)}" value="${d.timeS||''}" placeholder="0"></label>
         <label>하객규모할인 금액<input type="number" inputmode="numeric" min="0" step="1000" data-stf="gsd" data-rid="${e(it.id)}" value="${d.gsd===null?'':d.gsd}" placeholder="0"></label>
         <label class="ck"><input type="checkbox" data-stf="gsRemoved" data-rid="${e(it.id)}" ${d.gsRemoved?'checked':''}> 하객규모할인 직접 제외</label>
         <label class="ck force"><input type="checkbox" data-stf="gsForce" data-rid="${e(it.id)}" ${d.gsForce?'checked':''}> 🔑 대표 권한: 기준 인원을 넘어도 하객규모할인 적용</label>
@@ -8308,11 +8323,11 @@ const PartnerPortal = (function(){
     if(act==='stGsForce'){ const d = stDraftOf(it); if(!(Number(d.gsd)||0)) d.gsd = it.guest.gsSuggest; d.gsForce = true; d.gsRemoved = false; render(); toast('대표 권한으로 하객규모할인을 적용했어요 · [저장]을 눌러 확정해 주세요'); return true; }
     if(act==='stGsApply'){ const d = stDraftOf(it); d.gsd = it.guest.gsSuggest; d.gsRemoved = false; render(); toast('하객규모할인을 넣었어요 · [저장]을 눌러 확정해 주세요'); return true; }
     if(act==='stSave'){ const d = stDraftOf(it), ac = stArr[rid];
-      await stSave(it, {actualGuests:d.actual, guestSurcharge:d.sur, guestScaleDiscount:d.gsd, guestScaleRemoved:d.gsRemoved, guestScaleForce:d.gsForce, note:d.note,
+      await stSave(it, {actualGuests:d.actual, guestSurcharge:d.sur, guestScaleDiscount:d.gsd, guestScaleRemoved:d.gsRemoved, guestScaleForce:d.gsForce, staffSurcharge:d.staff||0, timeSurcharge:d.timeS||0, note:d.note,
         guestsFrom: (ac && ac.guests!==undefined && d.actual===ac.guests) ? 'arrange' : (d.actual===null ? '' : 'manual')}, `${it.name}님 정산서를 저장했어요`); return true; }
     if(act==='stDone'){ if(!confirm(`${it.name}님 정산을 완료 처리할까요? (최종 정산금액 ${stWon(stCalc(it).final)})`)) return true;
       const d = stDraftOf(it);
-      await stSave(it, {actualGuests:d.actual, guestSurcharge:d.sur, guestScaleDiscount:d.gsd, guestScaleRemoved:d.gsRemoved, guestScaleForce:d.gsForce, note:d.note, settlementDone:true}, `${it.name}님 정산 완료 처리했어요`); return true; }
+      await stSave(it, {actualGuests:d.actual, guestSurcharge:d.sur, guestScaleDiscount:d.gsd, guestScaleRemoved:d.gsRemoved, guestScaleForce:d.gsForce, staffSurcharge:d.staff||0, timeSurcharge:d.timeS||0, note:d.note, settlementDone:true}, `${it.name}님 정산 완료 처리했어요`); return true; }
     if(act==='stSend'){ stSend(it, v); return true; }
     return false;
   }
@@ -9661,15 +9676,16 @@ function storeAssignment(rec, a){
 }
 function syncLaborToRecord(rec, a){
   const assigned = a.slots.filter(s=> s.memberId && memberById(s.memberId));
-  const byPos = {}; assigned.forEach(s=>{ if(s.pos>=1 && s.pos<=4) byPos[s.pos] = memberById(s.memberId).name; });
-  const slotNames = [1,2,3,4].map(p=> byPos[p] || '');
+  const byPos = {}; assigned.forEach(s=>{ if(s.pos>=1 && s.pos<=8) byPos[s.pos] = memberById(s.memberId).name; });
+  const SLOTN = (Array.isArray(rec.partnerSlots) && rec.partnerSlots.length>4) || assigned.some(s=> s.pos>4) ? 8 : 4;   // 시트 파트너5~8 열
+  const slotNames = Array.from({length:SLOTN}, (_,i)=> byPos[i+1] || '');
   const names = [...new Set(assigned.map(s=> memberById(s.memberId).name).filter(Boolean))].join(', ');
   let changed = false;
   // 시트 파트너1~4 칸 (배정 자리 번호 그대로)
   slotNames.forEach((nm,i)=>{ if((rec['partner'+(i+1)]||'')!==nm){ rec['partner'+(i+1)] = nm; changed = true; } });
   // 시트 파트너1~4인건비 칸: 자리별 인건비(기본+추가수당). 0원이면 시트에 적힌 값(0 또는 빈칸)을 그대로 둠
-  const prevPays = Array.isArray(rec.partnerPaySlots) ? rec.partnerPaySlots : [null,null,null,null];
-  const payVals = [1,2,3,4].map(p=>{
+  const prevPays = Array.isArray(rec.partnerPaySlots) ? rec.partnerPaySlots : [];
+  const payVals = slotNames.map((_,i)=> i+1).map(p=>{
     const sl = assigned.find(s=> s.pos===p);
     if(!sl) return '';
     const tot = slotTotal(sl);
@@ -9764,7 +9780,7 @@ function resolveMemberByName(n, sum){
    - 앱에서 배정하면 저장 시 시트 파트너1~4에도 기록되어 양쪽이 같은 상태로 유지 */
 function matchSlotColumns(rec, sum){
   const db = ensurePdb();
-  const names = rec.partnerSlots.slice(0,4).map(x=> String(x||'').trim()).map(x=> /^(-+|없음|미정|x|X|해당없음|0)$/.test(x) ? '' : x);
+  const names = rec.partnerSlots.slice(0,8).map(x=> String(x||'').trim()).map(x=> /^(-+|없음|미정|x|X|해당없음|0)$/.test(x) ? '' : x);
   const hadAssign = !!db.assignments[rec.id];
   if(!hadAssign && !names.some(Boolean)) return;
   const members = names.map(n=> n ? resolveMemberByName(n, sum) : null);
@@ -11130,10 +11146,20 @@ var SHEET_FIELD_HEADERS = {
   partner2: '파트너2',
   partner3: '파트너3',
   partner4: '파트너4',
+  partner5: '파트너5',
+  partner6: '파트너6',
+  partner7: '파트너7',
+  partner8: '파트너8',
   laborCost1: '파트너1인건비',
   laborCost2: '파트너2인건비',
   laborCost3: '파트너3인건비',
   laborCost4: '파트너4인건비',
+  laborCost5: '파트너5인건비',
+  laborCost6: '파트너6인건비',
+  laborCost7: '파트너7인건비',
+  laborCost8: '파트너8인건비',
+  staffSurcharge: '인원추가금',            // 정산: 인원 추가금 (기본 배정 인원보다 늘린 예식 등)
+  timeSurcharge: '시간추가금',             // 정산: 시간 추가금
   laborCost: '인건비',             // (예전 합계 열 · 없으면 파트너1~4인건비 합계로 계산)
   referralPayback: '짝꿍코드추천페이백', // 추천 페이백 - 이미 지급한 금액
   reviewPayback: '본식후기페이백',        // 본식후기 페이백 - 이미 지급한 금액
@@ -11145,7 +11171,7 @@ var SHEET_FIELD_HEADERS = {
   actualGuests: '실제하객수',              // 정산서: 실제 하객 수 (열이 있을 때만)
   guestScaleDiscount: '하객규모할인금액',   // 정산서: 하객규모할인 금액
   guestScaleRemoved: '하객규모할인제외',    // 정산서: 하객규모할인 제외 O/X
-  guestSurcharge: '하객초과추가금',         // 정산서: 하객 기준인원 초과 추가금 (빈칸이면 자동 계산)
+  guestSurcharge: '기준하객초과추가금',     // 정산서: 하객 기준인원 초과 추가금 (빈칸이면 자동 계산)
   settingsSentNotified: '설정서 발송여부',
   settingsSubmitted: '설정서 제출여부',
   reviewCountContract: '계약후기 갯수',
@@ -11158,11 +11184,11 @@ var SHEET_FIELD_KEYS = Object.keys(SHEET_FIELD_HEADERS);
 var DATE_FIELDS = { contractDate: true, weddingDate: true, cancelDate: true };
 var TIME_FIELDS = { weddingTime: true };
 var OX_STRING_FIELDS = { earlyBird: true };
-var PAY_SLOT_FIELDS = { laborCost1: true, laborCost2: true, laborCost3: true, laborCost4: true, referralPayback: true, reviewPayback: true, actualGuests: true, guestScaleDiscount: true, guestSurcharge: true }; // 빈칸('')과 0을 구분하는 금액
+var PAY_SLOT_FIELDS = { laborCost1: true, laborCost2: true, laborCost3: true, laborCost4: true, laborCost5: true, laborCost6: true, laborCost7: true, laborCost8: true, referralPayback: true, reviewPayback: true, actualGuests: true, guestScaleDiscount: true, guestSurcharge: true }; // 빈칸('')과 0을 구분하는 금액
 var OX_BOOL_FIELDS = { settlementDone: true, settingsSentNotified: true, settingsSubmitted: true, cancelled: true, weddingDone: true, guestScaleRemoved: true };
 var NUM_FIELDS = {
   groomGuests: true, brideGuests: true, baseAmount: true,
-  earlyBirdDiscount: true, partnerDiscount: true, travelFee: true, deposit: true,
+  earlyBirdDiscount: true, partnerDiscount: true, travelFee: true, deposit: true, staffSurcharge: true, timeSurcharge: true,
   referralCountTotal: true, referralCountUnder60: true,
   reviewCountContract: true, reviewCountDay: true,
   laborCost: true,
@@ -11833,6 +11859,8 @@ function contractsFromContext_(ctx) {
       partnerCode: partnerRaw === '-' ? '' : partnerRaw,
       partnerDiscount: IDX.partnerDiscount >= 0 ? toNum_(row[IDX.partnerDiscount]) : 0,
       travelFee: IDX.travelFee >= 0 ? toNum_(row[IDX.travelFee]) : 0,
+      staffSurcharge: IDX.staffSurcharge >= 0 ? toNum_(row[IDX.staffSurcharge]) : undefined,   // 인원추가금 (열이 없으면 앱 정산 값)
+      timeSurcharge: IDX.timeSurcharge >= 0 ? toNum_(row[IDX.timeSurcharge]) : undefined,     // 시간추가금
       deposit: IDX.deposit >= 0 ? toNum_(row[IDX.deposit]) : 100000,
       referralCountTotal: IDX.referralCountTotal >= 0 ? toNum_(row[IDX.referralCountTotal]) : 0,
       referralCountUnder60: IDX.referralCountUnder60 >= 0 ? toNum_(row[IDX.referralCountUnder60]) : 0,
@@ -11862,11 +11890,12 @@ function contractsFromContext_(ctx) {
     if (IDX.balanceDue >= 0) rec.balanceDue = toNum_(row[IDX.balanceDue]);
     if (IDX.weddingDone >= 0) rec.weddingDone = toStr_(row[IDX.weddingDone]) === 'O';
     if (IDX.guestScaleRemoved >= 0) rec.guestScaleRemoved = toStr_(row[IDX.guestScaleRemoved]) === 'O';
-    // 파트너1~4 (자리별 이름)
+    // 파트너1~8 (자리별 이름 · 5~8은 열이 있을 때만)
     var hasSlotCols = IDX.partner1 >= 0 || IDX.partner2 >= 0 || IDX.partner3 >= 0 || IDX.partner4 >= 0;
+    var slotN = (IDX.partner5 >= 0 || IDX.partner6 >= 0 || IDX.partner7 >= 0 || IDX.partner8 >= 0) ? 8 : 4;
     if (hasSlotCols) {
       var slots = [];
-      for (var k = 1; k <= 4; k++) {
+      for (var k = 1; k <= slotN; k++) {
         var ci = IDX['partner' + k];
         var nm = ci >= 0 ? toStr_(row[ci]) : '';
         if (nm === '-') nm = '';
@@ -11877,7 +11906,7 @@ function contractsFromContext_(ctx) {
       if (IDX.partner < 0) rec.partner = slots.filter(function (x) { return x; }).join(', ');
       // 파트너1~4인건비 (빈칸은 null)
       var pays = [], paySum = 0, hasPayCols = false;
-      for (var q = 1; q <= 4; q++) {
+      for (var q = 1; q <= slotN; q++) {
         var pi = IDX['laborCost' + q];
         if (pi >= 0) hasPayCols = true;
         var raw = pi >= 0 ? row[pi] : '';
@@ -12785,7 +12814,7 @@ function settleItem_(records, dbTmp, r, todayStr, i) {
   try { cv = buildCustomerView(records, dbTmp, 'ZZSETTLEOFFICE' + i, todayStr); } finally { if (had) rp[ck] = old; else delete rp[ck]; }
   if (!cv || !cv.ok) return null;
   var settle = rp['settle:' + settleKeyOf_(r)] || {};
-  var pick = function (f) { return r[f] !== undefined ? r[f] : settle[f]; };
+  var pick = function (f) { return (r[f] !== undefined && r[f] !== null) ? r[f] : settle[f]; };
   var nv = function (v) { return (v === null || v === undefined || v === '') ? null : n(v); };
   var pol = s.guestPolicy || {}, baseMap = Object.assign({ '한측': 250, '양측': 400, '통합': 150 }, pol.base || {});
   var unitN = n(pol.unit) || 1, price = (pol.price === undefined || pol.price === null || pol.price === '') ? 1000 : n(pol.price);
@@ -12823,7 +12852,7 @@ function settleUpdate_(db, records, rid, patch) {
   var r = (records || []).filter(function (x) { return x && x.id === rid && x.type === 'contract'; })[0];
   if (!r) return { ok: false, error: '계약을 찾지 못했어요' };
   patch = patch || {};
-  var F = { actualGuests: 'num', guestSurcharge: 'num', guestScaleDiscount: 'num', guestScaleRemoved: 'bool', guestScaleForce: 'bool' };
+  var F = { actualGuests: 'num', guestSurcharge: 'num', guestScaleDiscount: 'num', guestScaleRemoved: 'bool', guestScaleForce: 'bool', staffSurcharge: 'num', timeSurcharge: 'num' };
   var upd = { type: 'contract', id: r.id, contractCode: r.contractCode, clientName: r.clientName, weddingDate: r.weddingDate }, toSheet = false, toDb = false;
   db.referralPay = db.referralPay || {};
   var k = 'settle:' + settleKeyOf_(r), fb = {};
@@ -12996,7 +13025,7 @@ function syncSheetPartners_(rid, db) {
   if (!rec || !a) return;
   var mem = {}; (db.members || []).forEach(function (m) { mem[m.id] = m; });
   var upd = { type: 'contract', id: rec.id, contractCode: rec.contractCode, clientName: rec.clientName, weddingDate: rec.weddingDate }, names = [];
-  [1, 2, 3, 4].forEach(function (p) {
+  [1, 2, 3, 4, 5, 6, 7, 8].forEach(function (p) {   // 파트너5~8 열이 없으면 쓰지 않음
     var s = (a.slots || []).filter(function (x) { return Number(x.pos) === p && x.memberId && mem[x.memberId]; })[0];
     upd['partner' + p] = s ? (mem[s.memberId].name || '') : '';
     var tot = s ? (Number(s.pay) || 0) + (Number(s.allowance) || 0) : 0;
@@ -13836,14 +13865,15 @@ function finRowOf(rec){
   const done = !!(dd && dd.diff < 0);
   const ref = paybackOf('referral', rec), rev = paybackOf('review', rec);
   const lab = finLaborOf(rec);
-  const gross = f.base + f.travel + (f.sur||0);
+  const xtra = (f.staff||0) + (f.timeS||0);   // 인원추가금 + 시간추가금
+  const gross = f.base + f.travel + (f.sur||0) + xtra;
   const discounts = f.eb + f.pd + f.rd + f.revC + (f.gsd||0);
   const net = gross - discounts;
   const payback = ref.owed + rev.owed;
   const real = net - payback;
   const labor = lab.partner + lab.owner;
   return {
-    rec, done, count:1, base:f.base, travel:f.travel, sur:f.sur||0, gross,
+    rec, done, count:1, base:f.base, travel:f.travel, sur:f.sur||0, xtra, gross,
     eb:f.eb, pd:f.pd, rd:f.rd, revC:f.revC, gsd:f.gsd||0, discounts, net,
     refPb:ref.owed, revPb:rev.owed, payback, real,
     laborPartner:lab.partner, laborOwner:lab.owner, laborBase:lab.base, allowance:lab.allowance, labor,
@@ -13855,7 +13885,7 @@ function finRowOf(rec){
     pbDue: ref.remaining + rev.remaining
   };
 }
-const FIN_SUM_KEYS = ['count','base','travel','sur','gross','eb','pd','rd','revC','gsd','discounts','net','refPb','revPb','payback','real','laborPartner','laborOwner','laborBase','allowance','labor','profit','deposit','balance','settled','unsettled','pbPaid','pbDue'];
+const FIN_SUM_KEYS = ['count','base','travel','sur','xtra','gross','eb','pd','rd','revC','gsd','discounts','net','refPb','revPb','payback','real','laborPartner','laborOwner','laborBase','allowance','labor','profit','deposit','balance','settled','unsettled','pbPaid','pbDue'];
 function finSum(rows){ const o = {}; FIN_SUM_KEYS.forEach(k=> o[k] = rows.reduce((t,r)=> t + (Number(r[k])||0), 0)); o.rows = rows; o.doneCount = rows.filter(r=>r.done).length; return o; }
 
 function finYears(){
@@ -13884,6 +13914,7 @@ const FIN_LINES = [
   {g:'sales', k:'base', label:'기준금액', sub:true},
   {g:'sales', k:'travel', label:'출장비', sub:true},
   {g:'sales', k:'sur', label:'하객 초과 추가금', sub:true},
+  {g:'sales', k:'xtra', label:'인원 · 시간 추가금', sub:true},
   {g:'sales', k:'gross', label:'총매출', strong:true},
   {g:'sales', k:'eb', label:'(−) 얼리버드 할인', sub:true, neg:true},
   {g:'sales', k:'pd', label:'(−) 짝꿍코드 할인', sub:true, neg:true},
@@ -13997,7 +14028,7 @@ function finCsv(){
      없으면 서버의 파트너 데이터에 함께 보관
    · 인쇄 / PDF 저장 (브라우저 인쇄 → PDF로 저장)
 ========================================================= */
-const SETTLE_FIELDS = {actualGuests:'num', guestScaleDiscount:'num', guestScaleRemoved:'bool', guestScaleForce:'bool', guestSurcharge:'num'};   // guestScaleForce: 대표 권한으로 기준 인원 초과여도 규모할인 적용
+const SETTLE_FIELDS = {actualGuests:'num', guestScaleDiscount:'num', guestScaleRemoved:'bool', guestScaleForce:'bool', guestSurcharge:'num', staffSurcharge:'num', timeSurcharge:'num'};   // staffSurcharge 인원추가금 · timeSurcharge 시간추가금 (시트 열이 있으면 시트)   // guestScaleForce: 대표 권한으로 기준 인원 초과여도 규모할인 적용
 const GS_SCALE_RULE = {max:{'한측':100,'양측':200}, amt:{'한측':30000,'양측':50000}};   // 하객규모할인 기준 (초과 시 할인 제외)
 function guestPolicyDefaults(){ return {base:{'한측':250,'양측':400,'통합':150}, unit:1, price:1000, account:'', note:''}; }
 function guestUnitText(pol){ return (pol.unit===1 ? '1인당 ' : pol.unit+'명당 ') + fmtMoney(pol.price); }
@@ -14015,7 +14046,7 @@ function settleGet(rec){
     ? RECORDS.find(r=> r!==rec && ((rec.id && r.id===rec.id) || (rec.contractCode && r.contractCode===rec.contractCode))) : null;
   const out = {};
   Object.keys(SETTLE_FIELDS).forEach(f=>{
-    const v = rec[f]!==undefined ? rec[f] : (saved && saved[f]!==undefined ? saved[f] : fb[f]);
+    const v = (rec[f]!==undefined && rec[f]!==null) ? rec[f] : (saved && saved[f]!==undefined && saved[f]!==null ? saved[f] : fb[f]);   // 시트 칸이 비어 있으면 앱에 저장된 값
     out[f] = SETTLE_FIELDS[f]==='bool' ? !!v : ((v===''||v===null||v===undefined) ? null : Number(v)||0);
   });
   out.note = fb.note || '';
@@ -14048,7 +14079,7 @@ async function settleSave(rec, patch){
   const fb = Object.assign({}, db.referralPay[k]||{});
   Object.keys(patch).forEach(f=>{
     const v = patch[f];
-    if(SETTLE_FIELDS[f] && rec[f]!==undefined){ rec[f] = SETTLE_FIELDS[f]==='bool' ? !!v : (v===null||v==='' ? null : Number(v)||0); toSheet = true; }
+    if(SETTLE_FIELDS[f] && rec[f]!==undefined){ rec[f] = SETTLE_FIELDS[f]==='bool' ? !!v : (v===null||v==='' ? null : Number(v)||0); toSheet = true; if(fb[f]!==undefined){ delete fb[f]; toPdb = true; } }
     else { fb[f] = v; toPdb = true; }
   });
   if(toSheet){ markDirty(rec); }
@@ -14232,6 +14263,8 @@ function settleDocHTML(rec, ov){
       ${line('출장비', f.travel, {plus:true})}
       ${ticketLines(rec).map(it=> line(`식권 제작 · ${it.name} ${it.qty}장`, it.amt, {plus:true, cls:'add tk', sub: `${it.n}세트 × ${fmtMoney(it.price)}`})).join('')}
       ${line('하객 기준인원 초과 추가금', g.surcharge, {plus:true, cls:'add', sub: g.over ? `초과 ${g.over}명 · ${guestUnitText(pol)}${g.manual?' (조정 금액)':''}` : (g.manual?'조정 금액':'')})}
+      ${line('인원 추가금', f.staff, {plus:true, cls:'add'})}
+      ${line('시간 추가금', f.timeS, {plus:true, cls:'add'})}
       ${line('얼리버드 할인', f.eb, {minus:true})}
       ${line('짝꿍코드 할인', f.pd, {minus:true})}
       ${line('추천 할인', f.rd, {minus:true})}
@@ -14257,6 +14290,8 @@ function settleFormHTML(rec){
     <div class="sd-arr" id="sdArr"><span id="sdArrMsg">📒 축의금 내역정리 하객 수 확인 중…</span><button type="button" class="btn btn-sm" id="sdArrBtn">내역정리 하객 수 불러오기</button></div>
     <div class="sd-hint">기준 ${g.base||'-'}명 · ${guestUnitText(pol)} 추가 → 자동 계산 <b id="sdAuto">${fmtMoney(g.auto)}</b></div>
     <label>하객 초과 추가금<input type="number" min="0" step="1000" id="sdSurcharge" value="${st.guestSurcharge===null?'':st.guestSurcharge}" placeholder="비워두면 자동 ${fmtMoney(g.auto)}"></label>
+    <label>인원 추가금 <span class="hint">계약 시트 「인원추가금」</span><input type="number" min="0" step="1000" id="sdStaff" value="${st.staffSurcharge||''}" placeholder="0"></label>
+    <label>시간 추가금 <span class="hint">계약 시트 「시간추가금」</span><input type="number" min="0" step="1000" id="sdTime" value="${st.timeSurcharge||''}" placeholder="0"></label>
     <label>하객규모할인 금액<input type="number" min="0" step="1000" id="sdGsd" value="${st.guestScaleDiscount===null?'':st.guestScaleDiscount}" placeholder="0"></label>
     <label class="sd-check"><input type="checkbox" id="sdGsRemoved" ${st.guestScaleRemoved?'checked':''}> 하객규모할인 제외 (정산 시 할인 삭제)</label>
     <label class="sd-check sd-force"><input type="checkbox" id="sdGsForce" ${st.guestScaleForce?'checked':''}> 🔑 대표 권한: 기준 인원(한측 100 · 양측 200명)을 넘어도 하객규모할인 적용</label>
@@ -14302,7 +14337,7 @@ function openSettleDoc(id, focus){
   const val = id=>{ const v = document.getElementById(id).value; return v==='' ? null : Number(v); };
   const tkVal = ()=>{ const o = {}; document.querySelectorAll('#sdTicket [data-tk]').forEach(i=>{ const n = Math.max(0, Math.floor(Number(i.value)||0)); if(n) o[i.dataset.tk] = n; }); return o; };
   const preview = ()=>{ // 저장 전 미리보기 (저장하지 않음)
-    const fields = {actualGuests:val('sdActual'), guestSurcharge:val('sdSurcharge'), guestScaleDiscount:val('sdGsd'), guestScaleRemoved:document.getElementById('sdGsRemoved').checked, guestScaleForce:document.getElementById('sdGsForce').checked};
+    const fields = {actualGuests:val('sdActual'), guestSurcharge:val('sdSurcharge'), staffSurcharge:val('sdStaff')||0, timeSurcharge:val('sdTime')||0, guestScaleDiscount:val('sdGsd'), guestScaleRemoved:document.getElementById('sdGsRemoved').checked, guestScaleForce:document.getElementById('sdGsForce').checked};
     const tmp = Object.assign({}, rec, fields, {__ticket: tkVal()});
     document.getElementById('sdTkSum').textContent = fmtMoney(ticketFeeOf(tmp));
     document.getElementById('settleDocWrap').innerHTML = settleDocHTML(tmp, {note: document.getElementById('sdNote').value});
@@ -14345,7 +14380,7 @@ function openSettleDoc(id, focus){
   }
   document.getElementById('sdKakao').addEventListener('click', ()=> openSettleSend(rec, 'kakao'));
   document.getElementById('sdSms').addEventListener('click', ()=> openSettleSend(rec, 'sms'));
-  ['sdActual','sdSurcharge','sdGsd','sdGsRemoved','sdNote'].forEach(x=> document.getElementById(x).addEventListener('input', preview));
+  ['sdActual','sdSurcharge','sdGsd','sdGsRemoved','sdNote','sdStaff','sdTime'].forEach(x=> document.getElementById(x).addEventListener('input', preview));
   document.querySelectorAll('#sdTicket [data-tk]').forEach(i=> i.addEventListener('input', preview));
   document.querySelectorAll('#sdTicket [data-tkstep]').forEach(b=> b.addEventListener('click', ()=>{ const i = document.querySelector(`#sdTicket [data-tk="${b.dataset.k}"]`); i.value = Math.max(0, (Number(i.value)||0) + Number(b.dataset.tkstep)) || ''; preview(); }));
   if(focus==='ticket'){ const t = document.getElementById('sdTicket'); if(t){ t.classList.add('focus'); setTimeout(()=>{ try{ t.scrollIntoView({block:'center', behavior:'smooth'}); }catch(_){} }, 60); } }
@@ -14353,7 +14388,7 @@ function openSettleDoc(id, focus){
   document.getElementById('sdGsForce').addEventListener('change', preview);
   document.getElementById('sdSave').addEventListener('click', async ()=>{
     const ac = SETTLE_ARR[rec.id];
-    await settleSave(rec, {guestsFrom: (ac && ac.guests!==undefined && val('sdActual')===ac.guests) ? 'arrange' : (val('sdActual')===null ? '' : 'manual'), actualGuests:val('sdActual'), guestSurcharge:val('sdSurcharge'), guestScaleDiscount:val('sdGsd'), guestScaleRemoved:document.getElementById('sdGsRemoved').checked, guestScaleForce:document.getElementById('sdGsForce').checked, note:document.getElementById('sdNote').value, ticket: tkVal()});
+    await settleSave(rec, {guestsFrom: (ac && ac.guests!==undefined && val('sdActual')===ac.guests) ? 'arrange' : (val('sdActual')===null ? '' : 'manual'), actualGuests:val('sdActual'), guestSurcharge:val('sdSurcharge'), staffSurcharge:val('sdStaff')||0, timeSurcharge:val('sdTime')||0, guestScaleDiscount:val('sdGsd'), guestScaleRemoved:document.getElementById('sdGsRemoved').checked, guestScaleForce:document.getElementById('sdGsForce').checked, note:document.getElementById('sdNote').value, ticket: tkVal()});
     showToast(`${rec.clientName}님 정산서를 저장했어요`); openSettleDoc(id);
   });
   document.getElementById('sdPrint').addEventListener('click', ()=>{
@@ -14569,6 +14604,8 @@ const CustomerPortal = (function(){
         ${row('출장비', a.travel, '', '+ ')}
         ${row('식권 제작 서비스', a.ticket, '', '+ ')}
         ${row('하객 기준인원 초과 추가금', a.surcharge, '', '+ ')}
+        ${row('인원 추가금', a.staffSurcharge, '', '+ ')}
+        ${row('시간 추가금', a.timeSurcharge, '', '+ ')}
         ${row('얼리버드 할인', a.earlyBird, 'minus', '− ')}
         ${row('짝꿍코드 할인', a.partnerDiscount, 'minus', '− ')}
         ${row('추천 할인 (짝꿍코드)', a.referralDiscount, 'minus', '− ')}
