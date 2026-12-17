@@ -3022,6 +3022,52 @@ tr.mw-new-row>td:first-child{box-shadow:inset 4px 0 0 #E0A526;}
 .pp .pp-quick button{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border:1px solid var(--m-line);border-radius:14px;padding:10px 4px 9px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;}
 .pp .pp-quick button:active{background:var(--m-soft);}
 .pp .pp-quick i{font-style:normal;font-size:20px;} .pp .pp-quick span{font-size:11.5px;font-weight:700;color:var(--m-ink);white-space:nowrap;}
+
+/* ===== 홈: 이번 주 예식별 꼭 기억할 3가지 ===== */
+.pp .pp-wr{margin:10px 0 4px;}
+.pp .pp-wr-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 2px 8px;} .pp .pp-wr-h b{font-size:14px;font-weight:800;letter-spacing:-.02em;} .pp .pp-wr-h small{font-size:11.5px;color:var(--m-sub);font-weight:700;white-space:nowrap;}
+.pp .pp-wr-i{margin-bottom:12px;}
+.pp .pp-wr-m{display:flex;align-items:center;gap:8px;margin:0 2px 6px;flex-wrap:wrap;}
+.pp .pp-wr-m em{font-style:normal;font-size:12px;font-weight:800;background:var(--m-ink);color:#fff;border-radius:999px;padding:3px 10px;} .pp .pp-wr-m em.soon{background:#B23A22;}
+.pp .pp-wr-m span{font-size:12px;color:var(--m-sub);font-weight:600;}
+.pp .pp-wr-i .pp-r3{margin:0;}
+
+/* ===== 꼭 기억할 3가지: 예식장 · 신랑 · 신부 강조 ===== */
+.pp .pp-r3-v{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid #F1EADC;margin-bottom:10px;}
+.pp .pp-r3-v i{font-style:normal;font-size:20px;width:40px;height:40px;border-radius:12px;background:#F6EFE3;display:flex;align-items:center;justify-content:center;flex:none;}
+.pp .pp-r3-v div{min-width:0;display:flex;flex-direction:column;}
+.pp .pp-r3-v small{font-size:11px;color:var(--m-sub);font-weight:700;}
+.pp .pp-r3-v b{font-size:18px;font-weight:800;letter-spacing:-.03em;color:var(--m-ink);line-height:1.3;word-break:keep-all;}
+.pp .pp-r3-v span{font-size:12.5px;color:#5E564E;font-weight:600;}
+.pp .pp-r3-cp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;} .pp .pp-r3-cp.one{grid-template-columns:1fr;}
+.pp .pp-r3-p{border-radius:12px;padding:9px 11px;background:var(--m-soft);border:1px solid transparent;min-width:0;display:flex;flex-direction:column;gap:1px;}
+.pp .pp-r3-p small{font-size:11px;font-weight:800;color:var(--m-sub);}
+.pp .pp-r3-p b{font-size:17px;font-weight:800;letter-spacing:-.02em;color:var(--m-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pp .pp-r3-p b span{font-size:12px;font-weight:600;color:var(--m-sub);margin-left:2px;} .pp .pp-r3-p b span.na{font-size:13px;margin:0;}
+.pp .pp-r3-p em{font-style:normal;font-size:10.5px;font-weight:800;align-self:flex-start;border-radius:999px;padding:1px 7px;margin-top:2px;background:#fff;color:var(--m-sub);}
+.pp .pp-r3-p.groom{background:#EEF4FC;} .pp .pp-r3-p.groom small{color:#2B5797;}
+.pp .pp-r3-p.bride{background:#FCEFF4;} .pp .pp-r3-p.bride small{color:#993556;}
+.pp .pp-r3-p.groom.hl{border-color:#2B5797;} .pp .pp-r3-p.groom.hl em{background:#2B5797;color:#fff;}
+.pp .pp-r3-p.bride.hl{border-color:#993556;} .pp .pp-r3-p.bride.hl em{background:#993556;color:#fff;}
+.pp .pp-r3-cp.one .pp-r3-p{background:#F6EFE3;} .pp .pp-r3-cp.one .pp-r3-p em{background:transparent;padding:0;font-weight:600;}
+.pp .pp-r3-p.off{opacity:.55;}
+.pp .pp-r3 .pp-r3-h{margin-top:2px;}
+
+/* ===== 홈: 다음 출근 · 대중교통/자동차 출발 시간 ===== */
+.pp .pp-cd-tr0{margin-top:10px;}
+.pp .pp-cd-go{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;background:#fff;color:#2A1F23;border-radius:12px;padding:11px 12px;font-size:14px;font-weight:800;text-align:center;}
+.pp .pp-cd-go small{font-size:11.5px;font-weight:600;color:#7A6E66;}
+.pp .pp-cd-wait{display:block;font-size:12.5px;color:#F3DFA9;font-weight:600;line-height:1.5;}
+.pp .pp-cd-err{font-size:12px;color:#FFC9BD;margin-top:6px;}
+.pp .pp-cd-tr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+.pp .pp-cd-m{background:#fff;border-radius:12px;padding:9px 11px;display:flex;flex-direction:column;gap:1px;min-width:0;}
+.pp .pp-cd-m span{font-size:12px !important;color:#5E564E !important;font-weight:800 !important;} .pp .pp-cd-m span em{display:block;font-style:normal;font-weight:600;color:#8A8178;font-size:11px;}
+.pp .pp-cd .pp-cd-m b{font-size:22px !important;color:#1D1A1B !important;font-weight:800;letter-spacing:-.03em;line-height:1.2;} .pp .pp-cd-m b i{display:block;font-style:normal;font-size:11.5px;font-weight:700;color:#8A8178;letter-spacing:0;} .pp .pp-cd-m b small.u{font-size:12px !important;color:#5E564E !important;font-weight:700;}
+.pp .pp-cd .pp-cd-m > small{font-size:11.5px !important;color:#2F7D57 !important;font-weight:700;}
+.pp .pp-cd-m.late > small{color:#C0432A !important;} .pp .pp-cd-m.late{box-shadow:inset 0 0 0 2px #E0533D;}
+.pp .pp-cd-sum{font-size:11.5px;color:#F2E9EA;background:rgba(255,255,255,.08);border-radius:10px;padding:7px 9px;margin-top:8px;line-height:1.5;}
+.pp .pp-cd-ft{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:11px;color:#D9CBC4;}
+.pp .pp-cd-acts{display:flex;gap:6px;} .pp .pp-cd-acts a,.pp .pp-cd-acts button{all:unset;cursor:pointer;font-size:11.5px;font-weight:700;color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px 9px;}
 </style>
 </head>
 <body>
@@ -8081,7 +8127,7 @@ const PartnerPortal = (function(){
   /* ===== 출발 안내 ===== */
   let dep = null, depBusy = false, depErr = '', depFor = '';
   function depMode(){ try{ return localStorage.getItem('pp_dep_mode') || 'transit'; }catch(_){ return 'transit'; } }
-  function depUpd(){ const el = root && root.querySelector('#ppDep'); if(el){ const ev = eventById(depFor); if(ev) el.outerHTML = depHTML(ev); } }
+  function depUpd(){ const el = root && root.querySelector('#ppDep'); if(el){ const ev = eventById(depFor); if(ev) el.outerHTML = depHTML(ev); } const cd = root && root.querySelector('#ppCd'); if(cd && cdEv){ const ev2 = eventById(cdEv.recordId) || cdEv; cd.outerHTML = cdBlock(ev2); } }
   function depFetch(rid){
     if(depBusy || !H.onDepart) return;
     depFor = rid; depBusy = true; depErr = ''; depUpd();
@@ -8134,9 +8180,38 @@ const PartnerPortal = (function(){
     if(v('gift_yn')==='있음') out.push(['🎁','답례품', [v('gift_type'), v('gift_place')].filter(Boolean).join(' · ') || '답례품이 있어요']);
     return out.slice(0,3);
   }
+  /* ===== 홈: 이번 주 모든 예정 예식의 「꼭 기억할 3가지」 ===== */
+  function weekRememberHTML(t, act, focus){
+    const dow = parseD(t).getDay(), sun = addDays(t, dow===0 ? 0 : 7-dow);   // 월~일 주차 기준
+    let list = act.filter(x=> x!==focus && x.date>=t && x.date<=sun), label = '이번 주';
+    if(!list.length){ const nMon = addDays(sun, 1), nSun = addDays(sun, 7); list = act.filter(x=> x.date>=nMon && x.date<=nSun); label = '다음 주'; }
+    list = list.slice().sort(byTime);
+    if(!list.length) return '';
+    const rng = `${fdate(list[0].date)}${list.length>1 && list[list.length-1].date!==list[0].date? ' ~ '+fdate(list[list.length-1].date) : ''}`;
+    return `<div class="pp-wr"><div class="pp-wr-h"><b>📌 ${label} 예식 · 꼭 기억할 3가지</b><small>${list.length}건 · ${rng}</small></div>
+      ${list.map(ev=>{
+        const n = diffDays(t, ev.date), sd = evSide(ev);
+        const tag = `${fdate(ev.date)} ${n===0? '오늘' : n===1? '내일' : 'D-'+n}`;
+        return `<div class="pp-wr-i"><div class="pp-wr-m"><em class="${n<=1?'soon':''}">${tag}</em><span>출근 ${e(ev.callTime||'-')} · 예식 ${e(ev.weddingTime||'-')}${ev.productType? ' · '+e(ev.productType):''}${sd? (sd==='groom'?' · 🤵 신랑측':' · 👰 신부측'):''}</span></div>${rememberHTML(ev, '')}</div>`;
+      }).join('')}</div>`;
+  }
+  function coupleOf(ev){
+    const inf = ev.info || {}, h = halfOf(ev), cn = String(ev.clientName||'').trim();
+    let g = String(inf.groomName||'').trim(), b = String(inf.brideName||'').trim();
+    if(!g && !b && cn){ if(h==='bride') b = cn; else if(h==='groom') g = cn; else return {g:'', b:'', client:cn}; }
+    return {g, b, client:''};
+  }
   function rememberHTML(ev, label){
-    const it = remember3(ev);
-    return `<div class="pp-r3" data-pp="schGo" data-rid="${e(ev.recordId)}"><div class="pp-r3-h"><b>${label} 꼭 기억할 3가지</b><small>${e(ev.venueName||'')} · 설정서 기준</small></div>
+    const it = remember3(ev), cp = coupleOf(ev), h = halfOf(ev), mine = !h && sideNeeded(ev) ? (ev.mySide||'') : '';
+    const person = (k, ic, lab, nm)=>{
+      const off = h && h!==k, me = mine===k, con = h===k;
+      return `<div class="pp-r3-p ${k} ${off?'off':''} ${me||con?'hl':''}"><small>${ic} ${lab}</small><b>${nm? e(nm)+'<span>님</span>' : `<span class="na">${off? '해당 없음' : '설정서 대기'}</span>`}</b>${me? '<em>내 담당</em>' : con? '<em>계약 측</em>' : off? '<em class="x">담당 아님</em>' : ''}</div>`;
+    };
+    return `<div class="pp-r3" data-pp="schGo" data-rid="${e(ev.recordId)}">
+      <div class="pp-r3-v"><i>🏛</i><div><small>예식장</small><b>${e(ev.venueName||'예식장 미정')}</b>${ev.hallName? `<span>${e(ev.hallName)}</span>`:''}</div></div>
+      ${cp.client? `<div class="pp-r3-cp one"><div class="pp-r3-p hl"><small>💍 계약자</small><b>${e(cp.client)}<span>님</span></b><em>신랑 · 신부 이름은 설정서가 오면 표시돼요</em></div></div>`
+        : `<div class="pp-r3-cp">${person('groom','🤵','신랑',cp.g)}${person('bride','👰','신부',cp.b)}</div>`}
+      <div class="pp-r3-h"><b>${label? label+' ':''}꼭 기억할 3가지</b><small>설정서 기준</small></div>
       ${it.length? `<ol>${it.map(([ic,t,d],i)=> `<li><span class="n">${i+1}</span><div><b>${ic} ${e(t)}</b><small>${e(d)}</small></div></li>`).join('')}</ol>` : '<p class="pp-r3-empty">아직 운영설정서가 들어오지 않았어요 · 들어오면 여기에 자동으로 정리돼요</p>'}
       <span class="pp-r3-more">설정서 전체 보기 ›</span></div>`;
   }
@@ -8183,12 +8258,44 @@ const PartnerPortal = (function(){
   /* ===== 홈: 출근 카운트다운 · 할 일 · 이번 달 현황 · 업무 연습 · 빠른 메뉴 ===== */
   function callDate(ev){ if(!ev || !ev.date) return null; const m = String(ev.callTime||ev.weddingTime||'').match(/(\d{1,2}):(\d{2})/); const d = parseD(ev.date); if(m) d.setHours(Number(m[1]), Number(m[2]), 0, 0); else d.setHours(9,0,0,0); return d; }
   function cdText(ms){ if(ms<=0) return '지금 출근 시간이에요'; const m = Math.floor(ms/60000), dd = Math.floor(m/1440), hh = Math.floor((m%1440)/60), mm = m%60; return (dd? dd+'일 ':'') + (dd||hh? hh+'시간 ':'') + mm+'분'; }
-  let cdTimer = null;
+  let cdTimer = null, cdEv = null;
+  function cdTarget(te, next){
+    const nowD = new Date(), c = te.filter(x=> !isDone(x)).concat(next? [next]:[]).map(x=> ({x, d: callDate(x)})).filter(o=> o.d && o.d > nowD).sort((a,b)=> a.d-b.d)[0];
+    return c ? c.x : null;
+  }
+  function leftTxt(ms){ if(ms<=0) return '지금 바로 출발하세요'; const m = Math.round(ms/60000); return (m>=1440? Math.floor(m/1440)+'일 ' : '') + (m>=60? Math.floor((m%1440)/60)+'시간 ' : '') + (m%60)+'분 남음'; }
+  function cdTravelHTML(ev, callD){
+    const d = (dep && dep.rid===ev.recordId) ? dep : null, busy = depBusy && depFor===ev.recordId;
+    if(!H.onDepart) return '';
+    if(!d) return `<div class="pp-cd-tr0">${busy? '<span class="pp-cd-wait">📍 현재 위치에서 예식장까지 이동 시간을 계산하는 중…</span>'
+      : `<button class="pp-cd-go" data-pp="depGo" data-rid="${e(ev.recordId)}">📍 지금 위치에서 출발 시간 보기 <small>🚇 대중교통 · 🚗 자동차</small></button>${depErr && depFor===ev.recordId? `<div class="pp-cd-err">${e(depErr)}</div>`:''}`}</div>`;
+    if(d.near) return '<div class="pp-cd-tr0"><span class="pp-cd-wait">📍 이미 예식장 근처에 있어요 · 도착하면 오늘 업무에서 도착 체크인을 눌러주세요</span></div>';
+    const sameDay = dstr(callD) === today();
+    const mode = (k, ic, lab, leg)=>{
+      if(!leg) return `<div class="pp-cd-m"><span>${ic} ${lab}</span><b>-</b><small>경로를 찾지 못했어요</small></div>`;
+      const lv = new Date(callD.getTime() - (Number(leg.min)+10)*60000), hmS = pd(lv.getHours())+':'+pd(lv.getMinutes()), late = lv.getTime() <= Date.now();
+      return `<div class="pp-cd-m ${late?'late':''}"><span>${ic} ${lab} <em>약 ${leg.min}분${leg.km? ' · '+leg.km+'km':''}</em></span><b>${sameDay? '' : `<i>${fdate(dstr(lv))}</i>`}${hmS} <small class="u">출발</small></b><small data-lv="${lv.getTime()}">${leftTxt(lv.getTime()-Date.now())}</small></div>`;
+    };
+    const age = Math.round((Date.now()-d.got)/60000), to = d.to || {};
+    const kakao = to.lat ? `https://map.kakao.com/link/to/${encodeURIComponent(to.name||ev.venueName||'예식장')},${to.lat},${to.lng}` : `https://map.kakao.com/?q=${encodeURIComponent(ev.venueName||'')}`;
+    const naver = `https://map.naver.com/p/search/${encodeURIComponent(((ev.region||'')+' '+(ev.venueName||'')).trim())}`;
+    return `<div class="pp-cd-tr">${mode('transit','🚇','대중교통',d.transit)}${mode('car','🚗','자동차',d.car)}</div>
+      ${d.transit && d.transit.summary? `<div class="pp-cd-sum">🚇 ${e(d.transit.summary)}</div>`:''}
+      <div class="pp-cd-ft"><span>📍 지금 있는 곳 기준 · 출근 10분 전 도착 여유 포함${(d.car&&d.car.est)||(d.transit&&d.transit.est)? ' · 일부는 거리로 계산한 예상 시간':''}</span>
+        <span class="pp-cd-acts"><a href="${kakao}" target="_blank" rel="noopener">카카오맵</a><a href="${naver}" target="_blank" rel="noopener">네이버지도</a><button data-pp="depGo" data-rid="${e(ev.recordId)}" ${depBusy?'disabled':''}>${depBusy? '계산 중…' : '↻ '+(age<1?'방금':age+'분 전')}</button></span></div>`;
+  }
+  function cdBlock(ev){
+    const callD = callDate(ev);
+    return `<div class="pp-cd" id="ppCd"><span>⏰ 다음 출근까지</span><b data-cd="${callD.getTime()}">${cdText(callD - new Date())}</b><small>${fdate(ev.date)} ${e(ev.callTime||'')} 출근 · ${e(ev.venueName||'')}</small>${cdTravelHTML(ev, callD)}</div>`;
+  }
   function countdownHTML(te, next){
-    const nowD = new Date(), cand = te.filter(x=> !isDone(x)).concat(next? [next]:[]).map(x=> ({x, d: callDate(x)})).filter(o=> o.d && o.d > nowD).sort((a,b)=> a.d-b.d)[0];
-    if(!cand) return '';
-    if(!cdTimer) cdTimer = setInterval(()=>{ const els = document.querySelectorAll('.pp [data-cd]'); if(!els.length){ clearInterval(cdTimer); cdTimer = null; return; } els.forEach(el=>{ el.textContent = cdText(Number(el.dataset.cd) - Date.now()); }); }, 30000);
-    return `<div class="pp-cd"><span>⏰ 다음 출근까지</span><b data-cd="${cand.d.getTime()}">${cdText(cand.d - nowD)}</b><small>${fdate(cand.x.date)} ${e(cand.x.callTime||'')} 출근 · ${e(cand.x.venueName||'')}</small></div>`;
+    cdEv = cdTarget(te, next);
+    if(!cdEv) return '';
+    if(!cdTimer) cdTimer = setInterval(()=>{
+      const els = document.querySelectorAll('.pp [data-cd], .pp [data-lv]'); if(!els.length){ clearInterval(cdTimer); cdTimer = null; return; }
+      els.forEach(el=>{ if(el.dataset.cd) el.textContent = cdText(Number(el.dataset.cd) - Date.now()); else el.textContent = leftTxt(Number(el.dataset.lv) - Date.now()); });
+    }, 30000);
+    return cdBlock(cdEv);
   }
   function todoHTML(t, te, act, pending, multiDay, offDays, pinned, fmtDue){
     const rows = [];
@@ -8250,7 +8357,8 @@ const PartnerPortal = (function(){
     const live = te.filter(ev=> !isDone(ev)), focus = live[0] || null, tgt = depTarget(te);
     if(te.length && !allDone) setTimeout(()=> showSmilePopup(false), 250);
     // 출발 안내: 위치 허용돼 있으면 자동 계산 (10분마다)
-    if(tgt && H.onDepart && wxAllowed() && !depBusy && !(dep && dep.rid===tgt.recordId && Date.now()-dep.got < 10*60000) && !(depErr && depFor===tgt.recordId)) setTimeout(()=> depFetch(tgt.recordId), 0);
+    const cdT = cdTarget(te, next), autoT = cdT || tgt;
+    if(autoT && H.onDepart && wxAllowed() && !depBusy && !(dep && dep.rid===autoT.recordId && Date.now()-dep.got < 10*60000) && !(depErr && depFor===autoT.recordId)) setTimeout(()=> depFetch(autoT.recordId), 0);
     // 오늘의 예식
     const todayBox = te.length ? (()=>{
       const cw = workEvent().ev || te[0], pr = typeof wprog==='function' ? wprog(cw) : null;
@@ -8285,14 +8393,14 @@ const PartnerPortal = (function(){
       ${te.length? `${sec('TODAY','💍 오늘')}
         ${allDone? '' : smileHTML()}
         ${todayBox}
-        ${tgt? depHTML(tgt) : ''}
+        ${tgt && !(cdT && cdT.recordId===tgt.recordId)? depHTML(tgt) : ''}
         ${focus? rememberHTML(focus, '오늘') : ''}
         ${focus? teamHTML(focus) : ''}` : ''}
       ${sec('THIS MONTH','📊 이번 달 나의 현황')}
       ${monthHTML(t, act, done)}
       ${sec('UPCOMING','💒 다가오는 일정')}
       ${nextBox}
-      ${tomorrowEv? rememberHTML(tomorrowEv, '내일') : ''}
+      ${weekRememberHTML(t, act, focus)}
       <div class="pp-d-week two">${week}</div>
       ${sec('MY RECORD','🌱 나의 성장 기록')}
       <div class="pp-d-pair">${recordHTML(t, done)}${offInfoHTML(t, offDays)}</div>
