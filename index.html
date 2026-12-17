@@ -1491,6 +1491,153 @@ body.pp-cam-on{overflow:hidden}
 .pp-live-v.none{display:flex;align-items:center;justify-content:center;color:#ddd;font-size:12px;text-align:center;padding:10px;box-sizing:border-box;}
 .pp-live-open{align-self:flex-start;text-decoration:none;}
 .pp-asg-add{margin:6px 0 2px;} .pp-asg-add small{opacity:.7;margin-left:4px;} .pp-asg-new{font-size:10px;font-weight:800;color:#8A5A00;background:#FFF4D6;border-radius:5px;padding:0 4px;}
+
+
+/* 지역별 계약 지도 */
+.rm{background:var(--paper-card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px;}
+.rm-bar-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
+.rm-crumb{display:flex;align-items:center;gap:8px;font-size:15px;} .rm-crumb small{color:var(--slate);font-size:12px;}
+.rm-back{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;font-family:'Pretendard';font-weight:700;font-size:12px;cursor:pointer;}
+.rm-per{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;} .rm-per button{border:0;background:#fff;font-family:'Pretendard';font-size:12px;font-weight:700;padding:6px 12px;cursor:pointer;color:var(--ink-soft);} .rm-per button+button{border-left:1px solid var(--line);} .rm-per button.on{background:var(--wine);color:#fff;}
+.rm-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start;}
+.rm-map svg{width:100%;height:auto;max-height:560px;display:block;}
+.rm-a{stroke:#fff;stroke-width:.8;cursor:pointer;transition:opacity .12s;} .rm-a:hover{opacity:.8;stroke:var(--gold);stroke-width:1.6;}
+.rm-lb.sm text{font-size:8.5px;} .rm-lb.sm text.n{font-size:9.5px;}
+.rm-lb text{font-family:'Pretendard';font-size:10px;font-weight:700;text-anchor:middle;fill:#3A2A2D;paint-order:stroke;stroke:#fff;stroke-width:2.5px;} .rm-lb text.n{font-size:11.5px;font-weight:800;fill:#7A2E3A;}
+.rm-tip{font-size:11.5px;color:var(--slate);margin:6px 0 0;text-align:center;}
+.rm-side{display:flex;flex-direction:column;gap:4px;max-height:560px;overflow:auto;}
+.rm-row{display:grid;grid-template-columns:96px minmax(0,1fr) 46px 36px;align-items:center;gap:8px;font-size:13px;padding:6px 4px;border-bottom:1px solid var(--line);}
+button.rm-row{appearance:none;background:transparent;border:0;border-bottom:1px solid var(--line);text-align:left;font-family:'Pretendard';cursor:pointer;width:100%;} button.rm-row:hover{background:rgba(201,169,97,.1);}
+details.rm-row{display:block;} details.rm-row summary{display:grid;grid-template-columns:96px minmax(0,1fr) 46px;align-items:center;gap:8px;cursor:pointer;list-style:none;} details.rm-row summary::-webkit-details-marker{display:none;}
+.rm-k{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;} .rm-row b{text-align:right;font-variant-numeric:tabular-nums;} .rm-pct{font-size:11px;color:var(--slate);text-align:right;}
+.rm-bar{height:10px;background:#EFE8DE;border-radius:5px;overflow:hidden;} .rm-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--wine),var(--gold));border-radius:5px;}
+.rm-venues{display:flex;flex-direction:column;gap:2px;padding:6px 0 4px 6px;} .rm-v{appearance:none;border:0;background:#FAF7F2;border-radius:6px;text-align:left;font-family:'Pretendard';font-size:12px;padding:5px 8px;cursor:pointer;} .rm-v small{color:var(--slate);margin-left:4px;} .rm-v:hover{background:#F1E8D8;}
+.rm-unk .rm-k{color:var(--coral);}
+@media (max-width:820px){ .rm-body{grid-template-columns:1fr;} .rm-side{max-height:none;} .rm-map svg{max-height:440px;} }
+@media (max-width:420px){ .rm{padding:12px 10px;} .rm-row,details.rm-row summary{grid-template-columns:80px minmax(0,1fr) 42px;} .rm-pct{display:none;} }
+/* ===== 대시보드: 오늘의 브리핑 (PC · 스마트폰 공용) ===== */
+.db-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px;}
+.db-top-btns{display:flex;gap:8px;flex-wrap:wrap;}
+.db-top-btnrow{justify-content:flex-end;margin-bottom:6px;}
+#tab-dashboard .alert-grid{margin-bottom:26px;}
+.db-brief{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px;}
+.db-tile{appearance:none;text-align:left;font-family:'Pretendard';background:var(--paper-card);border:1px solid var(--line);border-top:3px solid var(--line);border-radius:var(--radius);padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:3px;min-width:0;box-shadow:var(--shadow);transition:border-color .12s, transform .12s;}
+.db-tile:hover{border-color:var(--wine);transform:translateY(-1px);}
+.db-tl{font-size:12px;color:var(--ink-soft);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.db-tile b{font-family:'Noto Serif KR',serif;font-size:24px;font-weight:700;color:var(--ink);line-height:1.2;}
+.db-tile small{font-size:11.5px;color:var(--slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.db-tile.hi{border-top-color:var(--gold);} .db-tile.soft{border-top-color:#C9A961;}
+.db-tile.warn{border-top-color:#D9A13B;} .db-tile.warn b{color:#9A6A12;}
+.db-tile.bad{border-top-color:var(--coral);} .db-tile.bad b{color:var(--coral);}
+.db-two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;margin-bottom:26px;}
+.db-panel{background:var(--paper-card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 14px;min-width:0;}
+.db-panel-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px;font-size:14px;} .db-panel-h small{color:var(--slate);font-size:12px;}
+.db-day{font-size:12px;font-weight:800;color:var(--wine);margin:10px 0 4px;} .db-day:first-child{margin-top:0;} .db-day em{font-style:normal;color:var(--slate);font-weight:600;margin-left:4px;}
+.db-ev{appearance:none;width:100%;text-align:left;font-family:'Pretendard';background:transparent;border:0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:8px 2px;cursor:pointer;min-width:0;}
+.db-ev:hover{background:rgba(201,169,97,.08);}
+.db-ev-t{font-weight:800;font-variant-numeric:tabular-nums;min-width:44px;font-size:13px;}
+.db-ev-m{flex:1;min-width:0;font-size:13px;} .db-ev-m b{font-weight:700;} .db-ev-m small{color:var(--slate);font-size:11.5px;}
+.db-team{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;} .db-mate{font-size:11px;background:#F1ECE4;border-radius:6px;padding:1px 6px;font-weight:600;} .db-mate.none{color:var(--coral);background:#FCE9E4;}
+.db-pill{font-size:11px;font-weight:800;border-radius:6px;padding:3px 7px;white-space:nowrap;flex:none;}
+.db-pill.ok{background:#E6F4EA;color:#2E6B45;} .db-pill.warn{background:#FFF4D6;color:#8A5A00;} .db-pill.bad{background:#FCE9E4;color:#B4472F;}
+.db-empty{font-size:13px;color:var(--slate);padding:18px 0;text-align:center;}
+.db-kvs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.db-kv{background:#FAF7F2;border-radius:8px;padding:9px 11px;display:flex;flex-direction:column;gap:2px;min-width:0;}
+.db-kv span{font-size:11.5px;color:var(--ink-soft);font-weight:700;} .db-kv b{font-size:16px;font-variant-numeric:tabular-nums;} .db-kv small{font-size:11px;color:var(--slate);}
+.db-kv.bad b{color:var(--coral);} .db-kv.warn b{color:#9A6A12;} .db-kv.strong{background:#FBF3E2;}
+#tab-dashboard .kpi-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
+@media (max-width:1100px){ .db-brief{grid-template-columns:repeat(4,minmax(0,1fr));} .db-two{grid-template-columns:1fr;} }
+@media (max-width:920px){ #tab-dashboard .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;} }
+@media (max-width:720px){
+  .db-brief{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+  .db-tile{padding:10px 11px;} .db-tile b{font-size:20px;}
+  .db-top-btns{width:100%;} .db-top-btns .btn{flex:1;justify-content:center;}
+  #tab-dashboard .kpi-value{font-size:20px;} #tab-dashboard .kpi-card{padding:12px 13px;}
+  #tab-dashboard .section-title{font-size:17px;}
+  .topbar{padding-left:14px !important;padding-right:14px !important;}
+  .brand-title{font-size:20px;} .brand-sub{display:none;}
+  .topbar-right{text-align:left;width:100%;}
+  .tabnav{padding:0 8px;} .tabnav button{padding:11px 11px;font-size:13px;}
+  .alert-col .lb-item{flex-wrap:wrap;}
+  #tab-dashboard .table-wrap{margin-left:-4px;margin-right:-4px;}
+  .fab{right:14px;bottom:14px;padding:12px 16px;font-size:13px;} .fab-secondary{bottom:70px;}
+}
+@media (max-width:380px){ .db-kvs{grid-template-columns:1fr;} .db-tile small{white-space:normal;} }
+
+/* ===== 대시보드 모던 스타일 (대시보드 탭에만 적용) ===== */
+#tab-dashboard{--m-card:#FFFFFF;--m-line:#ECE6DC;--m-soft:#F7F4EE;--m-ink:#1D1A1B;--m-sub:#8A8178;--m-r:16px;--m-sh:0 1px 2px rgba(29,26,27,.04),0 10px 28px -16px rgba(29,26,27,.14);}
+#tab-dashboard .section-title{font-family:'Pretendard',sans-serif;font-weight:800;font-size:19px;letter-spacing:-.025em;border-left:0;padding-left:0;display:flex;align-items:center;gap:6px;}
+#tab-dashboard .section-desc{color:var(--m-sub);font-size:12.5px;}
+#tab-dashboard .btn{border-radius:10px;border-color:var(--m-line);background:#fff;}
+#tab-dashboard .btn-primary{background:var(--m-ink);border-color:var(--m-ink);color:#fff;}
+#tab-dashboard .btn-primary:hover{background:#000;color:#fff;}
+/* 카드 공통 */
+#tab-dashboard .db-tile,#tab-dashboard .db-panel,#tab-dashboard .kpi-card,#tab-dashboard .alert-col,#tab-dashboard .wk-month,#tab-dashboard .rm,#tab-dashboard .table-wrap,#tab-dashboard .ticket{background:var(--m-card);border:1px solid var(--m-line);border-radius:var(--m-r);box-shadow:var(--m-sh);}
+/* 브리핑 타일 */
+#tab-dashboard .db-tile{border-top:1px solid var(--m-line);padding:14px 16px;gap:4px;}
+#tab-dashboard .db-tile:hover{border-color:#D9CDBB;transform:translateY(-2px);box-shadow:0 1px 2px rgba(29,26,27,.05),0 16px 32px -18px rgba(29,26,27,.25);}
+#tab-dashboard .db-tl{font-size:12px;color:var(--m-sub);font-weight:600;}
+#tab-dashboard .db-tile b{font-family:'Pretendard',sans-serif;font-weight:800;font-size:26px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--m-ink);}
+#tab-dashboard .db-tile small{color:var(--m-sub);}
+#tab-dashboard .db-tile.warn{background:#FFFAEE;border-color:#F3E2B8;} #tab-dashboard .db-tile.warn b{color:#A76B00;}
+#tab-dashboard .db-tile.bad{background:#FFF5F2;border-color:#F4D3CA;} #tab-dashboard .db-tile.bad b{color:#C0432A;}
+#tab-dashboard .db-tile.hi{background:#FBF7EF;border-color:#EADCC0;}
+#tab-dashboard .db-tile.soft b{color:#8A6A2E;}
+/* 패널 */
+#tab-dashboard .db-panel{padding:16px 18px;}
+#tab-dashboard .db-panel-h{font-size:15px;margin-bottom:10px;} #tab-dashboard .db-panel-h b{font-weight:800;letter-spacing:-.02em;}
+#tab-dashboard .db-day{color:var(--m-ink);font-size:12.5px;} #tab-dashboard .db-day em{background:var(--m-soft);border-radius:6px;padding:1px 6px;font-size:11px;}
+#tab-dashboard .db-ev{border-bottom:1px solid #F2EEE7;border-radius:10px;padding:9px 6px;} #tab-dashboard .db-ev:hover{background:var(--m-soft);}
+#tab-dashboard .db-mate{background:var(--m-soft);border-radius:999px;padding:2px 8px;}
+#tab-dashboard .db-pill{border-radius:999px;padding:3px 9px;}
+#tab-dashboard .db-kv{background:var(--m-soft);border-radius:12px;padding:11px 13px;} #tab-dashboard .db-kv b{font-weight:800;font-size:17px;letter-spacing:-.02em;}
+#tab-dashboard .db-kv.strong{background:#F4EDE0;}
+/* 알림 3칸: 무거운 색 머리 → 흰 카드 + 색 점 */
+#tab-dashboard .alert-col{padding:0 0 8px;}
+#tab-dashboard .alert-head{background:transparent !important;color:var(--m-ink);padding:16px 16px 6px;margin:0 0 8px;border-bottom:1px solid #F2EEE7;}
+#tab-dashboard .alert-head h3{font-family:'Pretendard',sans-serif;color:var(--m-ink);font-weight:800;font-size:15px;letter-spacing:-.02em;}
+#tab-dashboard .alert-head h3::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none;}
+#tab-dashboard .alert-col:nth-child(2) .alert-head h3::before{background:var(--coral);} #tab-dashboard .alert-col:nth-child(3) .alert-head h3::before{background:var(--sage);}
+#tab-dashboard .alert-head p{color:var(--m-sub);} #tab-dashboard .alert-head p b{color:var(--m-ink);}
+#tab-dashboard .alert-count{background:var(--m-ink);color:#fff;border-radius:999px;padding:1px 8px;}
+#tab-dashboard .alert-col:nth-child(2) .alert-count{background:var(--coral);} #tab-dashboard .alert-col:nth-child(3) .alert-count{background:var(--sage);}
+#tab-dashboard .lb-item{background:#fff;border:1px solid #F0EBE2;border-left:3px solid var(--gold);border-radius:12px;}
+#tab-dashboard .alert-col:nth-child(2) .lb-item{border-left-color:var(--coral);} #tab-dashboard .alert-col:nth-child(3) .lb-item{border-left-color:var(--sage);}
+/* KPI 카드 */
+#tab-dashboard .kpi-card{border-top:1px solid var(--m-line) !important;padding:16px 18px;}
+#tab-dashboard .kpi-label{color:var(--m-sub);font-weight:600;}
+#tab-dashboard .kpi-value{font-family:'Pretendard',sans-serif;font-weight:800;font-size:26px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;}
+#tab-dashboard .kpi-sub{color:var(--m-sub);}
+#tab-dashboard .kpi-card.warn{background:#FFF5F2;border-color:#F4D3CA;} #tab-dashboard .kpi-card.accent{border-color:#D9CDBB;}
+/* 다가오는 예식 티켓 */
+#tab-dashboard .ticket::before,#tab-dashboard .ticket::after{display:none;}
+#tab-dashboard .ticket-dday{font-family:'Pretendard',sans-serif;font-weight:800;letter-spacing:-.03em;}
+#tab-dashboard .ticket-tag{border-radius:999px;}
+/* 주말 예약표 */
+#tab-dashboard .wk-month{overflow:hidden;}
+#tab-dashboard .wk-mhead{background:var(--m-soft);color:var(--m-ink);font-weight:800;border-bottom:1px solid var(--m-line);padding:11px 14px;}
+#tab-dashboard .wk-mhead span{color:var(--m-sub);}
+#tab-dashboard .wk-day{border-bottom-color:#F4F0EA;padding:7px 14px;}
+#tab-dashboard .wk-day.free{background:#F3F8F2;}
+/* 표 */
+#tab-dashboard .table-wrap{overflow:hidden;}
+#tab-dashboard thead th{background:var(--m-soft) !important;color:var(--m-sub) !important;font-weight:700;border-bottom:1px solid var(--m-line);}
+#tab-dashboard tbody td{border-bottom-color:#F4F0EA;}
+/* 지역 지도 */
+#tab-dashboard .rm{padding:18px 20px;}
+#tab-dashboard .rm-crumb b{font-weight:800;letter-spacing:-.02em;}
+#tab-dashboard .rm-per{border-radius:999px;border-color:var(--m-line);padding:3px;gap:2px;background:var(--m-soft);}
+#tab-dashboard .rm-per button{border:0 !important;border-radius:999px;background:transparent;padding:5px 12px;}
+#tab-dashboard .rm-per button.on{background:#fff;color:var(--m-ink);box-shadow:0 1px 3px rgba(0,0,0,.12);}
+#tab-dashboard .rm-back{border-radius:999px;border-color:var(--m-line);}
+#tab-dashboard .rm-bar{background:#F1ECE4;height:8px;} #tab-dashboard .rm-bar i{background:var(--wine);}
+#tab-dashboard .rm-row{border-bottom-color:#F2EEE7;border-radius:8px;}
+#tab-dashboard .rm-v{background:var(--m-soft);border-radius:8px;}
+/* 최근 등록 · 지역 등 리스트 */
+#tab-dashboard #recentList .lb-item{border-left:1px solid #F0EBE2;box-shadow:var(--m-sh);}
+#tab-dashboard .lb-count .n,#tab-dashboard .db-ev-t,#tab-dashboard .lb-name,#tab-dashboard .chart-val{font-family:'Pretendard',sans-serif;font-weight:800;letter-spacing:-.02em;}
+#tab-dashboard .wk-date,#tab-dashboard .ticket-name{font-family:'Pretendard',sans-serif;}
+@media (max-width:720px){ #tab-dashboard{--m-r:14px;} #tab-dashboard .db-tile b{font-size:22px;} #tab-dashboard .kpi-value{font-size:21px;} }
 /* ===== 대시보드 ===== */
 .pp-ev-list,.pp-ev-detail,.pp-ev-head,.pp-ev-tip,.pp-ev-row,.pp-d-next,.pp-d-today,.pp-d-grid button,.pp-d-day,.pp-d-pay,.pp-d-notices button,.pp-d-quick button,.pp-d-sec{color:var(--pp-ink,#241F22)}
 .pp-ev-detail .pp-meta>div{color:var(--pp-ink,#241F22)}
@@ -2549,6 +2696,259 @@ tr.mw-new-row>td:first-child{box-shadow:inset 4px 0 0 #E0A526;}
 .dy-jump{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 4px;padding:8px 10px;background:#FBF8F4;border-radius:10px}.dy-jl{font-size:11.5px;font-weight:800;color:#7A4E2D;margin-right:4px}.dy-jg{font-size:11px;color:var(--slate,#6b6b6b);margin-left:6px}
 .dy-jc{border:1px solid #E5DBD2;background:#fff;border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer;color:#4E4038}.dy-jc.sent{color:#2F7D57;border-color:#CFE5D8;background:#F4FBF6}.dy-jc.on{border-color:#C9A961;box-shadow:0 0 0 2px rgba(201,169,97,.25);font-weight:700}.dy-jc.fold{margin-left:auto;color:var(--slate,#6b6b6b)}
 .badge.sf-wait{background:#FFF1D6;color:#9A5B13;border:1px solid #F1D29B}
+
+/* ===== 전체 메뉴 모던 · 반응형 (PC · 스마트폰 공용) ===== */
+:root{--m-card:#FFFFFF;--m-line:#ECE6DC;--m-soft:#F7F4EE;--m-ink:#1D1A1B;--m-sub:#8A8178;--m-sh:0 1px 2px rgba(29,26,27,.04),0 10px 28px -16px rgba(29,26,27,.14);}
+.section .section-title{font-family:'Pretendard',sans-serif;font-weight:800;font-size:19px;letter-spacing:-.025em;border-left:0 !important;padding-left:0 !important;}
+.section .section-desc{color:var(--m-sub);}
+.section .kpi-card{background:#fff;border:1px solid var(--m-line);border-top:1px solid var(--m-line) !important;border-radius:16px;box-shadow:var(--m-sh);}
+.section .kpi-card.warn{background:#FFF5F2;border-color:#F4D3CA;}
+.section .kpi-value{font-family:'Pretendard',sans-serif;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;}
+.section .kpi-label,.section .kpi-sub{color:var(--m-sub);}
+.section .table-wrap{background:#fff;border:1px solid var(--m-line);border-radius:16px;box-shadow:var(--m-sh);overflow:hidden;}
+.section .table-wrap thead th{background:var(--m-soft) !important;color:var(--m-sub) !important;font-weight:700;border-bottom:1px solid var(--m-line);}
+.section .table-wrap tbody td{border-bottom-color:#F4F0EA;}
+#settlementList .lb-item,#tab-referral .lb-item{background:#fff;border:1px solid var(--m-line);border-left:3px solid var(--gold);border-radius:14px;box-shadow:var(--m-sh);}
+#settlementList .lb-count .n,#tab-referral .lb-counts .n{font-family:'Pretendard',sans-serif;font-weight:800;letter-spacing:-.02em;}
+.section .btn{border-radius:10px;}
+.mw-nav-fade{display:none;}
+
+@media (max-width:720px){
+  /* 상단 헤더: 한 줄로 압축 */
+  .topbar{padding:12px 14px 10px !important;}
+  .topbar-inner{flex-direction:column;align-items:stretch;gap:8px;}
+  .mw-topmark{height:30px !important;}
+  .mw-topwrap{gap:10px;}
+  .brand-word,.brand-sub{display:none !important;}
+  .brand-title{font-size:16px !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3;}
+  .topbar-right{text-align:left !important;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:12px;}
+  .topbar-right .today{font-size:13px !important;}
+  #headerSummary{font-size:12px;}
+  .topbar-right > div:last-child{margin-top:2px !important;width:100%;justify-content:flex-start !important;flex-wrap:wrap;}
+  #syncNowBtn,#serverSettingsBtn,#adminLogoutBtn{padding:5px 10px !important;border-radius:999px !important;font-size:11.5px !important;}
+  /* 탭: 가로 스크롤 + 스냅 */
+  .tabnav{overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 6px !important;}
+  .tabnav::-webkit-scrollbar{display:none;}
+  .tabnav button{scroll-snap-align:center;padding:12px 12px !important;font-size:13px !important;white-space:nowrap;flex:none;}
+  /* 공통 여백 · 제목 */
+  .section{padding-left:14px !important;padding-right:14px !important;padding-top:20px !important;}
+  .section .section-title{font-size:17px;}
+  .section .section-desc{font-size:12px;}
+  /* 숫자 카드: 무조건 2칸 */
+  .section .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important;}
+  .section .kpi-card{padding:13px 14px !important;}
+  .section .kpi-value{font-size:21px !important;word-break:keep-all;}
+  .section .kpi-label{font-size:11.5px;}
+  .section .kpi-sub{font-size:11px;}
+  /* 필터·검색 줄 */
+  .section .filters,.section .toolbar{flex-wrap:wrap;gap:8px;}
+  .section input[type=search],.section input[type=text]{max-width:100%;}
+  /* 표 → 카드 */
+  table.mw-cards{display:block;width:100% !important;min-width:0 !important;}
+  table.mw-cards > thead{display:none;}
+  table.mw-cards > tbody{display:block;}
+  table.mw-cards > tbody > tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;padding:13px 14px;border-bottom:1px solid #EFE9DF;background:#fff;}
+  table.mw-cards > tbody > tr:nth-child(even){background:#FCFBF8;}
+  table.mw-cards > tbody > tr > td{display:block;padding:0 !important;border:0 !important;min-width:0;text-align:left !important;white-space:normal !important;font-size:13px;line-height:1.4;background:transparent !important;max-width:none !important;width:auto !important;overflow-wrap:anywhere;}
+  table.mw-cards > tbody > tr > td::before{content:attr(data-label);display:block;font-size:10.5px;color:var(--m-sub);font-weight:600;margin-bottom:2px;letter-spacing:0;}
+  table.mw-cards > tbody > tr > td[data-label=""]::before{display:none;}
+  table.mw-cards > tbody > tr > td.mw-wide{grid-column:span 2;}
+  table.mw-cards > tbody > tr > td.mw-full{grid-column:1/-1;}
+  table.mw-cards > tbody > tr > td.mw-empty{display:none;}
+  table.mw-cards > tbody > tr > td.mw-head{order:-1;grid-column:1/-1;font-size:15px;font-weight:800;}
+  table.mw-cards > tbody > tr > td.mw-head::before{display:none;}
+  #listTable.mw-cards td:nth-child(-n+2){order:-2;} #listTable.mw-cards td:nth-child(-n+2)::before{display:none;}
+  table.mw-cards textarea,table.mw-cards input{width:100% !important;max-width:100%;box-sizing:border-box;}
+  /* 가로 표(재무제표·스케줄 보드): 첫 열 고정 + 스크롤 */
+  #finTable th:first-child,#finTable td:first-child,#finDetail th:first-child,#finDetail td:first-child{position:sticky;left:0;z-index:2;background:#fff;}
+  #finTable thead th:first-child,#finDetail thead th:first-child{background:var(--m-soft) !important;}
+  #finTable th,#finTable td,#finDetail th,#finDetail td{font-size:12px;}
+  /* 정산 관리 · 짝꿍코드 카드 */
+  #settlementList .lb-item{flex-wrap:wrap;gap:10px;padding:14px !important;align-items:flex-start;}
+  #settlementList .lb-item > div:first-child{flex:1 1 100% !important;}
+  #settlementList .lb-item .lb-count{text-align:left;flex:1 1 100%;}
+  #settlementList .lb-item .lb-count .n{font-size:20px;}
+  #settlementList .lb-item > button{margin-left:0 !important;flex:1 1 calc(50% - 5px);}
+  #settlementList .lb-item > .btn-primary{flex-basis:100%;}
+  #tab-referral .lb-item{flex-wrap:wrap;gap:10px;padding:14px !important;}
+  #tab-referral .lb-item > div:nth-child(2){flex:1 1 calc(100% - 40px) !important;min-width:0;}
+  #tab-referral .lb-counts{flex:1 1 100%;display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+  #tab-referral .lb-counts .stat{background:var(--m-soft);border-radius:10px;padding:8px 10px;text-align:left;min-width:0;border:0;}
+  #tab-referral .lb-counts .stat .n{font-size:16px;white-space:nowrap;}
+  #tab-referral .lb-counts .stat .l{font-size:10.5px;writing-mode:horizontal-tb;}
+  #tab-referral .lb-detail-row{flex-wrap:wrap;gap:4px 8px;}
+  /* 예식 당일 안내 · 영상관리 목록 */
+  .dy-lh{grid-template-columns:max-content minmax(0,1fr) 16px !important;gap:10px !important;padding:12px !important;}
+  .dy-ld b{white-space:nowrap;}
+  .vd-head{flex-wrap:wrap;gap:6px 10px;}
+  .vd-foot{flex-wrap:wrap;gap:8px;}
+  /* 모달 · 버튼 */
+  .modal,.modal-box,.modal-content{max-width:100vw !important;}
+  .section .btn{min-height:34px;}
+}
+@media (max-width:380px){
+  .section .kpi-value{font-size:18px !important;}
+}
+
+/* ===== 캘린더 (모던 · 모든 예식 표시) ===== */
+#tab-calendar .section-head{align-items:center;}
+#calMonthLabel{font-family:'Pretendard',sans-serif !important;font-weight:800 !important;font-size:19px !important;letter-spacing:-.03em;min-width:118px !important;}
+#calPrevBtn,#calNextBtn{width:36px;height:36px;padding:0 !important;display:inline-flex !important;align-items:center;justify-content:center;line-height:1;border-radius:999px !important;font-size:12px;}
+#calTodayBtn{border-radius:999px !important;padding:0 14px !important;height:36px;}
+#tab-calendar .cal-legend{justify-content:flex-start;margin:0 0 12px;gap:8px;flex-wrap:wrap;}
+#tab-calendar .cal-legend span{background:#fff;border:1px solid var(--m-line);border-radius:999px;padding:4px 10px;font-size:11.5px;}
+#tab-calendar .cal-legend i{width:8px;height:8px;border-radius:50%;}
+#calendarGrid{display:block !important;background:none !important;border:0 !important;box-shadow:none !important;border-radius:0 !important;overflow:visible !important;}
+.mc-sum{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+.mc-sum span{background:#fff;border:1px solid var(--m-line);border-radius:12px;padding:8px 14px;font-size:12.5px;color:var(--m-sub);box-shadow:var(--m-sh);}
+.mc-sum b{font-size:17px;font-weight:800;color:var(--m-ink);margin-right:2px;letter-spacing:-.02em;}
+.mc-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) repeat(2,minmax(0,1.45fr));background:#fff;border:1px solid var(--m-line);border-radius:16px;overflow:hidden;box-shadow:var(--m-sh);}
+.mc-wd{padding:10px 10px 8px;font-size:11.5px;font-weight:700;color:var(--m-sub);background:var(--m-soft);border-bottom:1px solid var(--m-line);}
+.mc-wd.sat{color:#3D63A8;} .mc-wd.sun{color:#C0432A;}
+.mc-cell{min-height:118px;padding:8px 7px 9px;border-right:1px solid #F1ECE4;border-bottom:1px solid #F1ECE4;min-width:0;transition:background .15s;}
+.mc-cell:nth-child(7n+7){border-right:0;}
+.mc-cell.other{background:#FBFAF7;} .mc-cell.other .mc-dn{color:#C9C1B5;} .mc-cell.other .mc-ev{opacity:.55;}
+.mc-cell.past:not(.other) .mc-ev{opacity:.78;}
+.mc-dh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;padding:0 3px;}
+.mc-dn{font-size:13px;font-weight:700;color:var(--m-ink);width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;}
+.mc-cell.sat .mc-dn{color:#3D63A8;} .mc-cell.sun .mc-dn{color:#C0432A;}
+.mc-cell.today .mc-dn{background:var(--m-ink);color:#fff !important;}
+.mc-cell.today{background:#FFFCF4;}
+.mc-cnt{font-size:10.5px;font-weight:700;color:var(--m-sub);background:var(--m-soft);border-radius:999px;padding:1px 7px;}
+.mc-evs{display:flex;flex-direction:column;gap:4px;}
+.mc-ev{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;border-radius:8px;padding:5px 7px 5px 9px;background:#F5F3EF;border-left:3px solid #2A2426;transition:transform .12s, box-shadow .12s;}
+.mc-ev:hover{transform:translateY(-1px);box-shadow:0 6px 14px -8px rgba(0,0,0,.35);}
+.mc-l1{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:11px;line-height:1.3;}
+.mc-l1 b{font-weight:800;color:var(--m-ink);font-variant-numeric:tabular-nums;}
+.mc-l1 em{font-style:normal;font-size:9.5px;font-weight:700;padding:0 5px;border-radius:999px;background:#fff;color:var(--m-sub);white-space:nowrap;}
+.mc-l2{display:block;font-size:11.5px;font-weight:600;color:var(--m-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35;}
+.mc-l2 small{font-weight:500;color:var(--m-sub);font-size:10.5px;}
+.mc-ev.k-ptype-both{background:#F1EFEC;border-left-color:#2A2426;}
+.mc-ev.k-ptype-one{background:#FAF3E6;border-left-color:#A9823C;}
+.mc-ev.k-ptype-all{background:#EEF4EE;border-left-color:#5E8A63;}
+.mc-ev.k-lead{background:#EEF2FA;border-left-color:#3D63A8;}
+.mc-ev.k-ptype-none{background:#F4F2EE;border-left-color:#9A9388;}
+.mc-dots{display:none;}
+.mc-agenda{display:none;margin-top:16px;}
+.mc-agt{font-size:16px;font-weight:800;letter-spacing:-.02em;margin:0 2px 10px;} .mc-agt small{font-size:12px;color:var(--m-sub);font-weight:600;margin-left:4px;}
+.mc-ad{background:#fff;border:1px solid var(--m-line);border-radius:16px;box-shadow:var(--m-sh);margin-bottom:10px;overflow:hidden;scroll-margin-top:60px;transition:box-shadow .3s;}
+.mc-ad.today{border-color:var(--m-ink);}
+.mc-ad.past{opacity:.7;}
+.mc-ad.flash{box-shadow:0 0 0 3px #E8D6AE, var(--m-sh);}
+.mc-adh{display:flex;align-items:center;gap:6px;padding:11px 14px;background:var(--m-soft);border-bottom:1px solid var(--m-line);font-size:13px;}
+.mc-adh b{font-weight:800;} .mc-adh span{color:var(--m-sub);font-size:12px;} .mc-adh span.sat{color:#3D63A8;} .mc-adh span.sun{color:#C0432A;}
+.mc-adh em{font-style:normal;font-size:10.5px;font-weight:700;background:var(--m-ink);color:#fff;border-radius:999px;padding:1px 7px;}
+.mc-adh small{margin-left:auto;color:var(--m-sub);font-weight:700;}
+.mc-ai{all:unset;box-sizing:border-box;display:grid;grid-template-columns:44px 4px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:11px 14px;cursor:pointer;border-top:1px solid #F4F0EA;}
+.mc-ai:first-of-type{border-top:0;}
+.mc-ai:active{background:var(--m-soft);}
+.mc-at{font-weight:800;font-size:13px;font-variant-numeric:tabular-nums;}
+.mc-ab{width:4px;height:32px;border-radius:4px;background:#2A2426;}
+.mc-ac{display:flex;flex-direction:column;min-width:0;} .mc-ac b{font-size:14px;font-weight:700;} .mc-ac small{font-size:11.5px;color:var(--m-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mc-ar{display:flex;flex-direction:column;align-items:flex-end;gap:3px;}
+.mc-tag{font-style:normal;font-size:10.5px;font-weight:700;border-radius:999px;padding:2px 8px;background:#F1EFEC;color:#2A2426;white-space:nowrap;}
+.mc-st{font-size:10.5px;font-weight:700;white-space:nowrap;color:var(--m-sub);} .mc-st.ok{color:#3F7A47;} .mc-st.part{color:#A76B00;} .mc-st.none{color:#C0432A;}
+.k-ptype-one.mc-ab,.mc-dots i.k-ptype-one{background:#A9823C;} .mc-tag.k-ptype-one{background:#FAF3E6;color:#8A6A2E;}
+.k-ptype-all.mc-ab,.mc-dots i.k-ptype-all{background:#5E8A63;} .mc-tag.k-ptype-all{background:#EEF4EE;color:#3F6B45;}
+.k-lead.mc-ab,.mc-dots i.k-lead{background:#3D63A8;} .mc-tag.k-lead{background:#EEF2FA;color:#3D63A8;}
+.k-ptype-none.mc-ab,.mc-dots i.k-ptype-none{background:#9A9388;}
+.mc-empty{background:#fff;border:1px dashed var(--m-line);border-radius:14px;padding:26px;text-align:center;color:var(--m-sub);font-size:13px;}
+@media (max-width:1100px){ .mc-grid{grid-template-columns:repeat(5,minmax(0,1fr)) repeat(2,minmax(0,1.25fr));} .mc-l2 small{display:none;} }
+@media (max-width:820px){
+  .mc-grid{grid-template-columns:repeat(7,minmax(0,1fr));border-radius:14px;}
+  .mc-wd{text-align:center;padding:8px 0;}
+  .mc-cell{min-height:58px;padding:5px 2px 6px;cursor:default;}
+  .mc-cell.has{cursor:pointer;}
+  .mc-cell.has:active{background:var(--m-soft);}
+  .mc-dh{justify-content:center;margin-bottom:3px;padding:0;}
+  .mc-dn{font-size:12.5px;width:24px;height:24px;}
+  .mc-cnt,.mc-evs{display:none;}
+  .mc-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;padding:0 2px;}
+  .mc-dots i{width:6px;height:6px;border-radius:50%;background:#2A2426;}
+  .mc-agenda{display:block;}
+  .mc-sum span{padding:7px 11px;font-size:12px;} .mc-sum b{font-size:15px;}
+  #tab-calendar .section-head{flex-wrap:wrap;gap:10px;}
+}
+
+/* ===== 영상 확인 도구 ===== */
+.vd-pr{font-size:11.5px;color:var(--m-sub);} .vd-pr.ok{color:#2F7D57;} .vd-pr.bad{color:#B71C1C;font-weight:700;}
+.vd-dup{grid-column:1/-1;background:#FFF5F2;border:1px solid #F4D3CA;color:#B23A22;border-radius:10px;padding:8px 12px;font-size:12.5px;font-weight:600;}
+.vck-ov{position:fixed;inset:0;z-index:1000;background:rgba(20,16,18,.55);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:20px;}
+.vck{background:#fff;border-radius:20px;width:min(1080px,100%);max-height:calc(100vh - 40px);overflow:auto;box-shadow:0 30px 80px -20px rgba(0,0,0,.45);padding:20px 22px 18px;}
+.vck-h{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:14px;}
+.vck-h b{font-size:18px;font-weight:800;letter-spacing:-.02em;display:block;} .vck-h small{color:var(--m-sub);font-size:12.5px;}
+.vck-x{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;background:var(--m-soft);display:flex;align-items:center;justify-content:center;font-size:14px;flex:none;}
+.vck-grid{display:grid;gap:14px;} .vck-grid.two{grid-template-columns:repeat(2,minmax(0,1fr));}
+.vck-pane{border:1px solid var(--m-line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0;}
+.vck-ph{display:flex;align-items:baseline;gap:6px;} .vck-ph b{font-size:14.5px;font-weight:800;} .vck-ph small{color:var(--m-sub);}
+.vck-player{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#111;} .vck-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.vck-none{aspect-ratio:16/9;border-radius:12px;background:var(--m-soft);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--m-sub);font-size:13px;padding:16px;line-height:1.6;}
+.vck-info{display:grid;gap:5px;font-size:12.5px;} .vck-info div{display:flex;justify-content:space-between;gap:10px;} .vck-info span{color:var(--m-sub);flex:none;} .vck-info b{text-align:right;font-weight:600;overflow-wrap:anywhere;} .vck-info b.ok{color:#2F7D57;} .vck-info b.bad{color:#B71C1C;} .vck-info b.warn{color:#A76B00;}
+.vck-url{font-size:11.5px;color:var(--m-sub);background:var(--m-soft);border-radius:8px;padding:6px 9px;overflow-wrap:anywhere;}
+.vck-acts{display:flex;gap:6px;flex-wrap:wrap;}
+.vck-foot{margin-top:12px;font-size:12px;color:var(--m-sub);line-height:1.6;}
+.vck .vd-dup{margin-bottom:12px;}
+@media (max-width:760px){ .vck-ov{padding:0;align-items:flex-end;} .vck{border-radius:20px 20px 0 0;max-height:92vh;padding:16px 14px;} .vck-grid.two{grid-template-columns:1fr;} }
+/* ===== 축의내역확인 ===== */
+.gf-wrap{display:grid;grid-template-columns:330px minmax(0,1fr);gap:16px;align-items:start;margin-top:12px;}
+.gf-list{display:flex;flex-direction:column;gap:6px;max-height:calc(100vh - 220px);overflow:auto;position:sticky;top:70px;padding:2px;}
+.gf-li{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;background:#fff;border:1px solid var(--m-line);border-radius:14px;padding:10px 12px;transition:border-color .15s, box-shadow .15s;}
+.gf-li:hover{border-color:#D9CDBB;} .gf-li.on{border-color:var(--m-ink);box-shadow:0 0 0 1px var(--m-ink);}
+.gf-li-d{grid-column:1/-1;font-size:11.5px;color:var(--m-sub);font-weight:600;}
+.gf-li-n{font-weight:800;font-size:14px;display:flex;flex-direction:column;min-width:0;} .gf-li-n small{font-weight:500;font-size:11.5px;color:var(--m-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.gf-li-r{display:flex;flex-direction:column;align-items:flex-end;gap:3px;justify-content:center;}
+.gf-li-s{font-size:11.5px;font-weight:700;white-space:nowrap;}
+.gf-li-b{font-size:10.5px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--m-soft);color:var(--m-sub);white-space:nowrap;} .gf-li-b.ok{background:#EEF6EF;color:#2F7D57;} .gf-li-b.bad{background:#FFF0EC;color:#C0432A;} .gf-li-b.none{background:#F4F2EE;color:#A89F94;}
+.gf-detail{background:#fff;border:1px solid var(--m-line);border-radius:18px;box-shadow:var(--m-sh);padding:18px 20px;min-width:0;scroll-margin-top:60px;}
+.gf-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:280px;color:var(--m-sub);text-align:center;font-size:13px;} .gf-empty b{color:var(--m-ink);font-size:15px;}
+.gf-dh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;}
+.gf-dt{font-size:20px;font-weight:800;letter-spacing:-.025em;} .gf-ds{font-size:12.5px;color:var(--m-sub);margin-top:2px;}
+.gf-codes{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;} .gf-codes span{font-size:11px;background:var(--m-soft);border-radius:999px;padding:3px 9px;color:var(--m-sub);} .gf-codes b{color:var(--m-ink);}
+.gf-acts{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-start;}
+.gf-msg{background:var(--m-soft);border-radius:12px;padding:16px;font-size:13px;color:var(--m-sub);line-height:1.6;} .gf-msg.bad{background:#FFF5F2;color:#B23A22;}
+.gf-kpi{grid-template-columns:repeat(4,minmax(0,1fr)) !important;margin-bottom:14px !important;}
+.gf-sides{display:grid;gap:10px;margin-bottom:14px;} .gf-sides.two{grid-template-columns:repeat(2,minmax(0,1fr));}
+.gf-side{border:1px solid var(--m-line);border-radius:14px;padding:12px 14px;background:#FDFCFA;} .gf-side.bad{background:#FFF5F2;border-color:#F4D3CA;}
+.gf-sh{font-weight:800;font-size:14px;margin-bottom:6px;} .gf-sh small{font-weight:600;color:var(--m-sub);font-size:11px;margin-left:4px;}
+.gf-kv{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;padding:3px 0;} .gf-kv span{color:var(--m-sub);} .gf-kv b{font-weight:700;font-variant-numeric:tabular-nums;} .gf-kv small{font-weight:600;color:var(--m-sub);margin-left:4px;} .gf-kv small.neg{color:#C0432A;} .gf-kv.sub span{padding-left:8px;}
+.gf-mut{color:var(--m-sub);font-size:12.5px;}
+.gf-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:14px;}
+.gf-ct{grid-column:1/-1;font-weight:800;font-size:14px;margin-bottom:2px;}
+.gf-ck{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;border-radius:12px;padding:9px 12px;font-size:12.5px;background:#F3F8F3;color:#2F6B3A;cursor:default;}
+.gf-ck i{font-style:normal;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;background:#fff;flex:none;}
+.gf-ck span{flex:1;min-width:0;} .gf-ck b{font-weight:800;}
+.gf-ck.warn{background:#FFF8E9;color:#8A5A00;cursor:pointer;} .gf-ck.bad{background:#FFF1ED;color:#B23A22;cursor:pointer;} .gf-ck[disabled]{cursor:default;}
+.gf-ck.on{box-shadow:0 0 0 2px currentColor;}
+.gf-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px;}
+.gf-table td.num{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.gf-table tr.flag td{background:#FFFAF2 !important;}
+.gf-flag{display:inline-block;font-size:10.5px;font-weight:700;border-radius:999px;padding:1px 7px;background:#FFF1ED;color:#B23A22;margin:1px 0;} .gf-flag.dup,.gf-flag.odd,.gf-flag.empty{background:#FFF8E9;color:#8A5A00;}
+.gf-okc{color:#2F7D57;font-weight:800;}
+@media (max-width:900px){
+  .gf-wrap{grid-template-columns:1fr;}
+  .gf-list{position:static;max-height:46vh;}
+  .gf-detail{padding:14px;}
+  .gf-kpi{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}
+  .gf-sides.two,.gf-checks{grid-template-columns:1fr;}
+}
+
+.gf-kpi .kpi-value{font-size:22px !important;white-space:nowrap;}
+.gf-table{width:100%;} .gf-table th,.gf-table td{padding:9px 10px !important;font-size:12.5px;}
+.gf-table .c-name{min-width:150px;} .gf-nm{font-weight:700;}
+.gf-mmeta{display:none;}
+@media (max-width:900px){
+  .gf-kpi .kpi-value{font-size:19px !important;}
+  .gf-table,.gf-table tbody{display:block;}
+  .gf-table thead{display:none;}
+  .gf-table tbody tr{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:2px 8px;align-items:start;padding:10px 12px;border-bottom:1px solid #F1ECE4;}
+  .gf-table tbody td{display:block;padding:0 !important;border:0 !important;background:transparent !important;}
+  .gf-table tbody td.c-side,.gf-table tbody td.c-x{display:none;}
+  .gf-table td.c-seq{color:var(--m-sub);font-size:11.5px;padding-top:2px !important;}
+  .gf-table td.c-name{min-width:0;font-size:13.5px;}
+  .gf-mmeta{display:block;font-size:11px;color:var(--m-sub);margin-top:2px;white-space:normal;}
+  .gf-table td.c-amt{font-size:13.5px;}
+  .gf-table tbody tr td[colspan]{grid-column:1/-1;}
+}
 </style>
 </head>
 <body>
@@ -2601,20 +3001,20 @@ tr.mw-new-row>td:first-child{box-shadow:inset 4px 0 0 #E0A526;}
   </div>
 </div>
 <div class="tabnav" id="tabnav">
-  <button data-tab="dashboard" class="active">대시보드</button>
-  <button data-tab="list">전체 내역</button>
-  <button data-tab="calendar">캘린더</button>
+  <button data-tab="dashboard" class="active">🏠 대시보드</button>
+  <button data-tab="list">🗂 전체 내역</button>
+  <button data-tab="calendar">🗓 캘린더</button>
   <button data-tab="partners">👥 파트너스</button>
-  <button data-tab="settlement">정산 관리</button>
-  <button data-tab="referral">짝꿍코드 현황</button>
-  <button data-tab="review">리뷰관리</button>
-  <button data-tab="cancelled">계약취소관리</button>
-  <button data-tab="held">예식완료</button>
-  <button data-tab="both">양측계약</button>
+  <button data-tab="settlement">🧾 정산 관리</button>
+  <button data-tab="referral">🤝 짝꿍코드 현황</button>
+  <button data-tab="review">⭐ 리뷰관리</button>
+  <button data-tab="gifts">💰 축의내역확인</button>
   <button data-tab="customers">💍 고객페이지</button>
   <button data-tab="dayguide">🎊 예식 당일 안내</button>
   <button data-tab="video">🎥 영상관리</button>
   <button data-tab="finance">📊 재무제표</button>
+  <button data-tab="cancelled">🚫 계약취소관리</button>
+  <button data-tab="held">✅ 예식완료</button>
 </div>
 
 <div id="sheetBanner" class="sheet-banner" style="display:none;"></div>
@@ -2622,11 +3022,13 @@ tr.mw-new-row>td:first-child{box-shadow:inset 4px 0 0 #E0A526;}
 
   <!-- DASHBOARD -->
   <section class="section active" id="tab-dashboard">
-    <div style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:14px;">
-      <button class="btn btn-sm" id="sheetSyncBtn">🔄 구글시트에서 업데이트</button>
-      <button class="btn btn-primary btn-sm" id="dashboardImportBtn">📁 엑셀로 업데이트</button>
+    <div class="db-top db-top-btnrow">
+      <div class="db-top-btns">
+        <button class="btn btn-sm" id="sheetSyncBtn">🔄 구글시트에서 업데이트</button>
+        <button class="btn btn-primary btn-sm" id="dashboardImportBtn">📁 엑셀로 업데이트</button>
+      </div>
     </div>
-    <div class="section-head" style="margin-bottom:10px;">
+    <div class="section-head" id="dbAlertHead" style="margin-bottom:10px;">
       <div>
         <h2 class="section-title">🔔 오늘 챙겨야 할 알림</h2>
         <p class="section-desc">고객에게 보내야 할 안내와 지급해야 할 페이백을 가장 먼저 확인하세요</p>
@@ -2647,10 +3049,24 @@ tr.mw-new-row>td:first-child{box-shadow:inset 4px 0 0 #E0A526;}
       </div>
     </div>
 
+    <div class="db-top">
+      <div><h2 class="section-title">📋 오늘의 브리핑</h2><p class="section-desc" id="dbBriefSub">이번 주 운영 상황과 숫자예요 · 칸을 누르면 바로 이동해요</p></div>
+    </div>
+    <div class="db-brief" id="dbBrief"></div>
+    <div class="db-two">
+      <div class="db-panel">
+        <div class="db-panel-h"><b>🗓 2주 안 예식 · 배정 현황</b><small id="dbWeekSub"></small></div>
+        <div id="dbWeek"></div>
+      </div>
+      <div class="db-panel">
+        <div class="db-panel-h"><b>📈 이번 달 운영 지표</b><small id="dbMonthSub"></small></div>
+        <div id="dbMonth"></div>
+      </div>
+    </div>
     <div class="ribbon-wrap">
       <div class="section-head">
         <div>
-          <h2 class="section-title">다가오는 예식</h2>
+          <h2 class="section-title">💒 다가오는 예식</h2>
           <p class="section-desc">D-day 임박순 · 접수대 준비 일정을 한눈에 확인하세요 (전체)</p>
         </div>
       </div>
@@ -2670,7 +3086,7 @@ tr.mw-new-row>td:first-child{box-shadow:inset 4px 0 0 #E0A526;}
 
     <div class="section-head">
       <div>
-        <h2 class="section-title">누적 현황</h2>
+        <h2 class="section-title">📈 누적 현황</h2>
         <p class="section-desc">지금까지의 전체 계약 진행 건수와 매출(계약금+잔금) 합계예요</p>
       </div>
     </div>
@@ -2679,7 +3095,7 @@ tr.mw-new-row>td:first-child{box-shadow:inset 4px 0 0 #E0A526;}
 
     <div class="section-head">
       <div>
-        <h2 class="section-title">인건비 현황</h2>
+        <h2 class="section-title">💼 인건비 현황</h2>
         <p class="section-desc">파트너와 함께 진행한 예식의 인건비 지급 내역이에요 · 월별 내역은 아래 "월별 수금 현황" 표에 함께 나와요</p>
       </div>
     </div>
@@ -2687,7 +3103,7 @@ tr.mw-new-row>td:first-child{box-shadow:inset 4px 0 0 #E0A526;}
 
     <div class="section-head">
       <div>
-        <h2 class="section-title">연도별 현황</h2>
+        <h2 class="section-title">📆 연도별 현황</h2>
         <p class="section-desc">예식일 기준으로 연도를 선택해 진행 건수와 매출을 확인하세요</p>
       </div>
       <select id="yearSelect"></select>
@@ -2696,7 +3112,7 @@ tr.mw-new-row>td:first-child{box-shadow:inset 4px 0 0 #E0A526;}
 
     <div class="section-head">
       <div>
-        <h2 class="section-title">월별 수금 현황</h2>
+        <h2 class="section-title">💵 월별 수금 현황</h2>
         <p class="section-desc">계약금은 계약일자 기준, 잔금은 예식일이 지나야 수취한 것으로 계산해요 · 예식 건수는 예식일 기준, 수취한 계약금은 그 달에 계약한 건 기준 (선택한 연도 기준)</p>
       </div>
     </div>
@@ -2729,23 +3145,17 @@ tr.mw-new-row>td:first-child{box-shadow:inset 4px 0 0 #E0A526;}
     </div>
 </div>
 
-    <div class="grid-2col">
-      <div>
-        <div class="section-head"><h2 class="section-title">지역별 계약 현황</h2></div>
-        <div id="regionChart"></div>
-      </div>
-      <div>
-        <div class="section-head"><h2 class="section-title">최근 등록</h2></div>
-        <div id="recentList"></div>
-      </div>
-    </div>
+    <div class="section-head"><div><h2 class="section-title">🗺 지역별 계약 현황</h2><p class="section-desc">예식장 위치 기준 · 광역 지역을 누르면 시·군·구별로 들어가요</p></div></div>
+    <div id="regionChart" style="margin-bottom:26px;"></div>
+    <div class="section-head"><h2 class="section-title">🆕 최근 등록</h2></div>
+    <div id="recentList"></div>
   </section>
 
   <!-- LIST -->
   <section class="section" id="tab-list">
     <div class="section-head">
       <div>
-        <h2 class="section-title">전체 내역</h2>
+        <h2 class="section-title">🗂 전체 내역</h2>
         <p class="section-desc">상담·계약 전 건을 검색하고 관리합니다 · 예식완료·취소 건은 자동으로 각 전용 탭으로 이동해요</p>
       </div>
       <button class="btn btn-sm" id="importExcelBtn">📁 엑셀로 가져오기</button>
@@ -2788,7 +3198,7 @@ tr.mw-new-row>td:first-child{box-shadow:inset 4px 0 0 #E0A526;}
   <section class="section" id="tab-settlement">
     <div class="section-head">
       <div>
-        <h2 class="section-title">정산 관리</h2>
+        <h2 class="section-title">🧾 정산 관리</h2>
         <p class="section-desc">예식이 끝났지만 정산이 완료되지 않은 건을 관리합니다</p>
       </div>
     </div>
@@ -2801,7 +3211,7 @@ tr.mw-new-row>td:first-child{box-shadow:inset 4px 0 0 #E0A526;}
   <section class="section" id="tab-referral">
     <div class="section-head">
       <div>
-        <h2 class="section-title">짝꿍코드(리퍼럴) 현황</h2>
+        <h2 class="section-title">🤝 짝꿍코드(리퍼럴) 현황</h2>
         <p class="section-desc">어떤 계약이 가장 많은 신규 계약을 소개했는지 확인합니다</p>
       </div>
     </div>
@@ -2813,8 +3223,8 @@ tr.mw-new-row>td:first-child{box-shadow:inset 4px 0 0 #E0A526;}
   <section class="section" id="tab-calendar">
     <div class="section-head">
       <div>
-        <h2 class="section-title">캘린더</h2>
-        <p class="section-desc">예식 일정을 달력으로 확인하세요 (월요일 시작)</p>
+        <h2 class="section-title">🗓 캘린더</h2>
+        <p class="section-desc">모든 예식을 날짜별로 확인해요 · 일정을 누르면 상세 정보가 열려요 (월요일 시작)</p>
       </div>
       <div style="display:flex;align-items:center;gap:8px;">
         <button class="btn btn-sm" id="calPrevBtn">◀</button>
@@ -2831,7 +3241,7 @@ tr.mw-new-row>td:first-child{box-shadow:inset 4px 0 0 #E0A526;}
   <section class="section" id="tab-review">
     <div class="section-head">
       <div>
-        <h2 class="section-title">리뷰관리</h2>
+        <h2 class="section-title">⭐ 리뷰관리</h2>
         <p class="section-desc">계약자별 계약후기·본식후기 작성여부와 URL을 관리합니다 · 후기 할인은 <b>2026년 9월 1일 이후 계약</b>은 유형별 최대 2개 · 1개당 20,000원, 이전 계약은 최대 3개 · 1개당 10,000원으로 반영돼요 (계약일 기준) · 예식완료 건은 "예식완료" 탭에서 관리해요</p>
       </div>
     </div>
@@ -2856,7 +3266,7 @@ tr.mw-new-row>td:first-child{box-shadow:inset 4px 0 0 #E0A526;}
   <section class="section" id="tab-cancelled">
     <div class="section-head">
       <div>
-        <h2 class="section-title">계약취소관리</h2>
+        <h2 class="section-title">🚫 계약취소관리</h2>
         <p class="section-desc">취소된 계약을 모아서 확인합니다 · 취소된 건은 대시보드·정산·리뷰·캘린더 등 다른 화면 통계에서 자동으로 제외돼요</p>
       </div>
     </div>
@@ -2881,7 +3291,7 @@ tr.mw-new-row>td:first-child{box-shadow:inset 4px 0 0 #E0A526;}
   <section class="section" id="tab-held">
     <div class="section-head">
       <div>
-        <h2 class="section-title">예식완료</h2>
+        <h2 class="section-title">✅ 예식완료</h2>
         <p class="section-desc">예식이 끝난 고객을 모아서 사후 관리(정산·설정서·리뷰)를 확인합니다 · <b>최종금액 = 잔금 − 짝꿍코드 추천 페이백 − 본식후기 페이백</b> (지급 여부와 관계없이 지급할 페이백을 모두 반영한 최종 정산금액)</p>
       </div>
     </div>
@@ -2904,8 +3314,19 @@ tr.mw-new-row>td:first-child{box-shadow:inset 4px 0 0 #E0A526;}
 
   <!-- BOTH (양측계약) -->
   <!-- CUSTOMERS (고객 전용 페이지 관리) -->
+  <!-- 축의내역확인 -->
+  <section class="section" id="tab-gifts">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">💰 축의내역확인</h2>
+        <p class="section-desc">예식이 끝난 신랑 · 신부의 축의금 내역정리를 불러와 합계 · 식권 · 입력 오류를 검증해요 · 축의대 내역정리 시트(수파베이스)의 실제 입력값을 그대로 보여줘요</p>
+      </div>
+    </div>
+    <div id="giftTabRoot"></div>
+  </section>
+
   <section class="section" id="tab-customers">
-    <div class="section-head"><div><h2 class="section-title">고객 전용 페이지 관리</h2>
+    <div class="section-head"><div><h2 class="section-title">💍 고객 전용 페이지 관리</h2>
       <p class="section-desc">계약자별 접속코드 발급 · 계약서 · 유튜브 라이브 · 실시간 축의 현황 링크를 한 곳에서 관리하고, 고객 화면을 미리 볼 수 있어요</p></div></div>
     <div id="custTabRoot"></div>
   </section>
@@ -2926,7 +3347,7 @@ tr.mw-new-row>td:first-child{box-shadow:inset 4px 0 0 #E0A526;}
   <section class="section" id="tab-finance">
     <div class="section-head fin-top">
       <div>
-        <h2 class="section-title">재무제표</h2>
+        <h2 class="section-title">📊 재무제표</h2>
         <p class="section-desc">모든 정산이 <b>예식일 기준</b>이라 매출·할인·페이백·인건비를 예식일이 속한 기간에 반영해요 · 취소 계약 제외 · 금액 단위: 원</p>
       </div>
       <div class="fin-actions"><button class="btn btn-sm" id="finCsvBtn">⬇ CSV 저장</button><button class="btn btn-sm" id="finPrintBtn">🖨 인쇄</button></div>
@@ -2977,7 +3398,7 @@ tr.mw-new-row>td:first-child{box-shadow:inset 4px 0 0 #E0A526;}
   <section class="section" id="tab-partners">
     <div class="section-head">
       <div>
-        <h2 class="section-title">파트너스 관리</h2>
+        <h2 class="section-title">👥 파트너스 관리</h2>
         <p class="section-desc">대표부부와 파트너의 예식 배정 · 통합 스케줄 · 인건비를 한 곳에서 관리해요</p>
       </div>
       <div id="pServerBadge"></div>
@@ -3646,6 +4067,89 @@ function renderHeader(){
   document.getElementById('headerSummary').textContent = `총 ${contracts.length}건 관리 중 · 상담 ${RECORDS.filter(r=>r.type==='lead').length}건`;
 }
 
+
+/* ===== 대시보드 상단: 오늘의 브리핑 · 2주 예식 배정 현황 · 이번 달 운영 지표 ===== */
+function dbGo(target){
+  const [kind, v] = String(target||'').split(':');
+  if(kind==='tab'){ const b = document.querySelector(`#tabnav button[data-tab="${v}"]`); if(b){ b.click(); window.scrollTo({top:0, behavior:'smooth'}); } return; }
+  if(kind==='el'){ const el = document.getElementById(v); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); return; }
+  if(kind==='asg'){ if(typeof openAssignEditor==='function') openAssignEditor(v); }
+}
+function renderBrief(){
+  const box = document.getElementById('dbBrief'); if(!box) return;
+  const t = todayStr(), now = new Date(), C = activeContracts().filter(r=> r.weddingDate);
+  const dow = now.getDay(), sat = addDaysStr(t, dow===0 ? -1 : (6-dow)), sun = addDaysStr(sat, 1);
+  const in14 = addDaysStr(t, 14), ym = t.slice(0,7);
+  const nm = (()=>{ const d = new Date(now.getFullYear(), now.getMonth()+1, 1); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); })();
+  const todayEv = C.filter(r=> r.weddingDate===t);
+  const wkEv = C.filter(r=> r.weddingDate===sat || r.weddingDate===sun);
+  const soon = C.filter(r=> r.weddingDate>=t && r.weddingDate<=in14).sort((a,b)=> dateTimeSortKey(a).localeCompare(dateTimeSortKey(b)));
+  const stf = soon.map(r=> ({r, st: staffing(r)}));
+  const empty = stf.reduce((n,x)=> n + x.st.empty, 0), unconf = stf.reduce((n,x)=> n + x.st.unconfirmed, 0);
+  const held = C.filter(r=> recordStage(r)==='held'), heldSum = held.reduce((n,r)=> n + (Number(computeFinancials(r).finalSettlement)||0), 0);
+  const num = id=> Number(((document.getElementById(id)||{}).textContent||'').replace(/[^0-9]/g,''))||0;
+  const sendN = num('cntSend'), confN = num('cntConfirm'), pbN = num('cntPayback');
+  const pbSum = ((document.getElementById('paybackSum')||{}).textContent||'').replace('남은 지급액','').trim();
+  const newC = activeContracts().filter(r=> String(r.contractDate||'').slice(0,7)===ym);
+  const nextM = C.filter(r=> r.weddingDate.slice(0,7)===nm);
+  const leads = RECORDS.filter(r=> r.type==='lead').length;
+  const tile = (o)=> `<button type="button" class="db-tile ${o.cls||''}" data-db-go="${o.go||''}"><span class="db-tl">${o.icon} ${o.label}</span><b>${o.value}</b><small>${o.sub||'&nbsp;'}</small></button>`;
+  box.innerHTML = [
+    {icon:'💒', label:'오늘 예식', value: todayEv.length+'건', sub: todayEv.length ? todayEv.map(r=> (r.weddingTime||'')+' '+(r.venueName||'')).slice(0,2).join(' · ') : '오늘은 예식이 없어요', go:'tab:dayguide', cls: todayEv.length?'hi':''},
+    {icon:'📆', label:`이번 주말 (${sat.slice(5).replace('-','.')}~${sun.slice(8)})`, value: wkEv.length+'건', sub: `토 ${wkEv.filter(r=>r.weddingDate===sat).length} · 일 ${wkEv.filter(r=>r.weddingDate===sun).length}`, go:'el:dbWeek'},
+    {icon:'👥', label:'배정 빈자리 (2주)', value: empty+'자리', sub: unconf ? `확인 대기 ${unconf}명` : '모두 확인됨', go:'el:dbWeek', cls: empty?'warn':(unconf?'soft':'')},
+    {icon:'🧾', label:'정산 대기', value: held.length+'건', sub: held.length ? fmtMoney(heldSum)+' 받을 금액' : '모두 정산 완료', go:'tab:settlement', cls: held.length?'bad':''},
+    {icon:'📨', label:'설정서 발송 · 확인', value: (sendN+confN)+'건', sub: `발송 ${sendN} · 제출확인 ${confN}`, go:'el:alertSendList', cls: (sendN+confN)?'warn':''},
+    {icon:'💸', label:'페이백 지급', value: pbN+'건', sub: pbN ? pbSum : '지급할 페이백 없음', go:'el:alertPaybackList', cls: pbN?'warn':''},
+    {icon:'✍️', label:'이번 달 신규 계약', value: newC.length+'건', sub: `계약금 ${fmtMoney(newC.reduce((n,r)=> n+(Number(r.deposit)||0),0))} · 상담 ${leads}건`, go:'tab:list'},
+    {icon:'🔭', label:'다음 달 예식', value: nextM.length+'건', sub: `${Number(nm.slice(5))}월 · 양측 ${nextM.filter(r=>/양측/.test(r.productType||'')).length} · 한측 ${nextM.filter(r=>/한측/.test(r.productType||'')).length}`, go:'tab:calendar'},
+  ].map(tile).join('');
+  box.querySelectorAll('[data-db-go]').forEach(b=> b.addEventListener('click', ()=> dbGo(b.dataset.dbGo)));
+  const sb = document.getElementById('dbBriefSub'); if(sb) sb.textContent = `${fmtDate(t)} 기준 · 칸을 누르면 바로 이동해요`;
+
+  // 2주 안 예식 · 배정 현황
+  const wk = document.getElementById('dbWeek'), ws = document.getElementById('dbWeekSub');
+  if(ws) ws.textContent = soon.length ? `${soon.length}건 · 빈자리 ${empty}` : '';
+  if(wk){
+    if(!stf.length) wk.innerHTML = '<div class="db-empty">2주 안에 예정된 예식이 없어요</div>';
+    else { let last = '';
+      wk.innerHTML = stf.map(({r, st})=>{
+        const dd = ddayInfo(r.weddingDate), head = r.weddingDate!==last ? `<div class="db-day">${fmtDate(r.weddingDate)} <em>${dd? dd.label : ''}</em></div>` : ''; last = r.weddingDate;
+        const team = st.a.slots.filter(x=> x.memberId).map(x=>{ const m = memberById(x.memberId) || {}; return `<span class="db-mate">${esc(m.name||'')}${needSide(r) && x.side ? (x.side==='groom'?' 🤵':' 👰') : ''}</span>`; }).join('');
+        const pill = st.empty ? `<span class="db-pill bad">빈자리 ${st.empty}</span>` : st.unconfirmed ? `<span class="db-pill warn">확인 대기 ${st.unconfirmed}</span>` : `<span class="db-pill ok">${st.filled}/${st.required} 확정</span>`;
+        return head + `<button type="button" class="db-ev" data-db-go="asg:${esc(r.id)}">
+          <span class="db-ev-t">${esc(r.weddingTime||'--:--')}</span>
+          <span class="db-ev-m"><b>${esc(r.venueName||'예식장 미정')}</b> <small>${esc(prodSide(r)||'')} · ${esc(coupleName(r)||r.clientName||'')}</small><span class="db-team">${team || '<span class="db-mate none">배정 전</span>'}</span></span>
+          ${pill}</button>`;
+      }).join('');
+      wk.querySelectorAll('[data-db-go]').forEach(b=> b.addEventListener('click', ()=> dbGo(b.dataset.dbGo)));
+    }
+  }
+  // 이번 달 운영 지표 (예식일 기준)
+  const mo = document.getElementById('dbMonth'), msb = document.getElementById('dbMonthSub');
+  if(mo){
+    const M = C.filter(r=> r.weddingDate.slice(0,7)===ym), rows = M.map(r=>{ try{ return finRowOf(r); }catch(e){ return null; } }).filter(Boolean);
+    const sum = k=> rows.reduce((n,x)=> n + (Number(x[k])||0), 0);
+    const doneN = M.filter(r=> r.weddingDate < t).length, settledN = M.filter(r=> r.settlementDone).length;
+    const real = sum('real'), labor = sum('labor'), profit = sum('profit');
+    const avg = rows.length ? Math.round(sum('net')/rows.length) : 0;
+    const d30 = C.filter(r=> r.weddingDate>=t && r.weddingDate<=addDaysStr(t,30));
+    const subm = d30.filter(r=> { const c = (ensurePdb().referralPay||{})['card:'+r.id]; return c && (c.rows||[]).length; }).length;
+    if(msb) msb.textContent = `${Number(ym.slice(5))}월 예식 ${M.length}건`;
+    const kv = (l, v, sub, cls)=> `<div class="db-kv ${cls||''}"><span>${l}</span><b>${v}</b>${sub? `<small>${sub}</small>`:''}</div>`;
+    mo.innerHTML = `<div class="db-kvs">
+      ${kv('예식 진행', `${doneN} / ${M.length}건`, `남은 예식 ${M.length-doneN}건`)}
+      ${kv('정산 완료', `${settledN} / ${doneN}건`, doneN-settledN ? `미정산 ${doneN-settledN}건` : '모두 완료', doneN-settledN ? 'bad' : '')}
+      ${kv('예상 실매출', fmtMoney(real), '할인 · 페이백 반영')}
+      ${kv('파트너 · 대표 인건비', fmtMoney(labor), '')}
+      ${kv('예상 순이익', fmtMoney(profit), real ? `이익률 ${Math.round(profit/real*100)}%` : '', 'strong')}
+      ${kv('건당 평균 순매출', fmtMoney(avg), '')}
+      ${kv('설정서 제출 (D-30)', `${subm} / ${d30.length}건`, d30.length-subm ? `미제출 ${d30.length-subm}건` : '모두 제출', d30.length-subm ? 'warn' : '')}
+      ${kv('상담 중', `${leads}건`, '계약 전환 대기')}
+    </div>`;
+  }
+}
+
 function renderKPI(){
   const contracts = activeContracts();
   const now = new Date();
@@ -3716,20 +4220,122 @@ function renderRibbon(){
 }
 
 /* ---------- region chart ---------- */
+/* ===== 지역별 계약 현황: 전국 지도 → 광역 클릭 시 시·군·구 ===== */
+const KR_GEO = {"prov":[["39","제주특별자치도",[[2783,564,2388,487,2262,431,2169,343,2184,256,2274,191,2322,235,2415,241,2472,219,2644,262,2747,275,2838,305,2909,388,2938,471,2904,523,2860,524,2783,564]]],["38","경상남도",[[4036,1916,3964,1867,3971,1840,4066,1827,4036,1916],[3898,1943,3809,1854,3854,1766,3951,1774,3958,1706,4059,1742,4063,1819,3992,1830,3957,1802,3901,1869,3932,1911,3898,1943],[4682,2037,4624,1983,4585,1911,4529,1921,4474,1874,4519,1805,4612,1698,4704,1837,4730,1944,4682,2037],[4373,2608,4308,2652,4203,2641,4189,2751,4126,2819,4014,2826,3890,2912,3811,2851,3748,2840,3664,2756,3663,2707,3622,2639,3593,2551,3655,2483,3664,2414,3580,2306,3621,2234,3624,2185,3697,2127,3697,2100,3771,2047,3780,1985,3787,1937,3877,1944,3934,1990,4018,1989,4057,1925,4205,1891,4198,1934,4336,1941,4396,1861,4381,1812,4444,1800,4458,1874,4442,1959,4505,2011,4474,2038,4491,2104,4536,2109,4580,2048,4637,2146,4735,2089,4825,2096,4886,2211,5000,2231,5015,2270,5114,2306,5151,2361,5205,2385,5109,2492,4997,2526,5022,2581,5006,2617,4914,2635,4789,2563,4660,2595,4609,2577,4539,2621,4529,2679,4507,2636,4373,2608]]],["37","경상북도",[[5452,2648,5478,2683,5494,2784,5530,2861,5521,2924,5586,3017,5572,3074,5454,2989,5386,3027,5383,3057,5443,3097,5379,3187,5382,3330,5439,3426,5443,3549,5413,3592,5440,3667,5479,3696,5460,3812,5418,3886,5413,4021,5430,4061,5366,4144,5274,4114,5197,4038,5098,4098,5067,4065,4925,4089,4898,4042,4787,4085,4702,4038,4654,4063,4586,4041,4547,3990,4444,3925,4423,3809,4323,3812,4244,3870,4221,3812,4142,3831,4057,3790,4024,3723,3963,3734,3934,3703,3934,3615,3826,3610,3909,3505,3883,3478,3875,3403,3893,3354,3843,3307,3951,3254,4012,3269,4053,3212,3978,3185,3998,3150,3964,3065,3879,3019,3911,2938,3890,2912,4014,2826,4126,2819,4189,2751,4203,2641,4308,2652,4373,2608,4405,2639,4435,2722,4389,2760,4462,2838,4388,2862,4420,2918,4537,2937,4620,3003,4693,3012,4748,2968,4765,2881,4685,2787,4694,2729,4625,2700,4582,2736,4529,2679,4539,2621,4609,2577,4660,2595,4789,2563,4914,2635,5006,2617,5070,2656,5091,2699,5210,2718,5305,2645,5356,2677,5452,2648],[6908,4546,6794,4510,6866,4457,6916,4479,6908,4546]]],["36","전라남도",[[2687,1399,2641,1379,2651,1330,2696,1289,2762,1289,2731,1359,2687,1399],[2837,1439,2790,1430,2757,1383,2868,1387,2837,1439],[3225,1490,3100,1463,3127,1428,3215,1429,3225,1490],[2253,1586,2263,1545,2147,1473,2091,1415,2137,1357,2203,1355,2368,1440,2384,1502,2306,1568,2253,1586],[3751,1731,3760,1686,3712,1620,3788,1582,3803,1627,3751,1731],[1971,1727,1917,1707,1968,1653,2017,1707,1971,1727],[2083,1776,2076,1705,2147,1683,2198,1716,2165,1755,2083,1776],[2065,1933,2016,1910,1999,1862,2087,1861,2106,1898,2065,1933],[2164,2141,2120,2140,2050,2099,2050,2058,2121,2058,2164,2141],[3580,2306,3504,2356,3433,2356,3387,2300,3308,2300,3225,2334,3118,2297,3064,2314,3072,2363,3033,2387,3037,2462,2935,2392,2907,2438,2853,2463,2766,2463,2733,2373,2533,2304,2522,2347,2450,2427,2408,2406,2360,2286,2300,2224,2422,2104,2337,2089,2327,2131,2259,2139,2225,2055,2258,2010,2330,2085,2354,2036,2335,1968,2409,1849,2372,1810,2391,1728,2288,1755,2257,1661,2281,1593,2462,1529,2460,1446,2560,1318,2606,1321,2620,1399,2792,1463,2822,1446,2939,1445,2979,1484,2997,1611,3143,1691,3183,1689,3264,1729,3336,1705,3175,1624,3115,1556,3125,1526,3259,1516,3332,1470,3403,1501,3447,1573,3508,1589,3480,1669,3393,1708,3389,1776,3504,1871,3582,1759,3554,1659,3623,1636,3660,1752,3706,1717,3752,1733,3777,1857,3701,1856,3645,1827,3592,1872,3693,1912,3780,1985,3771,2047,3697,2100,3697,2127,3624,2185,3621,2234,3580,2306]]],["35","전라북도",[[3640,3065,3620,3005,3540,3030,3536,2989,3458,2981,3363,3050,3357,3105,3308,3123,3136,3067,3063,3091,3026,3134,2959,3153,2894,3138,2866,3058,2751,3021,2737,2998,2645,2976,2523,2968,2530,2937,2617,2940,2617,2883,2779,2798,2625,2786,2629,2745,2573,2692,2467,2631,2530,2576,2619,2582,2605,2540,2485,2516,2450,2427,2522,2347,2533,2304,2733,2373,2766,2463,2853,2463,2907,2438,2935,2392,3037,2462,3033,2387,3072,2363,3064,2314,3118,2297,3225,2334,3308,2300,3387,2300,3433,2356,3504,2356,3580,2306,3664,2414,3655,2483,3593,2551,3622,2639,3663,2707,3664,2756,3748,2840,3811,2851,3890,2912,3911,2938,3879,3019,3790,3011,3640,3065]]],["34","충청남도",[[2363,3610,2312,3582,2340,3436,2373,3407,2437,3416,2399,3516,2401,3579,2363,3610],[2911,3902,2819,3894,2783,3974,2642,3995,2500,4062,2456,4023,2328,3991,2336,3957,2412,3905,2365,3848,2295,3927,2211,3898,2195,3846,2131,3772,2136,3738,2199,3672,2265,3671,2322,3594,2367,3624,2449,3583,2511,3377,2505,3322,2549,3261,2545,3194,2514,3149,2579,3135,2635,3090,2663,3008,2737,2998,2751,3021,2866,3058,2894,3138,2959,3153,3026,3134,3063,3091,3136,3067,3308,3123,3357,3105,3363,3050,3458,2981,3536,2989,3540,3030,3620,3005,3640,3065,3592,3131,3600,3214,3533,3246,3495,3235,3445,3191,3389,3248,3343,3186,3252,3280,3284,3412,3203,3439,3173,3509,3196,3562,3158,3603,3136,3704,3165,3731,3288,3688,3339,3750,3404,3792,3292,3891,3204,3949,3116,3970,3076,3936,2998,3933,2911,3902]]],["33","충청북도",[[4654,4063,4540,4087,4515,4111,4426,4110,4403,4144,4267,4158,4271,4205,4203,4246,4042,4186,3987,4255,3923,4223,3904,4149,3791,4142,3750,4214,3689,4132,3568,4060,3460,4041,3396,3995,3404,3965,3311,3926,3292,3891,3404,3792,3339,3750,3288,3688,3281,3632,3310,3581,3375,3557,3398,3489,3405,3453,3545,3418,3557,3396,3503,3330,3495,3235,3533,3246,3600,3214,3592,3131,3640,3065,3790,3011,3879,3019,3964,3065,3998,3150,3978,3185,4053,3212,4012,3269,3951,3254,3843,3307,3893,3354,3875,3403,3883,3478,3909,3505,3826,3610,3934,3615,3934,3703,3963,3734,4024,3723,4057,3790,4142,3831,4221,3812,4244,3870,4323,3812,4423,3809,4444,3925,4547,3990,4586,4041,4654,4063]]],["32","강원도",[[5366,4144,5359,4233,5272,4320,5253,4378,5115,4537,5120,4574,5057,4619,5059,4673,4882,4827,4729,5021,4612,5148,4592,5240,4518,5369,4460,5427,4399,5564,4323,5607,4304,5469,4218,5380,4066,5311,3887,5341,3804,5323,3780,5351,3641,5326,3590,5337,3511,5301,3390,5337,3313,5314,3246,5336,3111,5289,3112,5239,3165,5229,3192,5158,3278,5134,3323,5092,3443,5105,3460,5013,3542,4998,3605,4952,3620,4904,3535,4839,3524,4789,3565,4718,3555,4659,3605,4649,3710,4584,3795,4583,3809,4532,3776,4503,3806,4426,3762,4364,3750,4214,3791,4142,3904,4149,3923,4223,3987,4255,4042,4186,4203,4246,4271,4205,4267,4158,4403,4144,4426,4110,4515,4111,4540,4087,4654,4063,4702,4038,4787,4085,4898,4042,4925,4089,5067,4065,5098,4098,5197,4038,5274,4114,5366,4144]]],["31","경기도",[[3750,4214,3762,4364,3806,4426,3776,4503,3809,4532,3795,4583,3710,4584,3605,4649,3555,4659,3565,4718,3524,4789,3535,4839,3620,4904,3605,4952,3542,4998,3460,5013,3443,5105,3323,5092,3278,5134,3192,5158,3165,5229,3112,5239,3111,5289,2993,5234,2986,5209,2828,5195,2750,5125,2798,5079,2895,5072,2875,5016,2832,4990,2675,4953,2693,4864,2664,4787,2612,4750,2528,4735,2531,4650,2575,4585,2659,4635,2727,4589,2796,4579,2904,4592,2915,4642,2982,4652,3018,4698,3097,4686,3120,4602,3103,4557,3184,4558,3149,4474,3068,4426,3013,4453,2905,4431,2824,4538,2770,4551,2744,4484,2780,4448,2739,4393,2695,4331,2792,4264,2667,4234,2663,4159,2691,4113,2771,4125,2753,4026,2791,4026,2911,3902,2998,3933,3076,3936,3116,3970,3204,3949,3292,3891,3311,3926,3404,3965,3396,3995,3460,4041,3568,4060,3689,4132,3750,4214]]],["29","세종특별자치시",[[3288,3688,3165,3731,3136,3704,3158,3603,3196,3562,3173,3509,3203,3439,3284,3412,3329,3419,3361,3482,3398,3489,3375,3557,3310,3581,3281,3632,3288,3688]]],["26","울산광역시",[[5452,2648,5356,2677,5305,2645,5210,2718,5091,2699,5070,2656,5006,2617,5022,2581,4997,2526,5109,2492,5205,2385,5268,2383,5307,2326,5348,2373,5387,2472,5442,2483,5467,2583,5452,2648]]],["25","대전광역시",[[3495,3235,3503,3330,3557,3396,3545,3418,3405,3453,3398,3489,3361,3482,3329,3419,3284,3412,3252,3280,3343,3186,3389,3248,3445,3191,3495,3235]]],["24","광주광역시",[[2909,2256,2808,2216,2758,2231,2689,2212,2654,2117,2742,2104,2780,2050,2924,2087,2954,2070,3011,2121,2978,2184,2909,2256]]],["23","인천광역시",[[2581,4498,2500,4529,2375,4469,2422,4419,2569,4477,2581,4498],[2796,4579,2727,4589,2659,4635,2575,4585,2608,4551,2595,4461,2619,4340,2663,4340,2739,4393,2780,4448,2744,4484,2770,4551,2796,4579],[2528,4735,2510,4781,2439,4828,2351,4789,2354,4703,2407,4648,2406,4591,2549,4602,2531,4650,2528,4735],[687,4979,613,4958,639,4921,698,4913,687,4979]]],["22","대구광역시",[[4529,2679,4582,2736,4625,2700,4694,2729,4685,2787,4765,2881,4748,2968,4693,3012,4620,3003,4537,2937,4420,2918,4388,2862,4462,2838,4389,2760,4435,2722,4405,2639,4373,2608,4507,2636,4529,2679]]],["21","부산광역시",[[5307,2326,5268,2383,5205,2385,5151,2361,5114,2306,5015,2270,5000,2231,4886,2211,4825,2096,4837,2077,4953,2075,4969,2030,5069,2105,5125,2097,5139,2151,5196,2158,5256,2244,5268,2316,5307,2326]]],["11","서울특별시",[[2770,4551,2824,4538,2905,4431,3013,4453,3068,4426,3149,4474,3184,4558,3103,4557,3120,4602,3097,4686,3018,4698,2982,4652,2915,4642,2904,4592,2796,4579,2770,4551]]]],"muni":[["39","서귀포시",[[2170,278,2274,191,2322,235,2415,241,2472,219,2838,305,2909,388,2905,480,2760,415,2708,418,2583,368,2420,334,2339,337,2271,293,2170,278]]],["39","제주시",[[2905,480,2787,563,2388,487,2262,431,2169,343,2170,278,2271,293,2339,337,2420,334,2583,368,2708,418,2760,415,2905,480]]],["38","합천군",[[4166,2774,4093,2828,4046,2749,4053,2675,4000,2625,3962,2516,3989,2442,4083,2367,4192,2396,4212,2480,4271,2508,4374,2516,4365,2609,4308,2652,4203,2641,4204,2720,4166,2774]]],["38","거창군",[[4093,2828,4081,2836,4014,2826,3890,2912,3811,2851,3748,2840,3702,2785,3681,2766,3879,2636,3858,2566,3962,2516,4000,2625,4053,2675,4046,2749,4093,2828]]],["38","함양군",[[3681,2766,3588,2552,3655,2483,3664,2414,3623,2329,3691,2316,3817,2469,3858,2566,3879,2636,3681,2766]]],["38","산청군",[[3962,2516,3858,2566,3817,2469,3691,2316,3707,2262,3778,2216,3892,2223,3969,2244,4061,2331,4117,2328,4083,2367,3989,2442,3962,2516]]],["38","하동군",[[3623,2329,3580,2306,3627,2181,3697,2100,3771,2047,3780,1985,3787,1937,3877,1944,3925,2011,3907,2076,3945,2153,3892,2223,3778,2216,3707,2262,3691,2316,3623,2329]]],["38","남해군",[[4036,1916,3971,1840,4066,1827,4036,1916],[3898,1943,3809,1854,3854,1766,3951,1774,3958,1706,4059,1742,4063,1819,3957,1802,3901,1869,3898,1943]]],["38","고성군",[[4350,2124,4246,2124,4187,2047,4122,1919,4198,1934,4346,1934,4445,1970,4505,2011,4425,2053,4350,2124]]],["38","창녕군",[[4374,2516,4382,2456,4439,2389,4579,2376,4658,2370,4635,2443,4573,2489,4596,2581,4539,2621,4529,2679,4507,2636,4373,2608,4365,2609,4374,2516]]],["38","함안군",[[4439,2389,4425,2359,4316,2357,4276,2254,4370,2191,4432,2161,4481,2185,4510,2270,4593,2269,4579,2376,4439,2389]]],["38","의령군",[[4083,2367,4117,2328,4181,2279,4276,2254,4316,2357,4425,2359,4439,2389,4382,2456,4374,2516,4271,2508,4212,2480,4192,2396,4083,2367]]],["38","창원시",[[4743,2164,4726,2230,4706,2291,4764,2344,4658,2370,4579,2376,4593,2269,4510,2270,4481,2185,4432,2161,4370,2191,4350,2124,4425,2053,4536,2109,4580,2048,4639,2065,4567,2181,4589,2207,4622,2209,4614,2145,4735,2089,4825,2096,4796,2154,4743,2164]]],["38","양산시",[[4997,2526,4969,2459,4921,2449,4875,2377,4968,2328,5015,2270,5053,2277,5111,2302,5151,2361,5205,2385,5109,2492,4997,2526]]],["38","거제시",[[4682,2037,4624,1983,4585,1911,4529,1921,4474,1874,4612,1698,4704,1837,4730,1944,4682,2037]]],["38","밀양시",[[4658,2370,4764,2344,4875,2377,4921,2449,4969,2459,4997,2526,5006,2617,4914,2635,4789,2563,4660,2595,4596,2581,4573,2489,4635,2443,4658,2370]]],["38","김해시",[[4796,2154,4846,2155,4886,2211,5000,2231,5015,2270,4968,2328,4875,2377,4764,2344,4706,2291,4726,2230,4743,2164,4796,2154]]],["38","사천시",[[3925,2011,4018,1989,4057,1925,4122,1919,4187,2047,4176,2091,3945,2153,3907,2076,3925,2011]]],["38","통영시",[[4346,1934,4324,1881,4458,1874,4445,1970,4346,1934]]],["38","진주시",[[3892,2223,3945,2153,4176,2091,4187,2047,4246,2124,4350,2124,4370,2191,4276,2254,4181,2279,4117,2328,4061,2331,3969,2244,3892,2223]]],["37","울릉군",[[6908,4546,6794,4510,6866,4457,6916,4479,6908,4546]]],["37","울진군",[[5426,3640,5479,3696,5460,3812,5418,3886,5413,4021,5430,4061,5366,4144,5274,4114,5188,4039,5097,4005,5090,3944,5157,3875,5275,3831,5314,3783,5275,3742,5271,3671,5426,3640]]],["37","봉화군",[[5188,4039,5098,4098,5067,4065,4925,4089,4912,4064,4849,4049,4787,4085,4711,4036,4695,3971,4640,3885,4729,3863,4746,3793,4844,3806,4893,3771,4992,3744,5157,3875,5090,3944,5097,4005,5188,4039]]],["37","예천군",[[4451,3846,4369,3798,4334,3719,4340,3655,4269,3600,4271,3530,4315,3453,4348,3511,4431,3519,4526,3624,4607,3650,4600,3700,4564,3758,4509,3761,4451,3846]]],["37","칠곡군",[[4565,3109,4485,3110,4362,3059,4295,3088,4291,3040,4396,2880,4420,2918,4506,2888,4558,2968,4606,2986,4643,3008,4627,3078,4565,3109]]],["37","성주군",[[4166,2774,4346,2793,4392,2847,4396,2880,4291,3040,4170,3027,4153,2963,4059,2939,4081,2836,4093,2828,4166,2774]]],["37","고령군",[[4365,2609,4373,2608,4435,2722,4389,2760,4422,2806,4483,2815,4473,2830,4392,2847,4346,2793,4166,2774,4204,2720,4203,2641,4308,2652,4365,2609]]],["37","청도군",[[4596,2581,4660,2595,4789,2563,4914,2635,5006,2617,5050,2647,4975,2734,5016,2843,4973,2832,4928,2752,4793,2740,4756,2698,4697,2741,4625,2700,4582,2736,4529,2679,4539,2621,4596,2581]]],["37","영덕군",[[5271,3671,5235,3659,5225,3497,5154,3497,5174,3431,5229,3396,5254,3318,5306,3265,5379,3265,5382,3330,5439,3426,5443,3549,5426,3640,5271,3671]]],["37","영양군",[[5157,3875,4992,3744,5001,3591,5154,3497,5225,3497,5235,3659,5271,3671,5275,3742,5314,3783,5275,3831,5157,3875]]],["37","청송군",[[5154,3497,5001,3591,4974,3528,4986,3404,4964,3335,4892,3294,4885,3196,4898,3170,4990,3165,5044,3218,5135,3259,5173,3222,5254,3318,5229,3396,5174,3431,5154,3497]]],["37","의성군",[[4315,3453,4341,3404,4286,3344,4353,3348,4413,3285,4454,3324,4598,3274,4699,3199,4885,3196,4892,3294,4880,3373,4832,3449,4749,3486,4709,3445,4599,3409,4554,3486,4462,3485,4431,3519,4348,3511,4315,3453]]],["37","군위군",[[4643,3008,4697,3013,4746,3099,4801,3082,4894,3140,4898,3170,4885,3196,4699,3199,4598,3274,4454,3324,4413,3285,4443,3215,4541,3191,4565,3109,4627,3078,4643,3008]]],["37","경산시",[[4973,2832,4911,2829,4861,2876,4861,2948,4737,2990,4765,2881,4728,2854,4685,2787,4697,2741,4756,2698,4793,2740,4928,2752,4973,2832]]],["37","문경시",[[4369,3798,4244,3870,4221,3812,4136,3829,4062,3814,4024,3723,3934,3703,3923,3601,3943,3548,4058,3545,4075,3601,4128,3613,4271,3530,4269,3600,4340,3655,4334,3719,4369,3798]]],["37","상주시",[[4271,3530,4128,3613,4075,3601,4058,3545,3943,3548,3923,3601,3801,3599,3864,3565,3883,3478,3882,3369,3847,3313,3951,3254,4047,3250,4139,3254,4286,3344,4341,3404,4315,3453,4271,3530]]],["37","영천시",[[5016,2843,5067,2938,5154,3052,5043,3156,4990,3165,4898,3170,4894,3140,4801,3082,4746,3099,4697,3013,4737,2990,4861,2948,4861,2876,4911,2829,4973,2832,5016,2843]]],["37","영주시",[[4711,4036,4654,4063,4586,4041,4547,3990,4444,3925,4451,3846,4509,3761,4564,3758,4600,3700,4730,3693,4746,3793,4729,3863,4640,3885,4695,3971,4711,4036]]],["37","구미시",[[4565,3109,4541,3191,4443,3215,4413,3285,4353,3348,4286,3344,4139,3254,4238,3222,4294,3168,4295,3088,4362,3059,4485,3110,4565,3109]]],["37","안동시",[[4746,3793,4730,3693,4600,3700,4607,3650,4526,3624,4431,3519,4462,3485,4554,3486,4599,3409,4709,3445,4749,3486,4832,3449,4880,3373,4892,3294,4964,3335,4986,3404,4974,3528,5001,3591,4992,3744,4893,3771,4844,3806,4746,3793]]],["37","김천시",[[4081,2836,4059,2939,4153,2963,4170,3027,4291,3040,4295,3088,4294,3168,4238,3222,4139,3254,4047,3250,4053,3212,3998,3150,3964,3065,3879,3019,3911,2938,3890,2912,4014,2826,4081,2836]]],["37","경주시",[[5050,2647,5091,2699,5210,2718,5298,2641,5356,2677,5452,2648,5478,2683,5521,2839,5357,2870,5335,2899,5289,3059,5154,3052,5067,2938,5016,2843,4975,2734,5050,2647]]],["37","포항시",[[5254,3318,5173,3222,5135,3259,5044,3218,4990,3165,5043,3156,5154,3052,5289,3059,5335,2899,5357,2870,5521,2839,5521,2924,5586,3017,5572,3074,5454,2989,5376,3047,5443,3097,5400,3132,5379,3265,5306,3265,5254,3318]]],["36","신안군",[[2083,1776,2076,1705,2147,1683,2165,1755,2083,1776],[2065,1933,1999,1862,2087,1861,2065,1933],[2164,2141,2050,2099,2121,2058,2164,2141]]],["36","진도군",[[2253,1586,2263,1545,2147,1473,2091,1415,2137,1357,2203,1355,2368,1440,2384,1502,2253,1586]]],["36","완도군",[[2687,1399,2641,1379,2696,1289,2762,1289,2687,1399]]],["36","장성군",[[2871,2458,2775,2465,2733,2373,2647,2317,2594,2229,2655,2189,2758,2231,2839,2226,2882,2248,2866,2320,2922,2399,2871,2458]]],["36","영광군",[[2647,2317,2522,2347,2450,2427,2408,2406,2360,2286,2300,2224,2371,2162,2483,2188,2536,2179,2594,2229,2647,2317]]],["36","함평군",[[2594,2229,2536,2179,2483,2188,2371,2162,2459,2071,2472,2018,2543,1972,2601,2010,2590,2051,2657,2112,2655,2189,2594,2229]]],["36","무안군",[[2264,2051,2354,2036,2335,1968,2414,1841,2461,1790,2497,1766,2555,1860,2517,1911,2543,1972,2472,2018,2459,2071,2250,2094,2264,2051]]],["36","영암군",[[2461,1790,2447,1789,2391,1728,2393,1727,2501,1732,2567,1678,2672,1688,2705,1763,2798,1777,2861,1866,2826,1868,2768,1897,2676,1884,2607,1925,2555,1860,2497,1766,2461,1790]]],["36","해남군",[[2567,1678,2473,1656,2455,1703,2393,1727,2391,1728,2288,1755,2257,1661,2281,1593,2462,1529,2460,1446,2560,1318,2606,1321,2620,1399,2737,1451,2686,1466,2697,1561,2674,1589,2708,1679,2672,1688,2567,1678]]],["36","강진군",[[2672,1688,2708,1679,2674,1589,2697,1561,2686,1466,2737,1451,2847,1448,2878,1549,2852,1719,2798,1777,2705,1763,2672,1688]]],["36","장흥군",[[2798,1777,2852,1719,2878,1549,2847,1448,2939,1445,2979,1484,2997,1611,3048,1641,2974,1703,3017,1733,3040,1835,2941,1826,2861,1866,2798,1777]]],["36","화순군",[[2861,1866,2941,1826,3040,1835,3091,1871,3083,1924,3177,1975,3200,2129,3187,2211,3119,2192,3013,2131,3000,2111,2921,2088,2894,2075,2871,2007,2872,1888,2826,1868,2861,1866]]],["36","보성군",[[3048,1641,3183,1689,3246,1772,3355,1822,3393,1787,3419,1829,3177,1975,3083,1924,3091,1871,3040,1835,3017,1733,2974,1703,3048,1641]]],["36","고흥군",[[3225,1490,3100,1463,3127,1428,3215,1429,3225,1490],[3246,1772,3336,1705,3175,1624,3115,1556,3125,1526,3259,1516,3332,1470,3403,1501,3447,1573,3508,1589,3480,1669,3393,1708,3393,1787,3355,1822,3246,1772]]],["36","구례군",[[3580,2306,3504,2356,3433,2356,3387,2300,3409,2186,3536,2104,3605,2115,3627,2181,3580,2306]]],["36","곡성군",[[3200,2129,3323,2067,3414,2143,3409,2186,3387,2300,3308,2300,3188,2333,3099,2299,3084,2245,3119,2192,3187,2211,3200,2129]]],["36","담양군",[[2882,2248,2935,2237,3013,2131,3119,2192,3084,2245,3099,2299,3033,2387,3037,2462,2922,2399,2866,2320,2882,2248]]],["36","광양시",[[3627,2181,3605,2115,3536,2104,3560,2033,3550,1957,3597,1893,3608,1900,3642,1883,3780,1985,3771,2047,3697,2100,3627,2181]]],["36","나주시",[[2543,1972,2517,1911,2555,1860,2607,1925,2676,1884,2768,1897,2826,1868,2872,1888,2871,2007,2894,2075,2821,2049,2773,2067,2742,2104,2657,2112,2590,2051,2601,2010,2543,1972]]],["36","순천시",[[3177,1975,3419,1829,3544,1840,3597,1893,3550,1957,3560,2033,3536,2104,3409,2186,3414,2143,3323,2067,3200,2129,3177,1975]]],["36","여수시",[[3597,1893,3544,1840,3582,1759,3554,1659,3623,1636,3660,1752,3752,1733,3777,1857,3645,1827,3608,1900,3597,1893]]],["36","목포시",[[2414,1841,2447,1789,2461,1790,2414,1841]]],["35","부안군",[[2779,2755,2701,2796,2573,2692,2467,2631,2530,2576,2638,2590,2674,2568,2724,2570,2727,2641,2827,2711,2779,2755]]],["35","고창군",[[2775,2465,2758,2571,2724,2570,2674,2568,2485,2516,2450,2427,2522,2347,2647,2317,2733,2373,2775,2465]]],["35","순창군",[[2922,2399,3037,2462,3033,2387,3099,2299,3188,2333,3229,2396,3296,2427,3311,2475,3206,2487,3146,2459,3090,2505,2981,2553,2938,2479,2871,2458,2922,2399]]],["35","임실군",[[3311,2475,3366,2555,3376,2605,3438,2619,3294,2689,3273,2775,3180,2735,3096,2618,3090,2505,3146,2459,3206,2487,3311,2475]]],["35","장수군",[[3702,2785,3622,2837,3478,2714,3438,2619,3376,2605,3366,2555,3469,2543,3545,2465,3588,2552,3681,2766,3702,2785]]],["35","무주군",[[3890,2912,3911,2938,3879,3019,3790,3011,3640,3065,3620,3005,3540,3030,3527,2983,3622,2837,3702,2785,3748,2840,3811,2851,3890,2912]]],["35","진안군",[[3438,2619,3478,2714,3622,2837,3527,2983,3458,2981,3380,3020,3346,2977,3354,2913,3273,2775,3294,2689,3438,2619]]],["35","완주군",[[3060,2835,3008,2859,3068,2788,3060,2835],[3273,2775,3354,2913,3346,2977,3380,3020,3325,3127,3132,3063,3094,2928,3039,2890,3129,2899,3219,2799,3087,2725,3066,2675,3096,2618,3180,2735,3273,2775]]],["35","김제시",[[2827,2711,2897,2750,3066,2675,3087,2725,3068,2788,3008,2859,3000,2881,2856,2914,2839,2909,2790,2862,2779,2755,2827,2711]]],["35","남원시",[[3588,2552,3545,2465,3469,2543,3366,2555,3311,2475,3296,2427,3229,2396,3188,2333,3308,2300,3387,2300,3433,2356,3504,2356,3580,2306,3623,2329,3664,2414,3655,2483,3588,2552]]],["35","정읍시",[[2871,2458,2938,2479,2981,2553,3090,2505,3096,2618,3066,2675,2897,2750,2827,2711,2727,2641,2724,2570,2758,2571,2775,2465,2871,2458]]],["35","익산시",[[3132,3063,3063,3091,3006,3146,2894,3138,2872,3066,2866,3058,2912,2979,2856,2914,3000,2881,3039,2890,3094,2928,3132,3063]]],["35","군산시",[[2856,2914,2912,2979,2866,3058,2737,2998,2645,2976,2617,2883,2772,2886,2839,2909,2856,2914]]],["35","전주시",[[3060,2835,3068,2788,3087,2725,3219,2799,3129,2899,3039,2890,3000,2881,3008,2859,3060,2835]]],["34","태안군",[[2363,3610,2312,3582,2340,3436,2437,3416,2399,3516,2401,3579,2363,3610],[2336,3812,2295,3927,2211,3898,2144,3786,2199,3672,2265,3671,2358,3624,2348,3718,2336,3812]]],["34","예산군",[[2835,3780,2782,3751,2727,3795,2656,3772,2591,3661,2630,3647,2747,3668,2775,3531,2901,3556,2970,3677,2904,3699,2835,3780]]],["34","홍성군",[[2591,3661,2513,3628,2468,3641,2455,3551,2491,3515,2592,3506,2675,3459,2738,3469,2775,3531,2747,3668,2630,3647,2591,3661]]],["34","청양군",[[2775,3531,2738,3469,2675,3459,2727,3372,2868,3320,2978,3333,3030,3401,2997,3458,2932,3452,2887,3510,2901,3556,2775,3531]]],["34","서천군",[[2872,3066,2782,3181,2694,3187,2568,3185,2579,3135,2635,3090,2663,3008,2737,2998,2866,3058,2872,3066]]],["34","부여군",[[3006,3146,2986,3189,3068,3274,2978,3333,2868,3320,2727,3372,2682,3310,2736,3236,2694,3187,2782,3181,2872,3066,2894,3138,3006,3146]]],["34","금산군",[[3640,3065,3592,3131,3600,3181,3600,3214,3495,3235,3424,3205,3375,3269,3334,3181,3325,3127,3380,3020,3458,2981,3527,2983,3540,3030,3620,3005,3640,3065]]],["34","당진시",[[2835,3780,2849,3860,2783,3974,2642,3995,2500,4062,2479,3902,2528,3824,2633,3810,2656,3772,2727,3795,2782,3751,2835,3780]]],["34","계룡시",[[3262,3324,3198,3331,3198,3272,3280,3241,3294,3261,3262,3324]]],["34","논산시",[[3325,3127,3334,3181,3280,3241,3198,3272,3198,3331,3068,3274,2986,3189,3006,3146,3063,3091,3132,3063,3325,3127]]],["34","서산시",[[2348,3718,2367,3624,2426,3597,2468,3641,2513,3628,2591,3661,2656,3772,2633,3810,2528,3824,2479,3902,2453,4003,2377,4009,2336,3957,2412,3905,2336,3812,2348,3718]]],["34","아산시",[[2970,3677,3012,3653,3081,3707,3115,3782,3076,3936,2911,3902,2849,3860,2835,3780,2904,3699,2970,3677]]],["34","보령시",[[2491,3515,2505,3322,2549,3261,2568,3185,2694,3187,2736,3236,2682,3310,2727,3372,2675,3459,2592,3506,2491,3515]]],["34","공주시",[[2901,3556,2887,3510,2932,3452,2997,3458,3030,3401,2978,3333,3068,3274,3198,3331,3262,3324,3284,3412,3203,3439,3173,3509,3196,3562,3153,3618,3012,3653,2970,3677,2901,3556]]],["34","천안시",[[3115,3782,3081,3707,3012,3653,3153,3618,3165,3731,3288,3688,3339,3750,3422,3755,3404,3792,3293,3889,3292,3891,3204,3949,3122,3966,3076,3936,3115,3782]]],["33","증평군",[[3640,3844,3580,3850,3566,3777,3625,3702,3667,3727,3623,3785,3640,3844]]],["33","단양군",[[4451,3846,4444,3925,4547,3990,4586,4041,4654,4063,4426,4110,4403,4144,4300,4131,4228,4059,4266,3947,4244,3870,4369,3798,4451,3846]]],["33","음성군",[[3640,3844,3694,3873,3790,3878,3791,3934,3719,3956,3658,4013,3723,4108,3698,4138,3631,4151,3633,4093,3492,4050,3449,4008,3451,3946,3522,3920,3580,3850,3640,3844]]],["33","괴산군",[[4062,3814,3985,3813,3938,3885,3866,3894,3791,3934,3790,3878,3694,3873,3640,3844,3623,3785,3667,3727,3729,3680,3772,3601,3801,3599,3923,3601,3934,3703,4024,3723,4062,3814]]],["33","진천군",[[3293,3889,3404,3792,3422,3755,3566,3777,3580,3850,3522,3920,3451,3946,3449,4008,3404,3965,3311,3926,3292,3891,3293,3889]]],["33","영동군",[[3847,3313,3715,3265,3657,3174,3600,3181,3592,3131,3640,3065,3790,3011,3879,3019,3964,3065,3998,3150,4053,3212,4047,3250,3951,3254,3847,3313]]],["33","옥천군",[[3882,3369,3724,3391,3646,3442,3556,3392,3503,3330,3495,3235,3600,3214,3600,3181,3657,3174,3715,3265,3847,3313,3882,3369]]],["33","보은군",[[3801,3599,3772,3601,3646,3602,3518,3419,3556,3392,3646,3442,3724,3391,3882,3369,3883,3478,3864,3565,3801,3599]]],["33","청주시",[[3288,3688,3310,3581,3375,3557,3398,3489,3405,3453,3491,3430,3518,3419,3646,3602,3772,3601,3729,3680,3667,3727,3625,3702,3566,3777,3422,3755,3339,3750,3288,3688]]],["33","제천시",[[4244,3870,4266,3947,4228,4059,4300,4131,4271,4205,4203,4246,4042,4186,3987,4255,3923,4223,3928,4162,3970,4154,4087,4073,4091,3950,4038,3853,4136,3829,4221,3812,4244,3870]]],["33","충주시",[[4136,3829,4038,3853,4091,3950,4087,4073,3970,4154,3928,4162,3791,4142,3750,4214,3698,4138,3723,4108,3658,4013,3719,3956,3791,3934,3866,3894,3938,3885,3985,3813,4062,3814,4136,3829]]],["32","양양군",[[4611,5158,4468,5117,4514,5002,4466,4933,4484,4890,4590,4859,4812,4916,4680,5063,4611,5158]]],["32","고성군",[[4206,5375,4321,5263,4444,5200,4489,5186,4587,5228,4518,5369,4460,5427,4399,5564,4323,5607,4304,5469,4206,5375]]],["32","인제군",[[4468,5117,4444,5200,4321,5263,4206,5375,4125,5338,4167,5312,4090,5135,4120,5045,4031,5012,3996,4940,4176,4882,4211,4810,4296,4867,4368,4844,4484,4890,4466,4933,4514,5002,4468,5117]]],["32","양구군",[[4125,5338,4066,5311,3887,5341,3826,5324,3878,5189,3906,5048,3938,5012,4031,5012,4120,5045,4090,5135,4167,5312,4125,5338]]],["32","화천군",[[3826,5324,3780,5351,3612,5338,3599,5267,3515,5197,3484,5122,3433,5113,3448,5048,3542,4998,3600,5078,3655,5022,3772,5024,3796,4990,3906,5048,3878,5189,3826,5324]]],["32","철원군",[[3612,5338,3511,5301,3390,5337,3313,5314,3246,5336,3111,5289,3182,5182,3323,5092,3433,5113,3484,5122,3515,5197,3599,5267,3612,5338]]],["32","정선군",[[4975,4531,4908,4550,4850,4512,4676,4553,4592,4558,4565,4458,4527,4461,4582,4296,4577,4266,4580,4220,4645,4180,4752,4209,4901,4145,4910,4214,4876,4319,4848,4337,4900,4427,4960,4444,4975,4531]]],["32","평창군",[[4676,4553,4739,4607,4767,4669,4710,4766,4604,4767,4585,4818,4523,4756,4418,4685,4307,4688,4257,4627,4301,4509,4248,4474,4268,4405,4319,4375,4326,4315,4467,4304,4577,4266,4582,4296,4527,4461,4565,4458,4592,4558,4676,4553]]],["32","영월군",[[4912,4064,4901,4145,4752,4209,4645,4180,4580,4220,4577,4266,4467,4304,4326,4315,4319,4375,4268,4405,4182,4385,4189,4338,4116,4299,4203,4246,4271,4205,4300,4131,4403,4144,4426,4110,4654,4063,4711,4036,4787,4085,4849,4049,4912,4064]]],["32","횡성군",[[4257,4627,4148,4670,4021,4610,3895,4594,3852,4550,3776,4503,3804,4433,3953,4452,4062,4444,4100,4404,4044,4354,4116,4299,4189,4338,4182,4385,4268,4405,4248,4474,4301,4509,4257,4627]]],["32","홍천군",[[4484,4890,4368,4844,4296,4867,4211,4810,4176,4882,3996,4940,3934,4824,3825,4843,3833,4737,3749,4739,3625,4688,3562,4726,3561,4626,3605,4649,3710,4584,3795,4583,3852,4550,3895,4594,4021,4610,4148,4670,4257,4627,4307,4688,4418,4685,4523,4756,4585,4818,4590,4859,4484,4890]]],["32","삼척시",[[5366,4144,5359,4233,5272,4320,5253,4378,5162,4474,5137,4450,4960,4444,4900,4427,4848,4337,4876,4319,4910,4214,4966,4327,5021,4300,4998,4230,5075,4167,5098,4098,5188,4039,5274,4114,5366,4144]]],["32","속초시",[[4611,5158,4587,5228,4489,5186,4444,5200,4468,5117,4611,5158]]],["32","태백시",[[5098,4098,5075,4167,4998,4230,5021,4300,4966,4327,4910,4214,4901,4145,4912,4064,4925,4089,5067,4065,5098,4098]]],["32","동해시",[[4960,4444,5137,4450,5162,4474,5075,4603,5040,4547,4975,4531,4960,4444]]],["32","강릉시",[[4590,4859,4585,4818,4604,4767,4710,4766,4767,4669,4739,4607,4676,4553,4850,4512,4908,4550,4975,4531,5040,4547,5075,4603,5059,4673,4882,4827,4812,4916,4590,4859]]],["32","원주시",[[4203,4246,4116,4299,4044,4354,4100,4404,4062,4444,3953,4452,3804,4433,3762,4364,3750,4214,3791,4142,3928,4162,3923,4223,3987,4255,4042,4186,4203,4246]]],["32","춘천시",[[4031,5012,3938,5012,3906,5048,3796,4990,3772,5024,3655,5022,3600,5078,3542,4998,3605,4952,3620,4904,3535,4839,3524,4789,3562,4726,3625,4688,3749,4739,3833,4737,3825,4843,3934,4824,3996,4940,4031,5012]]],["31","양평군",[[3852,4550,3795,4583,3710,4584,3605,4649,3561,4626,3564,4584,3477,4574,3427,4663,3373,4645,3309,4514,3366,4527,3403,4419,3605,4417,3762,4364,3804,4433,3776,4503,3852,4550]]],["31","가평군",[[3448,5048,3326,4871,3290,4867,3269,4778,3321,4764,3373,4645,3427,4663,3477,4574,3564,4584,3561,4626,3562,4726,3524,4789,3535,4839,3620,4904,3605,4952,3542,4998,3448,5048]]],["31","연천군",[[3111,5289,2993,5234,2986,5209,2828,5195,2750,5125,2798,5079,2895,5072,2875,5016,2803,4989,2975,4939,3012,4925,3094,4969,3150,4994,3114,5048,3189,5062,3182,5182,3111,5289]]],["31","여주시",[[3698,4138,3750,4214,3762,4364,3605,4417,3403,4419,3445,4356,3516,4337,3529,4171,3600,4185,3631,4151,3698,4138]]],["31","포천시",[[3433,5113,3323,5092,3182,5182,3189,5062,3114,5048,3150,4994,3094,4969,3124,4914,3111,4857,3106,4777,3149,4752,3269,4778,3290,4867,3326,4871,3448,5048,3433,5113]]],["31","양주시",[[2975,4939,2907,4791,2932,4746,2923,4669,2994,4677,3010,4682,3018,4698,3004,4738,3106,4777,3111,4857,3012,4925,2975,4939]]],["31","광주시",[[3309,4514,3290,4511,3183,4470,3176,4403,3138,4337,3144,4333,3267,4340,3284,4266,3341,4268,3445,4356,3403,4419,3366,4527,3309,4514]]],["31","화성시",[[2929,4276,2846,4264,2813,4278,2667,4234,2663,4159,2691,4113,2771,4125,2753,4026,2799,4009,2903,4067,2987,4069,3037,4133,3067,4196,3106,4141,3125,4142,3154,4216,3069,4237,3042,4241,2975,4226,2929,4276]]],["31","김포시",[[2679,4697,2669,4782,2528,4735,2531,4650,2575,4585,2659,4635,2727,4589,2796,4579,2807,4601,2776,4619,2743,4636,2679,4697]]],["31","안성시",[[3292,3891,3311,3926,3404,3965,3449,4008,3492,4050,3505,4115,3432,4145,3401,4092,3252,4142,3197,4086,3125,4088,3155,4027,3122,3966,3204,3949,3292,3891]]],["31","이천시",[[3631,4151,3600,4185,3529,4171,3516,4337,3445,4356,3341,4268,3332,4219,3432,4145,3505,4115,3492,4050,3633,4093,3631,4151]]],["31","파주시",[[2803,4989,2675,4953,2693,4864,2669,4782,2679,4697,2776,4702,2838,4725,2932,4746,2907,4791,2975,4939,2803,4989]]],["31","용인시",[[3138,4337,3030,4369,3021,4349,3042,4319,3092,4296,3069,4237,3154,4216,3125,4142,3125,4088,3197,4086,3252,4142,3401,4092,3432,4145,3332,4219,3341,4268,3284,4266,3267,4340,3144,4333,3138,4337]]],["31","하남시",[[3290,4511,3201,4588,3167,4577,3147,4514,3142,4471,3178,4469,3183,4470,3290,4511]]],["31","의왕시",[[3030,4369,3046,4401,3044,4413,2985,4398,2964,4359,2933,4304,2935,4300,2966,4300,3021,4349,3030,4369]]],["31","군포시",[[2964,4359,2943,4376,2899,4355,2933,4304,2964,4359]]],["31","시흥시",[[2780,4469,2739,4393,2725,4311,2843,4361,2884,4373,2879,4399,2828,4457,2780,4469]]],["31","오산시",[[3037,4133,3106,4141,3067,4196,3037,4133]]],["31","남양주시",[[3373,4645,3321,4764,3269,4778,3149,4752,3084,4694,3113,4640,3167,4577,3201,4588,3290,4511,3309,4514,3373,4645]]],["31","구리시",[[3113,4640,3108,4618,3103,4571,3115,4558,3167,4577,3113,4640]]],["31","과천시",[[3044,4413,3050,4428,2991,4455,2965,4438,2985,4398,3044,4413]]],["31","고양시",[[2743,4636,2776,4619,2807,4601,2860,4572,2884,4588,2915,4642,2974,4629,2977,4629,2987,4634,2994,4677,2923,4669,2932,4746,2838,4725,2776,4702,2679,4697,2743,4636]]],["31","안산시",[[2725,4311,2818,4295,2846,4264,2929,4276,2935,4300,2933,4304,2899,4355,2884,4373,2843,4361,2725,4311]]],["31","동두천시",[[3012,4925,3111,4857,3124,4914,3094,4969,3012,4925]]],["31","평택시",[[3076,3936,3122,3966,3155,4027,3125,4088,3125,4142,3106,4141,3037,4133,2987,4069,2903,4067,2799,4009,2911,3902,3076,3936]]],["31","광명시",[[2879,4399,2903,4435,2877,4483,2835,4474,2828,4457,2879,4399]]],["31","부천시",[[2770,4551,2762,4521,2762,4515,2744,4486,2770,4469,2780,4469,2828,4457,2835,4474,2823,4488,2825,4503,2827,4505,2824,4538,2770,4551]]],["31","안양시",[[2985,4398,2965,4438,2950,4436,2931,4447,2903,4435,2879,4399,2884,4373,2899,4355,2943,4376,2964,4359,2985,4398]]],["31","의정부시",[[3106,4777,3004,4738,3018,4698,3053,4684,3084,4694,3149,4752,3106,4777]]],["31","성남시",[[3176,4403,3183,4470,3178,4469,3142,4471,3124,4462,3098,4459,3050,4428,3044,4413,3046,4401,3030,4369,3138,4337,3176,4403]]],["31","수원시",[[3069,4237,3092,4296,3042,4319,3021,4349,2966,4300,2935,4300,2929,4276,2975,4226,3042,4241,3069,4237]]],["29","세종시",[[3284,3412,3329,3419,3398,3489,3375,3557,3310,3581,3288,3688,3165,3731,3153,3618,3196,3562,3173,3509,3203,3439,3284,3412]]],["26","울주군",[[5205,2385,5268,2383,5307,2326,5361,2353,5338,2479,5267,2554,5292,2592,5298,2641,5210,2718,5091,2699,5050,2647,5006,2617,4997,2526,5109,2492,5205,2385]]],["26","북구",[[5298,2641,5292,2592,5356,2545,5391,2517,5455,2570,5452,2648,5356,2677,5298,2641]]],["26","동구",[[5391,2517,5393,2496,5442,2483,5455,2570,5391,2517]]],["26","남구",[[5338,2479,5393,2496,5391,2517,5356,2545,5267,2554,5338,2479]]],["26","중구",[[5267,2554,5356,2545,5292,2592,5267,2554]]],["25","대덕구",[[3405,3453,3397,3370,3405,3347,3415,3341,3468,3358,3491,3430,3405,3453]]],["25","유성구",[[3294,3261,3351,3347,3397,3370,3405,3453,3398,3489,3329,3419,3284,3412,3262,3324,3294,3261]]],["25","서구",[[3375,3269,3405,3347,3397,3370,3351,3347,3294,3261,3280,3241,3334,3181,3375,3269]]],["25","중구",[[3424,3205,3445,3236,3415,3341,3405,3347,3375,3269,3424,3205]]],["25","동구",[[3495,3235,3503,3330,3556,3392,3518,3419,3491,3430,3468,3358,3415,3341,3445,3236,3424,3205,3495,3235]]],["24","광산구",[[2655,2189,2657,2112,2742,2104,2773,2067,2805,2089,2841,2175,2839,2226,2758,2231,2655,2189]]],["24","북구",[[2839,2226,2841,2175,2909,2148,3000,2111,3013,2131,2935,2237,2882,2248,2839,2226]]],["24","남구",[[2921,2088,2912,2146,2805,2089,2773,2067,2821,2049,2894,2075,2921,2088]]],["24","서구",[[2805,2089,2912,2146,2909,2148,2841,2175,2805,2089]]],["24","동구",[[3000,2111,2909,2148,2912,2146,2921,2088,3000,2111]]],["23","옹진군",[[687,4979,613,4958,639,4921,698,4913,687,4979]]],["23","강화군",[[2528,4735,2510,4781,2439,4828,2351,4789,2354,4703,2407,4648,2406,4591,2549,4602,2531,4650,2528,4735]]],["23","서구",[[2575,4585,2643,4493,2673,4474,2686,4471,2693,4521,2727,4589,2659,4635,2575,4585]]],["23","계양구",[[2727,4589,2693,4521,2762,4521,2770,4551,2796,4579,2727,4589]]],["23","부평구",[[2762,4521,2693,4521,2686,4471,2688,4469,2770,4469,2744,4486,2762,4515,2762,4521]]],["23","남동구",[[2780,4469,2770,4469,2688,4469,2704,4436,2720,4378,2739,4393,2780,4469]]],["23","연수구",[[2704,4436,2637,4428,2613,4427,2619,4340,2720,4378,2704,4436]]],["23","미추홀구",[[2673,4474,2645,4466,2637,4428,2704,4436,2688,4469,2686,4471,2673,4474]]],["23","동구",[[2643,4493,2619,4481,2645,4466,2673,4474,2643,4493]]],["23","중구",[[2637,4428,2645,4466,2619,4481,2613,4427,2637,4428],[2581,4498,2500,4529,2375,4469,2422,4419,2569,4477,2581,4498]]],["22","달성군",[[4529,2679,4582,2736,4625,2700,4697,2741,4685,2787,4593,2807,4588,2805,4556,2770,4483,2815,4422,2806,4389,2760,4435,2722,4373,2608,4507,2636,4529,2679],[4396,2880,4392,2847,4473,2830,4521,2867,4528,2886,4506,2888,4420,2918,4396,2880]]],["22","달서구",[[4483,2815,4556,2770,4588,2805,4577,2857,4576,2860,4521,2867,4473,2830,4483,2815]]],["22","수성구",[[4728,2854,4617,2865,4611,2852,4593,2807,4685,2787,4728,2854]]],["22","북구",[[4506,2888,4528,2886,4582,2876,4613,2872,4606,2986,4558,2968,4506,2888]]],["22","남구",[[4593,2807,4611,2852,4577,2857,4588,2805,4593,2807]]],["22","서구",[[4521,2867,4576,2860,4582,2876,4528,2886,4521,2867]]],["22","동구",[[4606,2986,4613,2872,4617,2865,4728,2854,4765,2881,4737,2990,4697,3013,4643,3008,4606,2986]]],["22","중구",[[4577,2857,4611,2852,4617,2865,4613,2872,4582,2876,4576,2860,4577,2857]]],["21","기장군",[[5111,2302,5147,2248,5210,2179,5256,2244,5268,2316,5307,2326,5268,2383,5205,2385,5151,2361,5111,2302]]],["21","사상구",[[5023,2185,4990,2194,4959,2124,5000,2119,5014,2135,5023,2185]]],["21","수영구",[[5118,2185,5117,2180,5097,2159,5114,2132,5133,2145,5118,2185]]],["21","연제구",[[5117,2180,5050,2191,5085,2155,5097,2159,5117,2180]]],["21","강서구",[[4825,2096,4923,2083,4959,2124,4990,2194,5000,2231,4886,2211,4846,2155,4796,2154,4825,2096]]],["21","금정구",[[5053,2277,5062,2223,5112,2207,5147,2248,5111,2302,5053,2277]]],["21","사하구",[[4959,2124,4923,2083,5007,2075,5000,2119,4959,2124]]],["21","해운대구",[[5147,2248,5112,2207,5118,2185,5133,2145,5210,2179,5147,2248]]],["21","북구",[[5015,2270,5000,2231,4990,2194,5023,2185,5046,2195,5062,2223,5053,2277,5015,2270]]],["21","남구",[[5097,2159,5085,2155,5067,2138,5068,2127,5114,2132,5097,2159]]],["21","동래구",[[5118,2185,5112,2207,5062,2223,5046,2195,5050,2191,5117,2180,5118,2185]]],["21","부산진구",[[5014,2135,5026,2131,5067,2138,5085,2155,5050,2191,5046,2195,5023,2185,5014,2135]]],["21","영도구",[[5042,2092,5039,2092,5037,2082,5085,2047,5081,2082,5042,2092]]],["21","동구",[[5067,2138,5026,2131,5028,2114,5045,2108,5068,2127,5067,2138]]],["21","서구",[[5000,2119,5007,2075,5028,2093,5028,2114,5026,2131,5014,2135,5000,2119]]],["21","중구",[[5042,2092,5045,2108,5028,2114,5028,2093,5039,2092,5042,2092]]],["11","강동구",[[3167,4577,3115,4558,3112,4541,3147,4514,3167,4577]]],["11","송파구",[[3147,4514,3112,4541,3069,4522,3124,4462,3142,4471,3147,4514]]],["11","강남구",[[3124,4462,3069,4522,3059,4526,3023,4532,3014,4525,3098,4459,3124,4462]]],["11","서초구",[[3050,4428,3098,4459,3014,4525,2982,4509,2984,4474,2991,4455,3050,4428]]],["11","관악구",[[2991,4455,2984,4474,2905,4482,2902,4478,2931,4447,2950,4436,2965,4438,2991,4455]]],["11","동작구",[[2982,4509,2952,4517,2905,4482,2984,4474,2982,4509]]],["11","영등포구",[[2952,4517,2946,4527,2892,4547,2888,4541,2882,4514,2905,4482,2952,4517]]],["11","금천구",[[2903,4435,2931,4447,2902,4478,2877,4483,2903,4435]]],["11","구로구",[[2877,4483,2902,4478,2905,4482,2882,4514,2827,4505,2825,4503,2823,4488,2835,4474,2877,4483]]],["11","강서구",[[2796,4579,2770,4551,2824,4538,2888,4541,2892,4547,2860,4572,2807,4601,2796,4579]]],["11","양천구",[[2827,4505,2882,4514,2888,4541,2824,4538,2827,4505]]],["11","마포구",[[2860,4572,2892,4547,2946,4527,2964,4549,2964,4556,2905,4574,2884,4588,2860,4572]]],["11","서대문구",[[2964,4556,2969,4563,2952,4605,2905,4574,2964,4556]]],["11","은평구",[[2884,4588,2905,4574,2952,4605,2974,4629,2915,4642,2884,4588]]],["11","노원구",[[3084,4694,3053,4684,3044,4628,3052,4622,3074,4613,3108,4618,3113,4640,3084,4694]]],["11","도봉구",[[3010,4682,3044,4628,3053,4684,3018,4698,3010,4682]]],["11","강북구",[[2994,4677,2987,4634,3052,4622,3044,4628,3010,4682,2994,4677]]],["11","성북구",[[2977,4629,3025,4575,3074,4604,3074,4613,3052,4622,2987,4634,2977,4629]]],["11","중랑구",[[3108,4618,3074,4613,3074,4604,3081,4569,3103,4571,3108,4618]]],["11","동대문구",[[3025,4575,3025,4569,3074,4557,3081,4569,3074,4604,3025,4575]]],["11","광진구",[[3103,4571,3081,4569,3074,4557,3059,4526,3069,4522,3112,4541,3115,4558,3103,4571]]],["11","성동구",[[3059,4526,3074,4557,3025,4569,3011,4541,3023,4532,3059,4526]]],["11","용산구",[[3023,4532,3011,4541,2964,4549,2946,4527,2952,4517,2982,4509,3014,4525,3023,4532]]],["11","중구",[[2964,4549,3011,4541,3025,4569,2969,4563,2964,4556,2964,4549]]],["11","종로구",[[2974,4629,2952,4605,2969,4563,3025,4569,3025,4575,2977,4629,2974,4629]]]]};   // 통계청 2013 경계(간소화) · 좌표 = (경도-124, 위도-33)×1000 · [시도코드, 이름, [외곽선...]]
+const KR_PROV_SHORT = {'11':'서울','21':'부산','22':'대구','23':'인천','24':'광주','25':'대전','26':'울산','29':'세종','31':'경기','32':'강원','33':'충북','34':'충남','35':'전북','36':'전남','37':'경북','38':'경남','39':'제주'};
+/* 예식장 동네 이름 → [시도코드, 시군구] (계약 시트 '지역' · 예식장 이름에서 찾음) */
+const KR_PLACE = {
+  '합정':['11','마포구'],'상암':['11','마포구'],'공덕':['11','마포구'],'홍대':['11','마포구'],'신촌':['11','서대문구'],'충정로':['11','서대문구'],
+  '논현':['11','강남구'],'청담':['11','강남구'],'선릉':['11','강남구'],'삼성':['11','강남구'],'대치':['11','강남구'],'역삼':['11','강남구'],'학동':['11','강남구'],'신사':['11','강남구'],'수서':['11','강남구'],'압구정':['11','강남구'],'코엑스':['11','강남구'],
+  '양재':['11','서초구'],'반포':['11','서초구'],'방배':['11','서초구'],'서초':['11','서초구'],'잠실':['11','송파구'],'문정':['11','송파구'],'석촌':['11','송파구'],
+  '신도림':['11','구로구'],'구로':['11','구로구'],'문래':['11','영등포구'],'여의도':['11','영등포구'],'영등포':['11','영등포구'],'마곡':['11','강서구'],'발산':['11','강서구'],
+  '광화문':['11','종로구'],'종로':['11','종로구'],'삼청':['11','종로구'],'충무로':['11','중구'],'명동':['11','중구'],'약수':['11','중구'],'남산':['11','중구'],'을지로':['11','중구'],
+  '회기':['11','동대문구'],'청량리':['11','동대문구'],'한남':['11','용산구'],'삼각지':['11','용산구'],'이태원':['11','용산구'],'한양대':['11','성동구'],'왕십리':['11','성동구'],'성수':['11','성동구'],
+  '건대':['11','광진구'],'천호':['11','강동구'],'목동':['11','양천구'],'신림':['11','관악구'],'사당':['11','동작구'],'노량진':['11','동작구'],'미아':['11','강북구'],
+  '분당':['31','성남시'],'판교':['31','성남시'],'정자':['31','성남시'],'운정':['31','파주시'],'일산':['31','고양시'],'동탄':['31','화성시'],'영통':['31','수원시'],'광교':['31','수원시'],'다산':['31','남양주시'],'별내':['31','남양주시'],
+  '송도':['23','연수구'],'주안':['23','미추홀구'],'계산':['23','계양구'],'청라':['23','서구'],'구월':['23','남동구'],'부평':['23','부평구'],
+  '해운대':['21','해운대구'],'서면':['21','부산진구'],'수성':['22','수성구'],'유성':['25','유성구'],'둔산':['25','서구'],'상무':['24','서구'],
+  '서울':['11',''],'경기':['31',''],'인천':['23',''],'부산':['21',''],'대구':['22',''],'광주':['24',''],'대전':['25',''],'울산':['26',''],'세종':['29',''],'제주':['39',''],'강원':['32','']
+};
+const KR_METRO = ['11','21','22','23','24','25','26','29'];
+let KR_IDX = null;
+function krIndex(){
+  if(KR_IDX) return KR_IDX;
+  const byName = {};   // 시군구 이름(시·군·구 뗀 것 포함) → [[시도, 시군구]...]
+  KR_GEO.muni.forEach(([p, n])=>{
+    const keys = [n]; const s = n.replace(/(특별자치시|시|군|구)$/,''); if(s.length>=2) keys.push(s);
+    keys.forEach(k=>{ (byName[k] = byName[k] || []).push([p, n]); });
+  });
+  return KR_IDX = {byName};
+}
+function krPip(x, y, ring){ let c = false; for(let i=0, j=ring.length-2; i<ring.length; j=i, i+=2){ const xi=ring[i], yi=ring[i+1], xj=ring[j], yj=ring[j+1]; if(((yi>y)!==(yj>y)) && (x < (xj-xi)*(y-yi)/((yj-yi)||1e-9)+xi)) c = !c; } return c; }
+/* 계약 1건 → {p: 시도코드, s: 시군구 이름(모르면 ''), how} */
+function krLocate(rec){
+  const a = (ensurePdb().assignments||{})[rec.id] || {}, pos = a.venuePos;
+  if(pos && pos.lat && pos.lng){
+    const x = Math.round(pos.lng*1000)-124000, y = Math.round(pos.lat*1000)-33000;
+    const hits = KR_GEO.muni.filter(([p, n, P])=> P.some(r=> krPip(x, y, r)));
+    if(hits.length){ hits.sort((u,v)=> (KR_METRO.includes(v[0])?1:0) - (KR_METRO.includes(u[0])?1:0)); return {p: hits[0][0], s: hits[0][1], how:'좌표'}; }
+  }
+  const txt = [rec.region, rec.venueName, rec.hallName].map(x=> String(x||'')).join(' ');
+  const toks = txt.split(/[\s()·,\/\-]+/).filter(Boolean);
+  const idx = krIndex();
+  const pick = (cands)=>{ if(!cands || !cands.length) return null; const metro = cands.filter(c=> c[0]==='11'); const cap = cands.filter(c=> ['11','23','31'].includes(c[0])); const c = (metro[0] || cap[0] || cands[0]); return c; };
+  for(const tk of toks){                       // 1) 잘 알려진 동네 이름 (광주 · 서울처럼 광역 이름만 있으면 광역까지만)
+    for(const k of Object.keys(KR_PLACE)){ if(tk.indexOf(k)===0 && (k.length>=2)){ const [p, s] = KR_PLACE[k]; if(s) return {p, s, how:'지역명'}; if(tk===k) return {p, s:'', how:'광역'}; } }
+  }
+  for(const tk of toks){                       // 2) 시·군·구 이름
+    const t2 = tk.replace(/(시|군|구)$/,'');
+    const c = pick(idx.byName[tk] || idx.byName[t2] || (t2.length>=2 ? idx.byName[t2.slice(0,2)] : null));
+    if(c && !(c[1].length<=2 && tk.length<2)) return {p: c[0], s: c[1], how:'지역명'};
+  }
+  for(const tk of toks){ for(const k of Object.keys(KR_PLACE)){ if(tk.indexOf(k)===0){ return {p: KR_PLACE[k][0], s:'', how:'광역'}; } } }
+  return {p:'', s:'', how:'미분류'};
+}
+const RM = {prov:'', period:'all'};
+function krPath(P, bb, W, H){
+  const sx = W/(bb[2]-bb[0]), sy = H/(bb[3]-bb[1]), s = Math.min(sx, sy*1);   // 위도 보정: y는 1.25배
+  const ox = (W - (bb[2]-bb[0])*s)/2, oy = (H - (bb[3]-bb[1])*s*1.25)/2;
+  return P.map(r=>{ let d = ''; for(let i=0;i<r.length;i+=2){ const x = ox + (r[i]-bb[0])*s, y = oy + (bb[3]-r[i+1])*s*1.25; d += (i? 'L':'M') + x.toFixed(1) + ' ' + y.toFixed(1); } return d + 'Z'; }).join('');
+}
+function krBBox(feats){ let b = [1e9,1e9,-1e9,-1e9]; feats.forEach(f=> f[2].forEach(r=>{ for(let i=0;i<r.length;i+=2){ if(r[i]<b[0]) b[0]=r[i]; if(r[i]>b[2]) b[2]=r[i]; if(r[i+1]<b[1]) b[1]=r[i+1]; if(r[i+1]>b[3]) b[3]=r[i+1]; } })); return b; }
+function krFitBox(b, W, H){ // 지도 비율 맞춤: 세로(위도) 1.25배 반영해서 W:H 에 맞게 bbox 확장
+  const w = b[2]-b[0], h = (b[3]-b[1])*1.25, r = W/H;
+  if(w/h > r){ const nh = w/r/1.25, c = (b[1]+b[3])/2; return [b[0], c-nh/2, b[2], c+nh/2]; }
+  const nw = h*r, c = (b[0]+b[2])/2; return [c-nw/2, b[1], c+nw/2, b[3]];
+}
 function renderRegionChart(){
-  const contracts = activeContracts();
-  const map = {};
-  contracts.forEach(r=>{ const k = r.region||'미상'; map[k]=(map[k]||0)+1; });
-  const entries = Object.entries(map).sort((a,b)=>b[1]-a[1]).slice(0,8);
-  const max = entries.length? entries[0][1] : 1;
-  const el = document.getElementById('regionChart');
-  if(entries.length===0){ el.innerHTML = '<div class="empty-state" style="padding:20px;">데이터가 없습니다</div>'; return; }
-  el.innerHTML = entries.map(([region,count])=>`
-    <div class="chart-row">
-      <div class="chart-label">${esc(region)}</div>
-      <div class="chart-bar-track"><div class="chart-bar-fill" style="width:${(count/max*100).toFixed(0)}%"></div></div>
-      <div class="chart-val">${count}건</div>
-    </div>`).join('');
+  const el = document.getElementById('regionChart'); if(!el) return;
+  const t = todayStr(), y = t.slice(0,4);
+  const all = activeContracts().filter(r=> r.type!=='lead');
+  const list = all.filter(r=> RM.period==='all' ? true : RM.period==='up' ? (r.weddingDate && r.weddingDate>=t) : String(r.weddingDate||'').slice(0,4)===y);
+  const locs = list.map(r=> ({r, L: krLocate(r)}));
+  const byP = {}, byS = {}; let unk = [];
+  locs.forEach(({r, L})=>{ if(!L.p){ unk.push(r); return; } byP[L.p] = (byP[L.p]||0)+1; if(L.p===RM.prov){ const k = L.s || '(시·군·구 미상)'; (byS[k] = byS[k] || []).push(r); } });
+  const W = 420, H = 520, drill = !!RM.prov;
+  const feats = drill ? KR_GEO.muni.filter(f=> f[0]===RM.prov) : KR_GEO.prov;
+  const bb = krFitBox(krBBox(feats), W, H);
+  const cnt = f=> drill ? ((byS[f[1]]||[]).length) : (byP[f[0]]||0);
+  const max = Math.max(1, ...feats.map(cnt));
+  const col = n=> { if(!n) return '#F3EEE6'; const a = 0.18 + 0.82*Math.sqrt(n/max); return `rgba(122,46,58,${a.toFixed(2)})`; };
+  const order = feats.slice().sort((u,v)=> (KR_METRO.includes(u[0])?1:0) - (KR_METRO.includes(v[0])?1:0));   // 광역시는 위에 그림 (도 안에 있는 경우)
+  const name = f=> drill ? f[1] : (KR_PROV_SHORT[f[0]] || f[1]);
+  const paths = order.map(f=>{ const n = cnt(f); return `<path d="${krPath(f[2], bb, W, H)}" fill="${col(n)}" class="rm-a${n?' has':''}" data-rm-p="${f[0]}" data-rm-s="${esc(f[1])}"><title>${esc(drill? f[1] : f[1])} · ${n}건</title></path>`; }).join('');
+  // 숫자 라벨 (계약 있는 곳만) — 전국은 지역별 고정 위치, 시·군·구는 가장 큰 영역의 무게중심
+  const KR_ANCHOR = {'11':[126.98,37.56],'23':[126.6,37.42],'31':[127.5,37.3],'32':[128.3,37.75],'33':[127.75,36.85],'34':[126.85,36.5],'25':[127.42,36.33],'29':[127.25,36.6],'35':[127.15,35.75],'24':[126.85,35.15],'36':[126.95,34.75],'37':[128.75,36.35],'22':[128.6,35.85],'26':[129.25,35.55],'21':[129.05,35.17],'38':[128.25,35.3],'39':[126.55,33.38]};
+  const sc = Math.min(W/(bb[2]-bb[0]), H/((bb[3]-bb[1])*1.25)), ox = (W-(bb[2]-bb[0])*sc)/2, oy = (H-(bb[3]-bb[1])*sc*1.25)/2;
+  const toXY = (gx, gy)=> [ox + (gx-bb[0])*sc, oy + (bb[3]-gy)*sc*1.25];
+  const cen = f=>{ let best = null, ba = -1; f[2].forEach(r=>{ let a = 0, cx = 0, cy = 0; for(let i=0, j=r.length-2; i<r.length; j=i, i+=2){ const cr = r[j]*r[i+1] - r[i]*r[j+1]; a += cr; cx += (r[j]+r[i])*cr; cy += (r[j+1]+r[i+1])*cr; } if(Math.abs(a) > ba){ ba = Math.abs(a); best = a ? [cx/(3*a), cy/(3*a)] : [r[0], r[1]]; } }); return best; };
+  const labels = feats.filter(f=> cnt(f)).map(f=>{
+    const an = !drill && KR_ANCHOR[f[0]] ? [Math.round(KR_ANCHOR[f[0]][0]*1000)-124000, Math.round(KR_ANCHOR[f[0]][1]*1000)-33000] : cen(f);
+    const [x, yy] = toXY(an[0], an[1]);
+    return `<g class="rm-lb${drill?' sm':''}" pointer-events="none"><text x="${x.toFixed(0)}" y="${(yy-2).toFixed(0)}">${esc(name(f))}</text><text class="n" x="${x.toFixed(0)}" y="${(yy+(drill?9:11)).toFixed(0)}">${cnt(f)}</text></g>`; }).join('');
+  const total = list.length, known = total - unk.length;
+  const rank = drill
+    ? Object.entries(byS).map(([k, rs])=> [k, rs.length, rs]).sort((a,b)=> b[1]-a[1])
+    : Object.entries(byP).map(([p, n])=> [p, n]).sort((a,b)=> b[1]-a[1]);
+  const pName = p=> (KR_GEO.prov.find(f=> f[0]===p)||[])[1] || p;
+  const rmax = Math.max(1, ...rank.map(x=> x[1]));
+  const side = drill
+    ? rank.map(([k, n, rs])=> `<details class="rm-row"><summary><span class="rm-k">${esc(k)}</span><span class="rm-bar"><i style="width:${Math.round(n/rmax*100)}%"></i></span><b>${n}건</b></summary>
+        <div class="rm-venues">${rs.slice().sort((a,b)=> String(a.weddingDate).localeCompare(String(b.weddingDate))).map(r=> `<button class="rm-v" data-rm-open="${esc(r.id)}">${esc(String(r.weddingDate||'').slice(2).replace(/-/g,'.'))} ${esc(r.venueName||'')} <small>${esc(coupleName(r)||r.clientName||'')}</small></button>`).join('')}</div></details>`).join('')
+    : rank.map(([p, n])=> `<button class="rm-row btn-row" data-rm-p="${p}"><span class="rm-k">${esc(pName(p))}</span><span class="rm-bar"><i style="width:${Math.round(n/rmax*100)}%"></i></span><b>${n}건</b><span class="rm-pct">${Math.round(n/Math.max(1,known)*100)}%</span></button>`).join('');
+  el.innerHTML = `<div class="rm">
+    <div class="rm-bar-top">
+      <div class="rm-crumb">${drill ? `<button class="rm-back" data-rm-back="1">← 전국</button><b>${esc(pName(RM.prov))}</b> <small>${byP[RM.prov]||0}건</small>` : `<b>전국</b> <small>${known}건${unk.length? ` · 미분류 ${unk.length}건`:''}</small>`}</div>
+      <div class="rm-per">${[['all','전체'],['up','예정'],['year',y+'년']].map(([k,l])=> `<button class="${RM.period===k?'on':''}" data-rm-per="${k}">${l}</button>`).join('')}</div>
+    </div>
+    <div class="rm-body">
+      <div class="rm-map"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${drill? esc(pName(RM.prov))+' 시군구별' : '전국 시도별'} 계약 지도">${paths}${labels}</svg>
+        <p class="rm-tip">${drill ? '다른 지역을 보려면 ← 전국' : '지역을 누르면 시·군·구별로 볼 수 있어요'}</p></div>
+      <div class="rm-side">${side || '<div class="db-empty">이 기간에 계약이 없어요</div>'}
+        ${!drill && unk.length ? `<details class="rm-row rm-unk"><summary><span class="rm-k">미분류</span><span class="rm-bar"><i style="width:${Math.round(unk.length/rmax*100)}%"></i></span><b>${unk.length}건</b></summary><div class="rm-venues">${unk.map(r=> `<button class="rm-v" data-rm-open="${esc(r.id)}">${esc(r.venueName||'')} <small>지역: ${esc(r.region||'-')}</small></button>`).join('')}<p class="rm-tip">계약 시트 '지역'에 동네나 시·군·구 이름(예: 송파, 수원, 부평)을 넣으면 자동으로 분류돼요</p></div></details>`:''}
+      </div>
+    </div></div>`;
+  el.querySelectorAll('[data-rm-p]').forEach(n=> n.addEventListener('click', ()=>{ if(drill) return; RM.prov = n.dataset.rmP; renderRegionChart(); }));
+  const bk = el.querySelector('[data-rm-back]'); if(bk) bk.addEventListener('click', ()=>{ RM.prov = ''; renderRegionChart(); });
+  el.querySelectorAll('[data-rm-per]').forEach(n=> n.addEventListener('click', ()=>{ RM.period = n.dataset.rmPer; renderRegionChart(); }));
+  el.querySelectorAll('[data-rm-open]').forEach(n=> n.addEventListener('click', ()=>{ if(typeof openModal==='function') openModal(n.dataset.rmOpen); }));
 }
 
 function renderRecentList(){
@@ -4300,38 +4906,79 @@ function renderCalendar(){
   if(calYear===undefined){ initCalendarState(); }
   const grid = document.getElementById('calendarGrid');
   const labels = ['월','화','수','목','금','토','일'];
-  let html = labels.map((l,i)=> `<div class="cal-weekday ${i>=5?'weekend':''}">${l}</div>`).join('');
-
   const first = new Date(calYear, calMonth, 1);
   const startOffset = (first.getDay()+6)%7; // 월요일=0
   const daysInMonth = new Date(calYear, calMonth+1, 0).getDate();
   const prevDaysInMonth = new Date(calYear, calMonth, 0).getDate();
   const totalCells = Math.ceil((startOffset+daysInMonth)/7)*7;
-  const t = new Date(); const todayStr = `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+  const t = new Date(); const todayS = `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
   const events = RECORDS.filter(r=> (r.type==='contract' && r.weddingDate && !r.cancelled) || (r.type==='lead' && r.hopeDate));
+  const evDate = r => r.type==='lead' ? (r.hopeDate||r.weddingDate) : r.weddingDate;
+  const byDate = {};
+  events.forEach(r=>{ const d=evDate(r); (byDate[d]=byDate[d]||[]).push(r); });
+  Object.values(byDate).forEach(list=> list.sort((a,b)=> (a.weddingTime||'99:99').localeCompare(b.weddingTime||'99:99')));
+  const kind = r => r.type==='lead' ? 'lead' : productTypeClass(r.productType);
+  const tag = r => r.type==='lead' ? '상담' : (String(r.productType||'').trim()||'계약');
+  const staff = r => { if(r.type!=='contract' || typeof staffing!=='function') return ''; try{ const st=staffing(r); if(!st.required) return ''; const full=st.filled>=st.required; return `<span class="mc-st ${full?'ok':(st.filled?'part':'none')}" title="파트너 배정">👥 ${st.filled}/${st.required}</span>`; }catch(e){ return ''; } };
+  const sideTxt = r => { try{ const h = typeof halfSideOf==='function' ? halfSideOf(r) : ''; return h ? (h==='groom'?'신랑측':'신부측') : ''; }catch(e){ return ''; } };
+  const place = r => [r.venueName, r.region].filter(Boolean).map(esc).join(' · ');
 
+  // 이번 달 요약
+  const ym = `${calYear}-${String(calMonth+1).padStart(2,'0')}`;
+  const monthEv = events.filter(r=> String(evDate(r)).startsWith(ym));
+  const cCnt = monthEv.filter(r=>r.type==='contract').length, lCnt = monthEv.length - cCnt;
+  const busyDays = new Set(monthEv.filter(r=>r.type==='contract').map(evDate)).size;
+  const doneCnt = monthEv.filter(r=> r.type==='contract' && evDate(r) < todayS).length;
+
+  let cells = '';
   for(let i=0;i<totalCells;i++){
-    let dateNum, cellMonth=calMonth, cellYear=calYear, other=false;
+    let dateNum, cellMonth=calMonth, other=false;
     if(i<startOffset){ dateNum = prevDaysInMonth-startOffset+i+1; cellMonth=calMonth-1; other=true; }
     else if(i>=startOffset+daysInMonth){ dateNum = i-(startOffset+daysInMonth)+1; cellMonth=calMonth+1; other=true; }
     else { dateNum = i-startOffset+1; }
-    let mm=cellMonth, yy=cellYear;
+    let mm=cellMonth, yy=calYear;
     if(mm<0){ mm=11; yy--; } if(mm>11){ mm=0; yy++; }
     const dateStr = `${yy}-${String(mm+1).padStart(2,'0')}-${String(dateNum).padStart(2,'0')}`;
     const dow = new Date(yy,mm,dateNum).getDay();
-    const isWeekend = dow===0||dow===6;
-    const isToday = dateStr===todayStr;
-    const dayEvents = events.filter(r=> (r.weddingDate===dateStr) || (r.hopeDate===dateStr))
-      .sort((a,b)=> (a.weddingTime||'99:99').localeCompare(b.weddingTime||'99:99'));
-    html += `<div class="cal-cell ${other?'other-month':''} ${isToday?'today':''}">
-      <div class="cal-date ${isWeekend?'weekend':''}">${dateNum}</div>
-      ${dayEvents.slice(0,3).map(r=>`<div class="cal-event ${r.type==='lead'?'lead':('ev-'+productTypeClass(r.productType))}" data-id="${r.id}" title="${esc(r.region||'')}">${esc(r.weddingTime||'')} ${esc(coupleName(r))}${r.type==='contract'?` (${productTypeShort(r.productType)}${r.region?'·'+esc(r.region):''})`:''}</div>`).join('')}
-      ${dayEvents.length>3?`<div class="cal-more">+${dayEvents.length-3}건</div>`:''}
+    const list = byDate[dateStr] || [];
+    const past = dateStr < todayS;
+    cells += `<div class="mc-cell ${other?'other':''} ${dateStr===todayS?'today':''} ${past?'past':''} ${dow===0?'sun':''} ${dow===6?'sat':''} ${list.length?'has':''}" data-date="${dateStr}">
+      <div class="mc-dh"><span class="mc-dn">${dateNum}</span>${list.length?`<span class="mc-cnt">${list.length}건</span>`:''}</div>
+      <div class="mc-evs">${list.map(r=>`<button type="button" class="mc-ev k-${kind(r)}" data-id="${r.id}" title="${esc(coupleName(r))} · ${place(r)}">
+          <span class="mc-l1"><b>${esc(r.weddingTime||'시간 미정')}</b><em>${tag(r)}</em></span>
+          <span class="mc-l2">${esc(coupleName(r))}${r.venueName?` <small>${esc(r.venueName)}</small>`:''}</span>
+        </button>`).join('')}</div>
+      <div class="mc-dots">${list.map(r=>`<i class="k-${kind(r)}"></i>`).join('')}</div>
     </div>`;
   }
-  grid.innerHTML = html;
+
+  // 일정 목록 (스마트폰에서 모든 예식을 한눈에)
+  const days = Object.keys(byDate).filter(d=> d.startsWith(ym)).sort();
+  const W = ['일','월','화','수','목','금','토'];
+  const agenda = days.length ? days.map(d=>{
+    const dt = new Date(d+'T00:00:00'); const w = dt.getDay();
+    return `<div class="mc-ad ${d===todayS?'today':''} ${d<todayS?'past':''}" id="mcad-${d}">
+      <div class="mc-adh"><b>${dt.getMonth()+1}월 ${dt.getDate()}일</b><span class="${w===0?'sun':(w===6?'sat':'')}">${W[w]}요일</span>${d===todayS?'<em>오늘</em>':''}<small>${byDate[d].length}건</small></div>
+      ${byDate[d].map(r=>`<button type="button" class="mc-ai" data-id="${r.id}">
+        <span class="mc-at">${esc(r.weddingTime||'미정')}</span>
+        <span class="mc-ab k-${kind(r)}"></span>
+        <span class="mc-ac"><b>${esc(coupleName(r))}</b><small>${place(r)||'예식장 미정'}</small></span>
+        <span class="mc-ar"><em class="mc-tag k-${kind(r)}">${tag(r)}${sideTxt(r)?' · '+sideTxt(r):''}</em>${staff(r)}</span>
+      </button>`).join('')}
+    </div>`;
+  }).join('') : '<div class="mc-empty">이번 달 일정이 없어요</div>';
+
+  grid.innerHTML = `<div class="mc-sum">
+      <span><b>${cCnt}</b>건 예식</span><span><b>${busyDays}</b>일 진행</span><span><b>${doneCnt}</b>건 완료</span>${lCnt?`<span><b>${lCnt}</b>건 상담 희망일</span>`:''}
+    </div>
+    <div class="mc-grid">${labels.map((l,i)=>`<div class="mc-wd ${i===5?'sat':''} ${i===6?'sun':''}">${l}</div>`).join('')}${cells}</div>
+    <div class="mc-agenda"><div class="mc-agt">${calMonth+1}월 전체 일정 <small>${monthEv.length}건</small></div>${agenda}</div>`;
   document.getElementById('calMonthLabel').textContent = `${calYear}년 ${calMonth+1}월`;
-  grid.querySelectorAll('.cal-event').forEach(elx=> elx.addEventListener('click', ()=> openModal(elx.dataset.id)));
+  grid.querySelectorAll('[data-id]').forEach(elx=> elx.addEventListener('click', (e)=>{ e.stopPropagation(); openModal(elx.dataset.id); }));
+  grid.querySelectorAll('.mc-cell.has').forEach(c=> c.addEventListener('click', ()=>{
+    const tgt = document.getElementById('mcad-'+c.dataset.date);
+    if(tgt && getComputedStyle(grid.querySelector('.mc-agenda')).display!=='none'){ tgt.scrollIntoView({behavior:'smooth', block:'start'}); tgt.classList.remove('flash'); void tgt.offsetWidth; tgt.classList.add('flash'); }
+  }));
 }
 document.getElementById('calPrevBtn').addEventListener('click', ()=>{ if(calYear===undefined) initCalendarState(); calMonth--; if(calMonth<0){calMonth=11;calYear--;} renderCalendar(); });
 document.getElementById('calNextBtn').addEventListener('click', ()=>{ if(calYear===undefined) initCalendarState(); calMonth++; if(calMonth>11){calMonth=0;calYear++;} renderCalendar(); });
@@ -4364,6 +5011,8 @@ function renderAll(){
   if(typeof renderCustomerTab==='function') renderCustomerTab();
   if(typeof renderDayTab==='function') renderDayTab();
   if(typeof renderVideoTab==='function') renderVideoTab();
+  if(typeof renderGiftTab==='function') renderGiftTab();
+  try{ renderBrief(); }catch(e){ console.warn('brief', e); }   // 대시보드 상단 브리핑 (다른 알림 숫자가 다 그려진 뒤)
 }
 
 function esc(s){ if(s===undefined||s===null) return ''; return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
@@ -11371,6 +12020,7 @@ function doGet(e) {
       return json_({ ok: true, results: (qs || []).slice(0, 30).map(function (q) { var g = routeGeocode_(String(q || '').slice(0, 80)); return g ? { q: q, lat: g.lat, lng: g.lng, name: g.name || q, addr: g.addr || '', src: g.src || '' } : { q: q, error: '위치를 찾지 못했어요' }; }) });
     }
     if (p.action === 'settleGuests') return json_(settleGuests_(readJson_(PARTNER_SHEET, {}), String(p.rid || ''))); // 정산서: 축의금 내역정리의 실제 하객 수
+    if (p.action === 'giftLedger') return json_(giftLedger_(readJson_(PARTNER_SHEET, {}), String(p.rid || ''))); // 축의내역확인: 내역정리 전체 줄
     if (p.action === 'bootstrap') { maybeSweep_(); return bootstrap_(); }
     return getAll_();
   } catch (err) {
@@ -12799,6 +13449,35 @@ function settleGuests_(db, rid) {
   if (!codes.length) return { ok: false, error: '이 계약의 축의금 내역정리 접속코드가 아직 없어요' };
   if (!sides.some(function (x) { return x.error === undefined; })) return { ok: false, error: sides[0].error, sides: sides };
   return { ok: true, guests: total, sides: sides };
+}
+/* 통합관리시스템 「축의내역확인」: 예식이 끝난 계약의 축의금 내역정리 전체 줄 (신랑 · 신부 코드별, 같은 코드는 한 번만) */
+function giftLedger_(db, rid) {
+  var a = ((db && db.referralPay) || {})['arrange:' + rid] || {};
+  var out = [], seen = {};
+  ['groom', 'bride'].forEach(function (sk) {
+    var c = String(a[sk] || '').trim();
+    if (!c) return;
+    if (seen[c]) { out.push({ side: sk, code: c, sameAs: seen[c] }); return; }
+    seen[c] = sk;
+    try {
+      var ev = (sbReq_('get', 'events?select=*&editor_code=eq.' + encodeURIComponent(c)) || [])[0];
+      if (!ev) throw new Error('수파베이스에 ' + c + ' 코드가 없어요');
+      var id = ev.id !== undefined ? ev.id : ev.event_id;
+      var meta = (sbReq_('get', 'event_meta?select=*&event_id=eq.' + encodeURIComponent(id)) || [])[0] || {};
+      var rows = sbReq_('get', 'guests?select=*&event_id=eq.' + encodeURIComponent(id) + '&order=seq.asc&limit=5000') || [];
+      var info = {};
+      ['couple_name', 'event_date', 'place', 'title', 'name'].forEach(function (k) { if (ev[k] !== undefined && ev[k] !== null) info[k] = ev[k]; });
+      var m = {};
+      ['stock_adult', 'add_adult', 'stock_child', 'add_child'].forEach(function (k) { m[k] = (meta[k] === undefined) ? null : meta[k]; });
+      out.push({ side: sk, code: c, event: info, meta: m, rows: rows.map(function (g) {
+        return { seq: g.seq, name: g.name || '', amount_manwon: Number(g.amount_manwon) || 0, amount_etc: g.amount_etc || null,
+          adult_ticket: Number(g.adult_ticket) || 0, child_ticket: Number(g.child_ticket) || 0, note: g.note || '',
+          proxy_submitter: g.proxy_submitter || '', recorded_time: g.recorded_time || '' };
+      }) });
+    } catch (e) { out.push({ side: sk, code: c, error: String(e.message || e) }); }
+  });
+  if (!out.length) return { ok: false, error: '이 계약의 축의금 내역정리 접속코드가 아직 없어요' };
+  return { ok: true, sides: out };
 }
 /* 대표 파트너스오피스 「정산관리」: 정산 목록 (통합관리시스템 정산서와 같은 계산 — 고객페이지 계산을 그대로 씀) */
 function settleKeyOf_(r) {
@@ -16190,9 +16869,9 @@ function vidPanelHTML(){
       <div class="vd-fields">${fds.map(fd=>{ const v = vidVal(r, fd), ck = vidCheck(v);
         return `<label class="vd-f"><span class="vd-l">${fd.icon} ${esc(fd.label)}${fd.who? ` <small>${esc(fd.who)}님</small>`:''}</span>
           <span class="vd-in"><input data-vf="${fd.f}" data-id="${r.id}" value="${esc(v)}" placeholder="https://youtube.com/live/...">${String(v).trim() && ck.st!=='bad'? `<a class="btn btn-sm btn-ghost" href="${esc(String(v).trim())}" target="_blank" rel="noopener">열기 ↗</a>`:''}</span>
-          <span class="vd-ck ${ck.st}">${ck.st==='ok'?'✓ ':ck.st==='empty'?'':'⚠ '}${esc(ck.msg)}</span></label>`; }).join('')}</div>
+          <span class="vd-ck ${ck.st}">${ck.st==='ok'?'✓ ':ck.st==='empty'?'':'⚠ '}${esc(ck.msg)}</span>${vidProbeTag(v)}</label>`; }).join('')}${vidDupWarn(r)}</div>
       <div class="vd-foot"><span class="vd-cp">${c.code? `고객페이지 접속코드 <b>${esc(c.code)}</b>${c.active===false?' · 사용 중지':''}` : '고객페이지 코드 미발급 · 링크는 미리 저장되고, 코드를 만들면 바로 보여요'}</span>
-        <span class="vd-acts">${dirty? '<button class="btn btn-sm btn-ghost" data-vd="undo" data-id="'+r.id+'">되돌리기</button>':''}<button class="btn btn-sm ${dirty?'btn-primary':''}" data-vd="save" data-id="${r.id}" ${dirty?'':'disabled'}>${dirty?'저장':'저장됨'}</button></span></div>
+        <span class="vd-acts">${filled? `<button class="btn btn-sm" data-vd="check" data-id="${r.id}">▶ 영상 확인</button>`:''}${dirty? '<button class="btn btn-sm btn-ghost" data-vd="undo" data-id="'+r.id+'">되돌리기</button>':''}<button class="btn btn-sm ${dirty?'btn-primary':''}" data-vd="save" data-id="${r.id}" ${dirty?'':'disabled'}>${dirty?'저장':'저장됨'}</button></span></div>
     </div>`;
   };
   let body = '', last = '';
@@ -16205,12 +16884,275 @@ function vidPanelHTML(){
     </div>
     <div class="dy-bar vd-bar">
       ${VID_FILTERS.map(([k,l])=> `<button class="dy-chip ${(VID_ST.filter||'up')===k?'on':''}" data-vd="filter" data-v="${k}">${l}</button>`).join('')}
+      <button class="btn btn-sm" data-vd="probeAll" title="목록에 보이는 모든 링크가 실제 유튜브 영상인지 확인">🔍 영상 일괄 점검</button>
       <input class="dy-q" data-vd="q" value="${esc(VID_ST.q||'')}" placeholder="계약자 · 예식장 · 계약코드 검색"><span class="dy-cnt">${rows.length}건</span>
       ${Object.keys(VID_ST.draft).length? `<button class="btn btn-sm btn-primary" data-vd="saveAll" style="margin-left:auto;">변경 ${new Set(Object.keys(VID_ST.draft).map(k=> k.split(':')[0])).size}건 모두 저장</button>`:''}
     </div>
     <div class="vd-legend">링크를 넣고 <b>저장</b>하면 고객 전용페이지의 「🎥 유튜브 실시간 라이브」에 바로 보여요 · 양측은 신랑측 코드로 들어오면 신랑측 라이브부터, 신부측 코드면 신부측부터 보여요 · 고객페이지 메뉴의 라이브 링크와 같은 값이에요</div>
     <div class="vd-list">${body || '<div class="dy-wait" style="padding:24px;text-align:center;">해당하는 예식이 없어요</div>'}</div>`;
 }
+
+/* ===== 영상관리: 영상 확인 도구 (신랑 · 신부 라이브 링크 미리보기 · 검증) ===== */
+function ytParse(u){
+  u = String(u||'').trim(); if(!u) return {kind:'empty'};
+  const m = u.match(/(?:youtu\.be\/|[?&]v=|\/live\/|\/embed\/|\/shorts\/)([A-Za-z0-9_-]{11})/);
+  if(m) return {kind:'video', id:m[1]};
+  if(/youtube\.com\/(@|channel\/|c\/|user\/)/i.test(u)) { const c = u.match(/youtube\.com\/channel\/(UC[A-Za-z0-9_-]{20,})/); return c ? {kind:'channel', channel:c[1]} : {kind:'handle'}; }
+  if(/(youtube\.com|youtu\.be)/i.test(u)) return {kind:'other'};
+  return {kind:'notyt'};
+}
+const VID_PROBE = {};   // 영상 id → 'ok' | 'missing' | 'checking'
+function vidProbe(id){
+  if(!id) return Promise.resolve('');
+  if(VID_PROBE[id] && VID_PROBE[id]!=='checking') return Promise.resolve(VID_PROBE[id]);
+  VID_PROBE[id] = 'checking';
+  return new Promise(res=>{
+    const img = new Image(); let done = false;
+    const fin = v=>{ if(done) return; done = true; VID_PROBE[id] = v; res(v); };
+    img.onload = ()=> fin(img.naturalWidth > 120 ? 'ok' : 'missing');   // 없는 영상은 120×90 회색 기본 이미지
+    img.onerror = ()=> fin('missing');
+    setTimeout(()=> fin('unknown'), 8000);
+    img.src = 'https://i.ytimg.com/vi/'+id+'/mqdefault.jpg';
+  });
+}
+function vidProbeTag(v){
+  const p = ytParse(v); if(p.kind!=='video') return '';
+  const st = VID_PROBE[p.id]; if(!st) return '';
+  return st==='ok' ? '<span class="vd-pr ok">● 유튜브에서 영상 확인됨</span>' : st==='missing' ? '<span class="vd-pr bad">● 영상을 찾을 수 없어요 · 링크를 다시 확인해주세요</span>' : st==='checking' ? '<span class="vd-pr">● 확인 중…</span>' : '<span class="vd-pr">● 확인하지 못했어요 (인터넷 연결 확인)</span>';
+}
+function vidDupWarn(r){
+  const ids = vidFields(r).map(fd=> ytParse(vidVal(r, fd))).filter(p=> p.kind==='video').map(p=> p.id);
+  return ids.length>1 && new Set(ids).size<ids.length ? '<div class="vd-dup">⚠ 신랑측 · 신부측에 같은 영상이 들어가 있어요 · 의도한 게 아니면 링크를 바꿔주세요</div>' : '';
+}
+async function vidProbeAll(btn){
+  const ids = new Set(); vidRows().forEach(r=> vidFields(r).forEach(fd=>{ const p = ytParse(vidVal(r, fd)); if(p.kind==='video') ids.add(p.id); }));
+  if(!ids.size){ showToast('점검할 유튜브 영상 링크가 없어요'); return; }
+  if(btn){ btn.disabled = true; btn.textContent = `점검 중… (${ids.size}개)`; }
+  [...ids].forEach(id=>{ if(VID_PROBE[id]==='unknown') delete VID_PROBE[id]; });
+  const res = await Promise.all([...ids].map(vidProbe));
+  const bad = res.filter(x=> x==='missing').length, unk = res.filter(x=> x==='unknown').length;
+  showToast(bad ? `영상 ${ids.size}개 중 ${bad}개를 찾을 수 없어요 · 빨간 표시를 확인해주세요` : unk ? `영상 ${ids.size}개 중 ${unk}개는 확인하지 못했어요` : `영상 ${ids.size}개 모두 정상이에요`);
+  renderVideoTab();
+}
+function vidOpenChecker(id){
+  const r = recordById(id); if(!r) return;
+  const fds = vidFields(r), c = clientOf(r) || {};
+  const box = document.createElement('div'); box.className = 'vck-ov';
+  const pane = fd=>{
+    const v = String(vidVal(r, fd)||'').trim(), p = ytParse(v), ck = vidCheck(v);
+    let player = '';
+    if(p.kind==='video') player = `<div class="vck-player"><iframe src="https://www.youtube-nocookie.com/embed/${p.id}?rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(fd.label)} 영상"></iframe></div>`;
+    else if(p.kind==='channel') player = `<div class="vck-player"><iframe src="https://www.youtube-nocookie.com/embed/live_stream?channel=${p.channel}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="${esc(fd.label)} 채널 라이브"></iframe></div>`;
+    else player = `<div class="vck-none">${!v ? '아직 링크가 없어요' : p.kind==='notyt' ? '유튜브 주소가 아니라 미리보기를 할 수 없어요' : '채널 주소라 여기서 미리보기를 할 수 없어요<br>새 창으로 열어 라이브가 맞는지 확인해주세요'}</div>`;
+    const rowsI = [
+      ['링크 형식', ck.st==='empty' ? '미입력' : ck.msg, ck.st==='ok'?'ok':ck.st==='empty'?'':'bad'],
+      ['영상 ID', p.kind==='video' ? p.id : p.kind==='channel' ? '채널 '+p.channel : '-', p.kind==='video'||p.kind==='channel' ? 'ok' : ''],
+      ['영상 존재', p.kind==='video' ? `<span data-vck-probe="${p.id}">확인 중…</span>` : '-', ''],
+      ['고객 화면', c.code ? `고객페이지 코드 ${esc(c.code)}로 보여요` : '고객페이지 코드 미발급 (코드를 만들면 보여요)', c.code ? 'ok' : 'warn'],
+    ];
+    return `<div class="vck-pane">
+      <div class="vck-ph"><b>${fd.icon} ${esc(fd.label)}</b>${fd.who? `<small>${esc(fd.who)}님</small>`:''}</div>
+      ${player}
+      <div class="vck-info">${rowsI.map(([k,val,st])=> `<div><span>${k}</span><b class="${st}">${val}</b></div>`).join('')}</div>
+      <div class="vck-url">${v ? esc(v) : '-'}</div>
+      <div class="vck-acts">${v ? `<a class="btn btn-sm" href="${esc(v)}" target="_blank" rel="noopener">새 창으로 열기 ↗</a><button class="btn btn-sm" data-vck-copy="${esc(v)}">링크 복사</button>` : ''}</div>
+    </div>`;
+  };
+  box.innerHTML = `<div class="vck" role="dialog" aria-label="영상 확인">
+    <div class="vck-h"><div><b>🎥 ${esc(coupleName(r))} · 영상 확인</b><small>${esc(fmtDate(r.weddingDate))} ${esc(r.weddingTime||'')} · ${esc(r.venueName||'')} · ${esc(prodSide(r)||'')}</small></div><button class="vck-x" data-vck-close aria-label="닫기">✕</button></div>
+    ${vidDupWarn(r)}
+    <div class="vck-grid ${fds.length>1?'two':''}">${fds.map(pane).join('')}</div>
+    <div class="vck-foot">예식 전에는 「예정된 라이브」로, 라이브가 끝나면 다시보기 영상으로 보여요 · 비공개 영상은 고객도 볼 수 없으니 <b>일부 공개</b> 또는 <b>공개</b>로 설정해주세요</div>
+  </div>`;
+  const close = ()=>{ box.remove(); document.removeEventListener('keydown', esc_); };
+  const esc_ = e=>{ if(e.key==='Escape') close(); };
+  box.addEventListener('click', e=>{
+    if(e.target===box || e.target.closest('[data-vck-close]')) close();
+    const cp = e.target.closest('[data-vck-copy]'); if(cp){ navigator.clipboard && navigator.clipboard.writeText(cp.dataset.vckCopy).then(()=> showToast('링크를 복사했어요'), ()=> showToast('복사하지 못했어요')); }
+  });
+  document.addEventListener('keydown', esc_);
+  document.body.appendChild(box);
+  box.querySelectorAll('[data-vck-probe]').forEach(async el=>{
+    const st = await vidProbe(el.dataset.vckProbe);
+    el.textContent = st==='ok' ? '✓ 유튜브에 있는 영상이에요' : st==='missing' ? '⚠ 영상을 찾을 수 없어요 (삭제 · 잘못된 주소)' : '확인하지 못했어요';
+    el.parentElement.className = st==='ok' ? 'ok' : st==='missing' ? 'bad' : '';
+  });
+}
+
+/* ===== 축의내역확인: 예식이 끝난 신랑 · 신부의 축의금 내역정리 검증 ===== */
+const GIFT_ST = {range:'90', q:'', sel:'', data:{}, loading:{}, side:'all', only:'', q2:''};
+const GIFT_SIDE = {groom:'신랑측', bride:'신부측'};
+function giftCodes(rec){ const a = ((ensurePdb().referralPay)||{})['arrange:'+rec.id] || {}; return {groom:a.groom||'', bride:a.bride||'', viewers:a.viewers||{}}; }
+function giftList(){
+  const t = todayStr(), q = String(GIFT_ST.q||'').replace(/\s+/g,'').toLowerCase();
+  let list = activeContracts().filter(r=> r.weddingDate && r.weddingDate <= t);
+  if(GIFT_ST.range!=='all') list = list.filter(r=> r.weddingDate >= addDaysStr(t, -Number(GIFT_ST.range)));
+  if(q) list = list.filter(r=> [r.clientName, coupleName(r), r.venueName, r.contractCode, r.phone].join(' ').replace(/\s+/g,'').toLowerCase().includes(q));
+  return list.sort((a,b)=> String(b.weddingDate+(b.weddingTime||'')).localeCompare(String(a.weddingDate+(a.weddingTime||''))));
+}
+function giftRowWon(g){ const e = g.amount_etc || {}; return {cash:(Number(g.amount_manwon)||0)*10000 + (Number(e.b5)||0)*5000 + (Number(e.b1)||0)*1000, chk:(Number(e.chk)||0)*10000, usd:Number(e.usd)||0, pay:(e.pay==='transfer'||e.pay==='direct')? e.pay : ''}; }
+function giftAnalyze(rec, d){
+  const rows = [], sides = [];
+  (d.sides||[]).forEach(sd=>{
+    if(sd.sameAs || sd.error || !sd.rows) { sides.push(sd); return; }
+    const m = sd.meta || {}, nv = (v,def)=> (v===null||v===undefined||v==='') ? def : (Number(v)||0);
+    const S = {side:sd.side, code:sd.code, cash:0, chk:0, usd:0, guests:0, lines:0, adult:0, child:0, transfer:0, direct:0};
+    sd.rows.forEach(g=>{
+      const w = giftRowWon(g), nm = String(g.name||'').trim();
+      const has = nm || w.cash || w.chk || w.usd || g.adult_ticket || g.child_ticket || w.pay || String(g.note||'').trim();
+      if(!has) return;
+      S.lines++; if(nm) S.guests++; S.cash += w.cash; S.chk += w.chk; S.usd += w.usd; S.adult += Number(g.adult_ticket)||0; S.child += Number(g.child_ticket)||0;
+      if(w.pay==='transfer') S.transfer++; if(w.pay==='direct') S.direct++;
+      rows.push(Object.assign({side:sd.side}, g, {w, nm, flags:[]}));
+    });
+    S.stockA = nv(m.stock_adult,100) + nv(m.add_adult,0); S.stockC = nv(m.stock_child,50) + nv(m.add_child,0);
+    S.remainA = S.stockA - S.adult; S.remainC = S.stockC - S.child;
+    sides.push(Object.assign({}, sd, {sum:S}));
+  });
+  // 검증
+  const nameCnt = {}; rows.forEach(g=>{ if(g.nm){ const k = g.side+'|'+g.nm.replace(/\s+/g,''); nameCnt[k] = (nameCnt[k]||0)+1; } });
+  rows.forEach(g=>{
+    const money = g.w.cash || g.w.chk || g.w.usd;
+    if(!g.nm && (money || g.adult_ticket || g.child_ticket)) g.flags.push('noname');
+    if(g.nm && !money && !g.w.pay && !g.adult_ticket && !g.child_ticket) g.flags.push('empty');
+    if(g.nm && nameCnt[g.side+'|'+g.nm.replace(/\s+/g,'')]>1) g.flags.push('dup');
+    if(g.w.cash + g.w.chk >= 1000000 || (Number(g.amount_manwon)||0) % 1 !== 0) g.flags.push('odd');
+  });
+  const ok = sides.filter(x=> x.sum), T = ok.reduce((a,x)=>{ ['cash','chk','usd','guests','lines','adult','child','transfer','direct'].forEach(k=> a[k]=(a[k]||0)+x.sum[k]); return a; }, {});
+  const st = typeof settleGet==='function' ? settleGet(rec) : {}, settled = st && st.actualGuests!==null && st.actualGuests!==undefined ? Number(st.actualGuests) : null;
+  const expected = (Number(rec.groomGuests)||0) + (Number(rec.brideGuests)||0);
+  const cnt = f=> rows.filter(g=> g.flags.includes(f)).length;
+  const checks = [
+    {k:'noname', label:'성함 없이 금액 · 식권만 입력된 줄', n:cnt('noname'), lv:'bad', okLabel:'성함 없이 금액만 있는 줄 없음'},
+    {k:'empty', label:'성함만 있고 금액 · 식권 · 전달방식이 비어 있는 줄', n:cnt('empty'), lv:'warn', okLabel:'성함만 있고 비어 있는 줄 없음'},
+    {k:'dup', label:'같은 이름이 두 번 이상 (동명이인 · 중복 입력 확인)', n:cnt('dup'), lv:'warn', okLabel:'중복된 이름 없음'},
+    {k:'odd', label:'금액이 100만원 이상이거나 만원 단위가 아닌 줄', n:cnt('odd'), lv:'warn', okLabel:'금액 단위 정상'},
+    {k:'stock', label:'식권 잔여 수량이 마이너스', n: ok.filter(x=> x.sum.remainA<0 || x.sum.remainC<0).length, lv:'bad', noFilter:true, okLabel:'식권 잔여 수량 정상'},
+    {k:'settle', label: settled===null ? '정산서 실제 하객 수가 아직 비어 있어요' : `정산서 실제 하객 ${settled}명 ↔ 내역정리 ${T.guests||0}명`, n: settled===null ? 1 : (settled!==(T.guests||0) ? 1 : 0), lv: settled===null ? 'warn' : 'bad', noFilter:true, okLabel:`정산서 실제 하객 수와 일치 (${settled}명)`},
+    {k:'missing', label:'내역정리 접속코드가 없거나 불러오지 못한 쪽', n: sides.filter(x=> x.error).length + (needSide(rec) && !(d.sides||[]).some(x=> x.side==='bride') ? 1:0) + (needSide(rec) && !(d.sides||[]).some(x=> x.side==='groom') ? 1:0), lv:'bad', noFilter:true, okLabel:'신랑 · 신부 내역정리를 모두 불러왔어요'},
+  ];
+  return {rows, sides, T, checks, settled, expected};
+}
+async function giftLoad(rid, force){
+  if(GIFT_ST.loading[rid] || (GIFT_ST.data[rid] && !force)) return;
+  if(!SERVER_URL){ GIFT_ST.data[rid] = {error:'서버 주소가 없어요 · 상단 「서버 연결」을 먼저 해주세요', at:Date.now()}; renderGiftTab(); return; }
+  GIFT_ST.loading[rid] = true; renderGiftTab();
+  try{ const r = await (await fetch(apiUrl({action:'giftLedger', rid}), {method:'GET'})).json();
+    GIFT_ST.data[rid] = r && r.ok ? {sides:r.sides, at:Date.now()} : {error:(r && r.error) || '불러오지 못했어요', at:Date.now()};
+    if(r && !r.ok && /giftLedger|action/i.test(r.error||'')) GIFT_ST.data[rid].error += ' · 최신 서버 스크립트로 배포됐는지 확인해주세요';
+  }catch(e){ GIFT_ST.data[rid] = {error:'서버에 연결하지 못했어요', at:Date.now()}; }
+  finally{ GIFT_ST.loading[rid] = false; renderGiftTab(); }
+}
+function giftCsv(rec, A){
+  const head = ['구분','순번','성함','축의금(원)','수표(원)','달러','5천원권','1천원권','전달방식','식권 성인','식권 아동','비고','대리 제출','기록 시간','검증'];
+  const FL = {noname:'성함 없음', empty:'금액 없음', dup:'이름 중복', odd:'금액 확인'};
+  const lines = [head].concat(A.rows.map(g=>{ const e = g.amount_etc||{}; return [GIFT_SIDE[g.side], g.seq, g.nm, g.w.cash, g.w.chk, g.w.usd||'', e.b5||'', e.b1||'', g.w.pay==='transfer'?'계좌이체':g.w.pay==='direct'?'직접 전달':'', g.adult_ticket||'', g.child_ticket||'', g.note||'', g.proxy_submitter||'', g.recorded_time||'', g.flags.map(f=>FL[f]).join(' / ')]; }));
+  const csv = '\ufeff' + lines.map(l=> l.map(v=> '"'+String(v===undefined||v===null?'':v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
+  a.download = `축의내역_${rec.weddingDate}_${String(coupleName(rec)).replace(/[\\/:*?"<>|\s]+/g,'_')}.csv`; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+function giftDetailHTML(rec){
+  const d = GIFT_ST.data[rec.id], cd = giftCodes(rec), base = String((ensurePdb().settings||{}).giftBaseUrl || 'https://momentworks.github.io/arrange/').split('#')[0];
+  const viewers = ['groom','bride'].filter(k=> cd.viewers[k]).map(k=> `<a class="btn btn-sm" href="${esc(base+'#code='+encodeURIComponent(cd.viewers[k]))}" target="_blank" rel="noopener">${GIFT_SIDE[k]} 현황판 ↗</a>`).join('');
+  const head = `<div class="gf-dh">
+      <div><div class="gf-dt">${esc(coupleName(rec))}</div><div class="gf-ds">${esc(fmtDate(rec.weddingDate))} ${esc(rec.weddingTime||'')} · ${esc(rec.venueName||'')}${rec.hallName?' '+esc(rec.hallName):''} · ${esc(prodSide(rec)||'')}</div>
+        <div class="gf-codes">${['groom','bride'].map(k=> cd[k]? `<span>${GIFT_SIDE[k]} 입력코드 <b>${esc(cd[k])}</b></span>`:'').join('')}</div></div>
+      <div class="gf-acts"><button class="btn btn-sm" data-gf="reload" data-id="${rec.id}">↻ 다시 불러오기</button>${d && d.sides? `<button class="btn btn-sm" data-gf="csv" data-id="${rec.id}">⬇ CSV 저장</button>`:''}${viewers}<button class="btn btn-sm" data-gf="open" data-id="${rec.id}">계약 정보</button></div>
+    </div>`;
+  if(!cd.groom && !cd.bride) return head + `<div class="gf-msg">이 예식은 축의금 내역정리 입력코드가 없어요 · 예식 10일 전에 자동으로 만들어지는 코드가 생성되지 않았거나, 내역정리를 사용하지 않은 예식이에요</div>`;
+  if(GIFT_ST.loading[rec.id] && !d) return head + '<div class="gf-msg">내역정리를 불러오는 중…</div>';
+  if(!d) return head + '<div class="gf-msg">불러오는 중…</div>';
+  if(d.error) return head + `<div class="gf-msg bad">${esc(d.error)}</div>`;
+  const A = giftAnalyze(rec, d), T = A.T, fm = n=> fmtMoney(n||0);
+  const sideCards = A.sides.map(sd=>{
+    if(sd.sameAs) return `<div class="gf-side"><div class="gf-sh">${GIFT_SIDE[sd.side]}</div><div class="gf-mut">${GIFT_SIDE[sd.sameAs]}과 같은 코드라 함께 집계돼요</div></div>`;
+    if(sd.error) return `<div class="gf-side bad"><div class="gf-sh">${GIFT_SIDE[sd.side]} <small>${esc(sd.code)}</small></div><div class="gf-mut">${esc(sd.error)}</div></div>`;
+    const S = sd.sum;
+    return `<div class="gf-side"><div class="gf-sh">${GIFT_SIDE[sd.side]} <small>${esc(sd.code)}</small></div>
+      <div class="gf-kv"><span>축의금</span><b>${fm(S.cash + S.chk)}</b></div>
+      ${S.chk? `<div class="gf-kv sub"><span>└ 수표</span><b>${fm(S.chk)}</b></div>`:''}${S.usd? `<div class="gf-kv"><span>달러</span><b>$${S.usd.toLocaleString()}</b></div>`:''}
+      <div class="gf-kv"><span>하객 (성함 입력)</span><b>${S.guests}명</b></div>
+      <div class="gf-kv"><span>식권 성인</span><b>${S.adult}장 <small class="${S.remainA<0?'neg':''}">잔여 ${S.remainA}</small></b></div>
+      <div class="gf-kv"><span>식권 아동</span><b>${S.child}장 <small class="${S.remainC<0?'neg':''}">잔여 ${S.remainC}</small></b></div>
+      ${S.transfer||S.direct? `<div class="gf-kv"><span>계좌이체 · 직접 전달</span><b>${S.transfer} · ${S.direct}건</b></div>`:''}
+    </div>`;
+  }).join('');
+  const bad = A.checks.filter(c=> c.n && c.lv==='bad').length, warn = A.checks.filter(c=> c.n && c.lv==='warn').length;
+  const checks = A.checks.map(c=> `<button type="button" class="gf-ck ${c.n? c.lv : 'ok'} ${GIFT_ST.only===c.k?'on':''}" ${c.n && !c.noFilter? `data-gf="only" data-v="${c.k}"`:'disabled'}>
+      <i>${c.n? (c.lv==='bad'?'!':'?') : '✓'}</i><span>${c.n||!c.okLabel? esc(c.label) : esc(c.okLabel)}</span>${c.n && !c.noFilter? `<b>${c.n}줄</b>`:''}</button>`).join('');
+  const q2 = String(GIFT_ST.q2||'').replace(/\s+/g,'');
+  let rows = A.rows.filter(g=> GIFT_ST.side==='all' || g.side===GIFT_ST.side);
+  if(GIFT_ST.only) rows = rows.filter(g=> g.flags.includes(GIFT_ST.only));
+  if(q2) rows = rows.filter(g=> (g.nm+' '+(g.note||'')+' '+(g.proxy_submitter||'')).replace(/\s+/g,'').includes(q2));
+  const FL = {noname:'성함 없음', empty:'금액 없음', dup:'이름 중복', odd:'금액 확인'};
+  const two = A.sides.filter(x=> x.sum).length > 1;
+  const table = `<div class="table-wrap"><div style="overflow-x:auto;"><table class="gf-table"><thead><tr><th>번호</th>${two?'<th>구분</th>':''}<th>성함 · 검증</th><th>축의금</th><th>기타 권종</th><th>식권 성인</th><th>식권 아동</th><th>비고</th><th>기록</th></tr></thead><tbody>
+    ${rows.length? rows.map(g=>{ const e = g.amount_etc||{}; const etc = [e.chk? '수표 '+fm(g.w.chk):'', g.w.usd? '$'+g.w.usd:'', e.b5? '5천원×'+e.b5:'', e.b1? '1천원×'+e.b1:'', g.w.pay==='transfer'?'계좌이체':g.w.pay==='direct'?'직접 전달':''].filter(Boolean).join(' · ');
+      const nt = [g.note, g.proxy_submitter? '대리 '+g.proxy_submitter:''].filter(Boolean).join(' · ');
+      const mm = [two? GIFT_SIDE[g.side]:'', (g.adult_ticket||g.child_ticket)? `식권 ${g.adult_ticket||0}·${g.child_ticket||0}`:'', etc, nt, g.recorded_time||''].filter(Boolean).join(' · ');
+      return `<tr class="${g.flags.length?'flag':''}"><td class="c-seq">${esc(g.seq)}</td>${two?`<td class="c-side">${GIFT_SIDE[g.side]}</td>`:''}<td class="c-name"><span class="gf-nm">${g.nm? esc(g.nm) : '<span class="gf-mut">(성함 없음)</span>'}</span>${g.flags.map(f=> ` <span class="gf-flag ${f}">${FL[f]}</span>`).join('')}<small class="gf-mmeta">${esc(mm)}</small></td><td class="num c-amt">${g.w.cash? fm(g.w.cash):'-'}</td><td class="c-x">${etc||'-'}</td><td class="c-x">${g.adult_ticket||'-'}</td><td class="c-x">${g.child_ticket||'-'}</td><td class="c-x">${esc(nt)||'-'}</td><td class="c-x">${esc(g.recorded_time||'-')}</td></tr>`; }).join('')
+      : `<tr><td colspan="${two?9:8}" class="gf-mut" style="text-align:center;padding:22px;">${A.rows.length? '조건에 맞는 줄이 없어요':'입력된 내역이 없어요'}</td></tr>`}
+    </tbody></table></div></div>`;
+  return head + `
+    <div class="kpi-grid gf-kpi">
+      <div class="kpi-card accent"><div class="kpi-label">총 축의금 (현금+수표)</div><div class="kpi-value">${fm(T.cash + T.chk)}</div><div class="kpi-sub">${T.chk? '수표 '+fm(T.chk)+' 포함':'수표 없음'}${T.usd? ' · 달러 $'+T.usd.toLocaleString():''}</div></div>
+      <div class="kpi-card"><div class="kpi-label">하객 수 (성함 입력)</div><div class="kpi-value">${T.guests||0}명</div><div class="kpi-sub">예상 ${A.expected||'-'}명 · 입력 ${T.lines||0}줄</div></div>
+      <div class="kpi-card"><div class="kpi-label">식권 사용</div><div class="kpi-value">${(T.adult||0)+(T.child||0)}장</div><div class="kpi-sub">성인 ${T.adult||0} · 아동 ${T.child||0}</div></div>
+      <div class="kpi-card ${bad?'warn':''}"><div class="kpi-label">검증 결과</div><div class="kpi-value">${bad? '확인 '+bad+'건' : warn? '주의 '+warn+'건' : '이상 없음'}</div><div class="kpi-sub">${bad||warn? '아래 항목을 눌러 해당 줄을 확인':'모든 검증을 통과했어요'}</div></div>
+    </div>
+    <div class="gf-sides ${A.sides.length>1?'two':''}">${sideCards}</div>
+    <div class="gf-checks"><div class="gf-ct">✅ 검증 항목</div>${checks}</div>
+    <div class="gf-bar">
+      ${two? ['all','groom','bride'].map(k=> `<button class="dy-chip ${GIFT_ST.side===k?'on':''}" data-gf="side" data-v="${k}">${k==='all'?'전체':GIFT_SIDE[k]}</button>`).join(''):''}
+      ${GIFT_ST.only? `<button class="dy-chip on" data-gf="only" data-v="">검증 필터 해제 ✕</button>`:''}
+      <input class="dy-q" data-gf="q2" value="${esc(GIFT_ST.q2||'')}" placeholder="성함 · 비고 검색"><span class="dy-cnt">${rows.length}줄</span>
+    </div>
+    ${table}`;
+}
+function giftPanelHTML(){
+  const list = giftList();
+  if(GIFT_ST.sel && !list.some(r=> r.id===GIFT_ST.sel) && !recordById(GIFT_ST.sel)) GIFT_ST.sel = '';
+  const item = r=>{ const cd = giftCodes(r), d = GIFT_ST.data[r.id]; let sum = '';
+    if(d && d.sides){ const A = giftAnalyze(r, d); const bad = A.checks.filter(c=> c.n && c.lv==='bad').length; sum = `<span class="gf-li-s">${fmtMoney(A.T.cash + A.T.chk)} · ${A.T.guests||0}명</span>${bad?'<span class="gf-li-b bad">확인 필요</span>':'<span class="gf-li-b ok">검증 완료</span>'}`; }
+    else if(d && d.error) sum = '<span class="gf-li-b bad">불러오기 실패</span>';
+    return `<button type="button" class="gf-li ${GIFT_ST.sel===r.id?'on':''}" data-gf="sel" data-id="${r.id}">
+      <span class="gf-li-d">${esc(fmtDate(r.weddingDate))}</span>
+      <span class="gf-li-n">${esc(coupleName(r))}<small>${esc(shortVenue ? shortVenue(r.venueName) : (r.venueName||''))} · ${esc(r.productType||'')}</small></span>
+      <span class="gf-li-r">${cd.groom||cd.bride? sum || '<span class="gf-li-b">내역정리 있음</span>' : '<span class="gf-li-b none">코드 없음</span>'}</span>
+    </button>`; };
+  const sel = GIFT_ST.sel && recordById(GIFT_ST.sel);
+  return `<div class="dy-bar gf-top">
+      ${[['30','최근 30일'],['90','최근 90일'],['365','최근 1년'],['all','전체']].map(([k,l])=> `<button class="dy-chip ${GIFT_ST.range===k?'on':''}" data-gf="range" data-v="${k}">${l}</button>`).join('')}
+      <input class="dy-q" data-gf="q" value="${esc(GIFT_ST.q||'')}" placeholder="계약자 · 예식장 · 계약코드 검색"><span class="dy-cnt">${list.length}건</span>
+    </div>
+    <div class="gf-wrap">
+      <div class="gf-list">${list.length? list.map(item).join('') : '<div class="gf-msg">해당 기간에 끝난 예식이 없어요</div>'}</div>
+      <div class="gf-detail" id="gfDetail">${sel? giftDetailHTML(sel) : '<div class="gf-empty"><b>왼쪽에서 예식을 선택하세요</b><span>신랑 · 신부의 축의금 내역정리를 불러와 합계와 입력 오류를 검증해요</span></div>'}</div>
+    </div>`;
+}
+function renderGiftTab(){
+  const sec = document.getElementById('tab-gifts'), root = document.getElementById('giftTabRoot');
+  if(!sec || !root || !sec.classList.contains('active') || !PDB) return;
+  if(root.contains(document.activeElement) && document.activeElement.tagName==='INPUT') return;
+  root.innerHTML = giftPanelHTML();
+}
+document.addEventListener('click', ev=>{
+  const el = ev.target.closest && ev.target.closest('#giftTabRoot [data-gf]'); if(!el || el.tagName==='INPUT') return;
+  const a = el.dataset.gf, id = el.dataset.id, rec = id && recordById(id);
+  if(a==='range'){ GIFT_ST.range = el.dataset.v; renderGiftTab(); return; }
+  if(a==='sel'){ GIFT_ST.sel = id; GIFT_ST.only = ''; GIFT_ST.side = 'all'; GIFT_ST.q2 = ''; renderGiftTab(); giftLoad(id);
+    if(window.innerWidth <= 900){ const d = document.getElementById('gfDetail'); if(d) setTimeout(()=> d.scrollIntoView({behavior:'smooth', block:'start'}), 60); } return; }
+  if(a==='reload' && rec){ delete GIFT_ST.data[id]; giftLoad(id, true); return; }
+  if(a==='csv' && rec){ const d = GIFT_ST.data[id]; if(d && d.sides) giftCsv(rec, giftAnalyze(rec, d)); return; }
+  if(a==='open' && rec){ openModal(id); return; }
+  if(a==='side'){ GIFT_ST.side = el.dataset.v; renderGiftTab(); return; }
+  if(a==='only'){ GIFT_ST.only = GIFT_ST.only===el.dataset.v ? '' : el.dataset.v; renderGiftTab(); return; }
+});
+document.addEventListener('input', ev=>{
+  const t = ev.target.closest && ev.target.closest('#giftTabRoot input[data-gf]'); if(!t) return;
+  const k = t.dataset.gf; GIFT_ST[k] = t.value; clearTimeout(GIFT_ST._t);
+  GIFT_ST._t = setTimeout(()=>{ const pos = t.selectionStart; t.blur(); renderGiftTab(); const n = document.querySelector(`#giftTabRoot input[data-gf="${k}"]`); if(n){ n.focus(); try{ n.setSelectionRange(pos,pos); }catch(_){} } }, 300);
+});
 function renderVideoTab(){
   const sec = document.getElementById('tab-video'), root = document.getElementById('vidTabRoot');
   if(!sec || !root || !sec.classList.contains('active') || !PDB) return;
@@ -16238,6 +17180,8 @@ document.addEventListener('click', async ev=>{
   const el = ev.target.closest && ev.target.closest('#vidTabRoot [data-vd]'); if(!el || el.tagName==='INPUT') return;
   const a = el.dataset.vd, id = el.dataset.id;
   if(a==='filter'){ VID_ST.filter = el.dataset.v; renderVideoTab(); return; }
+  if(a==='check'){ vidOpenChecker(id); return; }
+  if(a==='probeAll'){ vidProbeAll(el); return; }
   if(a==='undo'){ Object.keys(VID_ST.draft).forEach(k=>{ if(k.indexOf(id+':')===0) delete VID_ST.draft[k]; }); renderVideoTab(); return; }
   if(a==='save'){ el.disabled = true; el.textContent = '저장 중…'; try{ await vidSave([id]); }catch(err){ showToast('저장하지 못했어요 · '+(err.message||'')); renderVideoTab(); } return; }
   if(a==='saveAll'){ el.disabled = true; try{ await vidSave([...new Set(Object.keys(VID_ST.draft).map(k=> k.split(':')[0]))]); }catch(err){ showToast('저장하지 못했어요 · '+(err.message||'')); renderVideoTab(); } return; }
@@ -16739,6 +17683,43 @@ document.getElementById('loginForm').addEventListener('submit', async (e)=>{
 });
 
 initLoginScreen();
+</script>
+
+<script>
+/* 스마트폰: 표를 카드로 보기 (머리글을 각 칸의 이름표로 사용) */
+(function(){
+  const SEL = '#listTable,#reviewTable,#cancelledTable,#heldTable,#bothTable,#monthlyTable,.cu-table,.p-tablewrap table';
+  const HEAD = {listTable:2, reviewTable:1, cancelledTable:1, heldTable:1, bothTable:5};
+  function label(){
+    document.querySelectorAll(SEL).forEach(t=>{
+      t.classList.add('mw-cards');
+      const hs = [...t.querySelectorAll(':scope > thead th')].map(th=>th.textContent.trim());
+      const headIdx = HEAD[t.id];
+      t.querySelectorAll(':scope > tbody > tr').forEach(tr=>{
+        if(tr.dataset.mwl === String(tr.cells.length)+'|'+tr.textContent.length) return;
+        let col = 0;
+        [...tr.cells].forEach(td=>{
+          const span = td.colSpan||1;
+          td.dataset.label = (span>1 || tr.cells.length===1) ? '' : (hs[col]||'');
+          td.classList.remove('mw-wide','mw-full','mw-empty','mw-head');
+          const txt = td.textContent.replace(/\s+/g,' ').trim();
+          const hasCtl = td.querySelector('textarea,select,input:not([type=checkbox]),.cp-admin,table,form');
+          if(span>1 || tr.cells.length===1 || hasCtl && td.querySelector('textarea,.cp-admin,table,form')) td.classList.add('mw-full');
+          else if(!hasCtl && !td.querySelector('button,a,img') && (txt==='' || txt==='-' || txt==='—')) td.classList.add('mw-empty');
+          else if(headIdx!==undefined && col===headIdx) td.classList.add('mw-head');
+          else if(txt.length>24 || hasCtl) td.classList.add('mw-full');
+          col += span;
+        });
+        tr.dataset.mwl = String(tr.cells.length)+'|'+tr.textContent.length;
+      });
+    });
+  }
+  let q=0; const run=()=>{ if(q) return; q=requestAnimationFrame(()=>{ q=0; try{ label(); }catch(e){} }); };
+  new MutationObserver(run).observe(document.body,{childList:true,subtree:true});
+  run();
+  // 탭을 누르면 선택한 탭이 가운데로 오도록
+  document.addEventListener('click', e=>{ const b=e.target.closest('#tabnav button'); if(b && b.scrollIntoView) b.scrollIntoView({inline:'center', block:'nearest', behavior:'smooth'}); });
+})();
 </script>
 </body>
 </html>
